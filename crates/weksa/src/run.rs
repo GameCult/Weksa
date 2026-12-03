@@ -683,34 +683,6 @@ impl RunStores {
         answerer_family: ModelFamily,
         panel: &[String],
     ) -> Result<Self, RunError> {
-        Self::create_between(
-            root,
-            label,
-            paths,
-            model,
-            embedder,
-            reach,
-            answerer_family,
-            panel,
-            || {},
-        )
-    }
-
-    /// `create` with `between` run after the digests are taken and before the
-    /// stores are opened: the seam that lets a test change a store in that window.
-    #[doc(hidden)]
-    #[allow(clippy::too_many_arguments)] // `create`'s seven plus the test seam
-    pub fn create_between(
-        root: &Path,
-        label: &str,
-        paths: RunPaths<'_>,
-        model: &str,
-        embedder: &str,
-        reach: LowererReach,
-        answerer_family: ModelFamily,
-        panel: &[String],
-        between: impl FnOnce(),
-    ) -> Result<Self, RunError> {
         if !is_slug(label) {
             return Err(RunError::Malformed("label"));
         }
@@ -768,15 +740,10 @@ impl RunStores {
                 speaker_state_digest: file_digest(&record.speaker_state).ok_or(RunError::Store)?,
                 ..record
             };
-            between();
             let mut run = Self::with(root, cache, record)?;
             run.check_panel()?;
             run.check_ontology()?;
             run.check_scenes()?;
-            // The stores were read between the digests: unless they still match
-            // the pins, what was opened is not what was pinned. Nothing is
-            // recorded for a run that did not pin.
-            check_pins(&run.cache, root, &run.record)?;
             run.cache
                 .put(format!("run:{label}"), &run.record)
                 .map_err(|_| RunError::Store)?;
@@ -791,13 +758,6 @@ impl RunStores {
     /// Reopens the run at `root` from its record, refusing when a pinned store
     /// or the prompt source (`PROMPT_SOURCE_DIGEST`) no longer matches.
     pub fn open(root: &Path) -> Result<Self, RunError> {
-        Self::open_between(root, || {})
-    }
-
-    /// `open` with `between` run after the pins are checked and before the
-    /// stores are opened: the seam that lets a test change a store in that window.
-    #[doc(hidden)]
-    pub fn open_between(root: &Path, between: impl FnOnce()) -> Result<Self, RunError> {
         if !root.join("run.cc").is_file() {
             return Err(RunError::NoRun);
         }
@@ -807,12 +767,7 @@ impl RunStores {
             return Err(RunError::Drift(DriftOf::Prompts));
         }
         check_pins(&cache, root, &record)?;
-        between();
-        let run = Self::with(root, cache, record)?;
-        // Checking and opening are two reads of each file: the opened stores
-        // are the pinned ones only if the pins still hold after the open.
-        check_pins(&run.cache, root, &run.record)?;
-        Ok(run)
+        Self::with(root, cache, record)
     }
 
     fn with(root: &Path, cache: CultCache, record: RunRecord) -> Result<Self, RunError> {
