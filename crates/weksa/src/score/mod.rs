@@ -3,8 +3,7 @@
 //! before either is read, and the scorer takes no input from a packet, so no
 //! text the output carries can raise a score except by resembling the
 //! reference. No door judges text; the diagnostics report. The round path
-//! (`aggregate`, `leak_diagnostic`) reads Train and Validation; Test is read
-//! only through `TestReadings::at_checkpoint` (convergence-test).
+//! (`aggregate`, `leak_diagnostic`) reads Train and Validation only.
 
 mod chrf;
 mod diagnostics;
@@ -20,7 +19,7 @@ pub use diagnostics::{OrderCoverage, PairChrf, SplitLeak, WorstItem, leak_diagno
 pub use embed::{Embedder, OllamaEmbedder, cosine};
 
 use crate::corpus::CorpusItem;
-use crate::split::{Checkpoint, Split, SplitScheme};
+use crate::split::{Split, SplitScheme};
 
 /// One reference/output pair; both are scored whole.
 pub struct ScoreInput<'a> {
@@ -168,82 +167,6 @@ pub fn validation_items(scored: &[(&CorpusItem, ItemScore)]) -> Vec<ItemScore> {
     scores_in(scored, Split::Validation).into_iter().cloned().collect()
 }
 
-/// The Test split's readings, scalars only: no item key, no minted string, no
-/// pair. The checkpoint decision (convergence-test) needs numbers; a key beside
-/// a minted string is the handle an edit step would act on. The only producer
-/// is `at_checkpoint`, which consumes a `Checkpoint`; only the lib can make one.
-///
-/// ```
-/// use weksa::score::TestReadings;
-/// fn f(t: TestReadings) -> usize { t.count() }
-/// ```
-///
-/// ```compile_fail
-/// use weksa::score::TestReadings;
-/// fn f(t: TestReadings) { let _u = t.clone(); }
-/// ```
-///
-/// ```compile_fail
-/// use weksa::score::TestReadings;
-/// fn f(t: TestReadings) { let _ = format!("{t:?}"); }
-/// ```
-///
-/// ```compile_fail
-/// use weksa::score::TestReadings;
-/// fn s<T: serde::Serialize>(_: &T) {}
-/// fn f(t: TestReadings) { s(&t); }
-/// ```
-pub struct TestReadings {
-    mean: SplitMean,
-    leak: SplitLeak,
-}
-
-impl TestReadings {
-    /// Reads the live Test items against the scores and the minted strings,
-    /// by the same `split_leak` method the Validation reading uses. The
-    /// checkpoint is spent.
-    pub fn at_checkpoint(
-        checkpoint: Checkpoint,
-        scored: &[(&CorpusItem, ItemScore)],
-        minted: &[&str],
-        items: &[CorpusItem],
-    ) -> TestReadings {
-        let _spent = checkpoint;
-        TestReadings {
-            mean: split_mean(scored, Split::Test),
-            leak: diagnostics::held_out(minted, items, Split::Test),
-        }
-    }
-
-    /// Scored Test items.
-    pub fn count(&self) -> usize {
-        self.mean.count
-    }
-
-    pub fn chrf(&self) -> Option<f64> {
-        self.mean.chrf
-    }
-
-    pub fn meaning(&self) -> Option<f64> {
-        self.mean.meaning
-    }
-
-    /// Test items in the leak reading.
-    pub fn items(&self) -> usize {
-        self.leak.items
-    }
-
-    /// The highest chrF of any minted string against any Test item; the score
-    /// only, never the pair.
-    pub fn max_chrf(&self) -> Option<f64> {
-        self.leak.max_chrf.as_ref().map(|p| p.chrf)
-    }
-
-    pub fn coverage_by_n(&self) -> &[OrderCoverage] {
-        &self.leak.coverage_by_n
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -283,81 +206,5 @@ mod tests {
             [score(40.0, Some(0.4)), score(0.0, Some(0.0)), score(80.0, None)]
         );
         assert_eq!(got.len(), aggregate(&scored).validation.count);
-    }
-
-    #[test]
-    fn test_readings_at_checkpoint() {
-        let train_item = in_split("item:t:1", UNRELATED, Split::Train, false);
-        let test = in_split("item:c:1", HELD_OUT, Split::Test, false);
-        let test_model = in_split("item:c:2", "model words here", Split::Test, true);
-        let mut gone = in_split("item:c:3", "withdrawn words", Split::Test, false);
-        gone.withdrawn = true;
-        let val = in_split(
-            "item:v:1",
-            "gardening is quiet work",
-            Split::Validation,
-            false,
-        );
-        let items = [
-            train_item.clone(),
-            test.clone(),
-            test_model.clone(),
-            gone.clone(),
-            val.clone(),
-        ];
-        let scored = [
-            (&train_item, score(10.0, Some(0.5))),
-            (&val, score(40.0, Some(0.8))),
-            (&test, score(60.0, Some(0.6))),
-            (&test_model, score(100.0, Some(1.0))),
-            (&gone, score(90.0, Some(0.9))),
-        ];
-        let t = TestReadings::at_checkpoint(Checkpoint::for_test(2), &scored, &[HELD_OUT], &items);
-        assert_eq!(
-            (t.count(), t.chrf(), t.meaning()),
-            (1, Some(60.0), Some(0.6))
-        );
-        assert_eq!(
-            t.items(),
-            1,
-            "model-written and withdrawn Test items are excluded"
-        );
-        assert!(t.max_chrf().unwrap() > 99.0);
-        assert_eq!(t.coverage_by_n()[2].share, Some(1.0));
-
-        // A minted string that is not the Test text reads low.
-        let t = TestReadings::at_checkpoint(Checkpoint::for_test(2), &scored, &["zzz"], &items);
-        assert!(t.max_chrf().unwrap() < 20.0);
-        assert_eq!(t.coverage_by_n()[2].share, Some(0.0));
-
-        let empty = TestReadings::at_checkpoint(Checkpoint::for_test(2), &[], &[HELD_OUT], &[]);
-        assert_eq!(
-            (empty.count(), empty.chrf(), empty.meaning()),
-            (0, None, None)
-        );
-        assert_eq!((empty.items(), empty.max_chrf()), (0, None));
-    }
-
-    #[test]
-    fn validation_and_test_leak_agree_in_method() {
-        // The same text and minted strings, once in Validation and once in
-        // Test, read the same numbers.
-        let words: Vec<&str> = HELD_OUT.split(' ').collect();
-        let chunks: Vec<String> = words.chunks(3).map(|c| c.join(" ")).collect();
-        let minted: Vec<&str> = chunks.iter().map(String::as_str).collect();
-        let train_item = in_split("item:t:1", UNRELATED, Split::Train, false);
-        let v = leak_diagnostic(
-            &minted,
-            &[
-                in_split("item:v:1", HELD_OUT, Split::Validation, false),
-                train_item.clone(),
-            ],
-        );
-        let test = in_split("item:c:1", HELD_OUT, Split::Test, false);
-        let t =
-            TestReadings::at_checkpoint(Checkpoint::for_test(1), &[], &minted, &[test, train_item]);
-        assert_eq!(t.items(), v.items);
-        assert_eq!(t.max_chrf(), v.max_chrf.as_ref().map(|p| p.chrf));
-        assert_eq!(t.coverage_by_n(), v.coverage_by_n.as_slice());
     }
 }

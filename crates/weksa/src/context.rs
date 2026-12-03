@@ -28,7 +28,6 @@
 //! process its forger controls can stop it.
 
 use std::collections::BTreeMap;
-use std::marker::PhantomData;
 
 use serde::Serialize;
 
@@ -41,7 +40,7 @@ use crate::packet::{
     Context, Discourse, EntityId, Extension, FeatValue, Grade, Predication, Referent, Relation, Stance,
 };
 use crate::run::LADDER_STEP;
-use crate::split::{Checkpoint, Split, SplitScheme, fnv1a64, hex16};
+use crate::split::{Split, SplitScheme, fnv1a64, hex16};
 use crate::store::{CorpusStore, normalized};
 use crate::validate::{LoweringInput, SceneRead};
 
@@ -179,69 +178,25 @@ pub enum OfferRefusal {
     Withdrawn,
     /// A model-written item of a Test group is in no split.
     NoSplit,
-    /// A Test item is offered only under a [`Checkpoint`].
-    TestBeforeCheckpoint,
-    /// An item is offered at most once under one [`Checkpoint`].
-    OfferedAtCheckpoint,
+    /// A Test item is excluded from round offers.
+    TestItem,
 }
 
 /// One item the encoder may be shown, with the entities a packet for it may
 /// cite. Built per item, so a call sees one item and nothing of its group.
-///
-/// An offer made under a [`Checkpoint`] borrows it, so it is dead before
-/// `TestReadings::at_checkpoint` can spend the checkpoint, and a Test offer is
-/// never encoded after (or beside) the reading. A round offer borrows nothing.
-///
-/// ```
-/// use weksa::context::{EncoderOffer, TrainItems};
-/// use weksa::split::Checkpoint;
-/// use weksa::{CorpusItem, score::TestReadings};
-/// fn f(mut c: Checkpoint, i: &CorpusItem, t: &TrainItems, inv: &weksa::Inventory) {
-///     if let Ok(o) = EncoderOffer::for_checkpoint(i, &mut c) {
-///         let _ = weksa::context::Prompt::encode(&o, t, inv, 1);
-///     }
-///     let _ = TestReadings::at_checkpoint(c, &[], &[], &[]);
-/// }
-/// ```
-///
-/// ```compile_fail
-/// use weksa::context::{EncoderOffer, TrainItems};
-/// use weksa::split::Checkpoint;
-/// use weksa::{CorpusItem, score::TestReadings};
-/// fn f(mut c: Checkpoint, i: &CorpusItem, t: &TrainItems, inv: &weksa::Inventory) {
-///     let o = EncoderOffer::for_checkpoint(i, &mut c).unwrap();
-///     let _ = TestReadings::at_checkpoint(c, &[], &[], &[]);
-///     let _ = weksa::context::Prompt::encode(&o, t, inv, 1);
-/// }
-/// ```
-pub struct EncoderOffer<'cp> {
+pub struct EncoderOffer {
     item: CorpusItem,
     entities: Vec<EntityId>,
-    _checkpoint: PhantomData<&'cp mut Checkpoint>,
 }
 
-impl<'cp> EncoderOffer<'cp> {
+impl EncoderOffer {
     /// A round offers Train and Validation items. `RunStores::offer` and
     /// `RunStores::offers` are the public producers.
-    pub(crate) fn for_round(item: &CorpusItem) -> Result<EncoderOffer<'static>, OfferRefusal> {
+    pub(crate) fn for_round(item: &CorpusItem) -> Result<EncoderOffer, OfferRefusal> {
         match Self::gate(item)? {
-            Split::Test => Err(OfferRefusal::TestBeforeCheckpoint),
+            Split::Test => Err(OfferRefusal::TestItem),
             _ => Ok(Self::of(item)),
         }
-    }
-
-    /// A convergence checkpoint offers any live item, Test included, each item
-    /// at most once under one `Checkpoint`. The gate runs first, so a refused
-    /// item records no key.
-    pub fn for_checkpoint(
-        item: &CorpusItem,
-        checkpoint: &'cp mut Checkpoint,
-    ) -> Result<Self, OfferRefusal> {
-        Self::gate(item)?;
-        if !checkpoint.first_offer(&item.id) {
-            return Err(OfferRefusal::OfferedAtCheckpoint);
-        }
-        Ok(Self::of(item))
     }
 
     fn gate(item: &CorpusItem) -> Result<Split, OfferRefusal> {
@@ -251,14 +206,13 @@ impl<'cp> EncoderOffer<'cp> {
         SplitScheme::V1.live(item).ok_or(OfferRefusal::NoSplit)
     }
 
-    fn of<'a>(item: &CorpusItem) -> EncoderOffer<'a> {
+    fn of(item: &CorpusItem) -> EncoderOffer {
         let mut entities: Vec<EntityId> = item.cited_entities().cloned().collect();
         entities.sort();
         entities.dedup();
         EncoderOffer {
             item: item.clone(),
             entities,
-            _checkpoint: PhantomData,
         }
     }
 
@@ -828,37 +782,15 @@ mod tests {
     }
 
     #[test]
-    fn checkpoint_offer_gate() {
-        // A fresh checkpoint per call: this test is the gate, not the once rule.
-        let check =
-            |i: &CorpusItem| EncoderOffer::for_checkpoint(i, &mut Checkpoint::for_test(1)).err();
-        let train = item("item:a:1", "t", &group_in(Split::Train), false);
-        let validation = item("item:b:1", "v", &group_in(Split::Validation), false);
-        let test = item("item:c:1", "x", &group_in(Split::Test), false);
-        let no_split = item("item:c:2", "m", &group_in(Split::Test), true);
-        let mut withdrawn = item("item:a:2", "w", &group_in(Split::Train), false);
-        withdrawn.withdrawn = true;
-        assert_eq!(check(&train), None);
-        assert_eq!(check(&validation), None);
-        assert_eq!(check(&test), None);
-        assert_eq!(check(&no_split), Some(OfferRefusal::NoSplit));
-        assert_eq!(check(&withdrawn), Some(OfferRefusal::Withdrawn));
-        // Withdrawn wins over NoSplit.
-        let mut both = no_split.clone();
-        both.withdrawn = true;
-        assert_eq!(check(&both), Some(OfferRefusal::Withdrawn));
-    }
-
-    #[test]
     fn round_offer_gate_precedence() {
         let round = |i: &CorpusItem| EncoderOffer::for_round(i).err();
         let mut no_split = item("item:c:2", "m", &group_in(Split::Test), true);
         no_split.withdrawn = true;
         // Withdrawn wins over NoSplit.
         assert_eq!(round(&no_split), Some(OfferRefusal::Withdrawn));
-        // A withdrawn Test item is Withdrawn, not TestBeforeCheckpoint.
+        // A withdrawn Test item is Withdrawn, not TestItem.
         let mut test = item("item:c:1", "x", &group_in(Split::Test), false);
-        assert_eq!(round(&test), Some(OfferRefusal::TestBeforeCheckpoint));
+        assert_eq!(round(&test), Some(OfferRefusal::TestItem));
         test.withdrawn = true;
         assert_eq!(round(&test), Some(OfferRefusal::Withdrawn));
     }
@@ -976,53 +908,5 @@ mod tests {
             assert_eq!(starts.len(), 1, "{sep:?}");
             assert!(!out.chars().any(|c| is_sep(c) && c != '\n'), "{sep:?}");
         }
-    }
-
-    #[test]
-    fn checkpoint_offers_each_item_once() {
-        let mut cp = Checkpoint::for_test(1);
-        let offer = |cp: &mut Checkpoint, i: &CorpusItem| EncoderOffer::for_checkpoint(i, cp).err();
-        let a = item("item:c:1", "a", &group_in(Split::Test), false);
-        let b = item("item:c:3", "b", &group_in(Split::Test), false);
-        let v = item("item:b:1", "v", &group_in(Split::Validation), false);
-        assert_eq!(offer(&mut cp, &a), None);
-        assert_eq!(offer(&mut cp, &a), Some(OfferRefusal::OfferedAtCheckpoint));
-        assert_eq!(offer(&mut cp, &b), None);
-        assert_eq!(offer(&mut cp, &v), None);
-        assert_eq!(offer(&mut cp, &v), Some(OfferRefusal::OfferedAtCheckpoint));
-
-        // The once rule is per key, not per text: a distinct key with the same
-        // text is a different item.
-        let twin = item("item:c:4", "a", &group_in(Split::Test), false);
-        assert_eq!(offer(&mut cp, &twin), None);
-        assert_eq!(offer(&mut cp, &twin), Some(OfferRefusal::OfferedAtCheckpoint));
-        // Re-offers after others intervened are still refused: the set keeps
-        // every key, not the last.
-        assert_eq!(offer(&mut cp, &a), Some(OfferRefusal::OfferedAtCheckpoint));
-        assert_eq!(offer(&mut cp, &b), Some(OfferRefusal::OfferedAtCheckpoint));
-        // Keys are whole: ids longer than 8 bytes that share an 8-byte prefix.
-        let l1 = item("item:long:1", "l1", &group_in(Split::Test), false);
-        let l2 = item("item:long:2", "l2", &group_in(Split::Test), false);
-        assert_eq!(offer(&mut cp, &l1), None);
-        assert_eq!(offer(&mut cp, &l2), None);
-        assert_eq!(offer(&mut cp, &l1), Some(OfferRefusal::OfferedAtCheckpoint));
-        // The rule holds for Train too.
-        let t = item("item:a:1", "t", &group_in(Split::Train), false);
-        assert_eq!(offer(&mut cp, &t), None);
-        assert_eq!(offer(&mut cp, &t), Some(OfferRefusal::OfferedAtCheckpoint));
-
-        // A refused item records no key: its refusal stays the gate's.
-        let mut gone = item("item:c:2", "w", &group_in(Split::Test), false);
-        gone.withdrawn = true;
-        assert_eq!(offer(&mut cp, &gone), Some(OfferRefusal::Withdrawn));
-        assert_eq!(offer(&mut cp, &gone), Some(OfferRefusal::Withdrawn));
-        let mut live = gone.clone();
-        live.withdrawn = false;
-        assert_eq!(offer(&mut cp, &live), None, "the refusal recorded no key");
-
-        // The checkpoint is spent by its reading; a new one offers afresh.
-        let _ = crate::score::TestReadings::at_checkpoint(cp, &[], &[], &[]);
-        let mut fresh = Checkpoint::for_test(2);
-        assert_eq!(offer(&mut fresh, &a), None);
     }
 }

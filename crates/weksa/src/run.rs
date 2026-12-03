@@ -941,7 +941,7 @@ impl RunStores {
     pub fn offer(
         &self,
         key: &str,
-    ) -> anyhow::Result<Result<EncoderOffer<'static>, crate::context::OfferRefusal>> {
+    ) -> anyhow::Result<Result<EncoderOffer, crate::context::OfferRefusal>> {
         let item = self
             .corpus
             .get(key)?
@@ -953,7 +953,7 @@ impl RunStores {
     /// The live Train and Validation offers in a panel language, in key order.
     /// Items the gate refuses, and items of any other language, are skipped
     /// and read no further.
-    pub fn offers(&self) -> anyhow::Result<Vec<EncoderOffer<'static>>> {
+    pub fn offers(&self) -> anyhow::Result<Vec<EncoderOffer>> {
         Ok(self
             .corpus
             .all()?

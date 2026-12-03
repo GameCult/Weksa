@@ -160,8 +160,7 @@ pub(super) fn held_out(minted: &[&str], items: &[CorpusItem], want: Split) -> Sp
 /// items (unigrams over all minted strings, longer grams within one string).
 /// Honest single-word glosses saturate n = 1, so the leak signature is pooled
 /// n >= 2 and the worst item at n >= 2. Train items are not measured; withdrawn
-/// items and items in no split are dropped. Test is read only through
-/// `TestReadings`.
+/// items and items in no split are dropped.
 pub fn leak_diagnostic(minted: &[&str], items: &[CorpusItem]) -> SplitLeak {
     held_out(minted, items, Split::Validation)
 }

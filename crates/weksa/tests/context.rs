@@ -177,7 +177,7 @@ fn encoder_offer_split_gate() {
     let round = |key: &str| c.run.offer(key).unwrap().err();
     assert_eq!(round("item:a:1"), None);
     assert_eq!(round("item:b:1"), None);
-    assert_eq!(round("item:c:1"), Some(OfferRefusal::TestBeforeCheckpoint));
+    assert_eq!(round("item:c:1"), Some(OfferRefusal::TestItem));
     assert_eq!(round("item:c:2"), Some(OfferRefusal::NoSplit));
     assert_eq!(round("item:a:2"), Some(OfferRefusal::Withdrawn));
     assert!(get(&c, "item:a:2").withdrawn);
