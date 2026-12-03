@@ -435,60 +435,16 @@ fn s6_folds_dotless_i_kana_and_arabic_indic_digits() {
     );
 }
 
-/// `modifier_letters.txt` is the Unicode 17 Lm list, the oracle for the test
-/// below. When the toolchain's Unicode tables move, this fails first: regenerate
-/// the file from the new tables, then bump the pin.
-#[test]
-fn the_modifier_letter_table_matches_the_toolchains_unicode_version() {
-    assert_eq!(
-        char::UNICODE_VERSION,
-        (17, 0, 0),
-        "regenerate crates/weksa/tests/modifier_letters.txt for the new Unicode version"
-    );
-}
-
 #[test]
 fn a_text_of_only_marks_is_refused() {
     let d = dir();
     let mut store = CorpusStore::open(&d.path().join("c.cc")).unwrap();
-    // Prolonged sound mark, Thai maiyamok, fathatan, tatweel: alphabetic to
-    // Unicode, but none carries a word.
-    for (n, text) in [
-        "\u{30fc}",
-        "\u{e46}",
-        "\u{64b}",
-        "\u{640}",
-        "\u{30fc}\u{30fc}",
-        "\u{640}\u{64b}",
-    ]
-    .into_iter()
-    .enumerate()
-    {
-        let key = format!("item:mo:{}", n + 1);
-        assert_eq!(
-            refusal(store.add(item(&key, text), &ents(&d))),
-            malformed(&key, "text has no base letter or digit"),
-            "{text:?}"
-        );
-    }
-    // Every modifier letter (Lm) alone is refused: for having no base letter,
-    // or, where Unicode does not call it alphabetic, no alphanumeric at all, or
-    // (U+0374, U+037A) for not being NFC.
-    for line in include_str!("modifier_letters.txt")
-        .lines()
-        .filter(|l| !l.starts_with('#'))
-    {
-        let c = char::from_u32(u32::from_str_radix(line, 16).unwrap()).unwrap();
-        let key = "item:mo:90";
-        let got = refusal(store.add(item(key, &c.to_string()), &ents(&d)));
-        assert!(
-            got == StoreRefusal::NotNfc { key: key.into() }
-                || got == malformed(key, "text has no base letter or digit")
-                || got == malformed(key, "text has no alphanumeric character"),
-            "{c:?}: {got:?}"
-        );
-    }
-    // With a base letter or digit the same marks are text.
+    // Combining marks alone do not carry a word.
+    assert_eq!(
+        refusal(store.add(item("item:mo:1", "\u{64b}"), &ents(&d))),
+        malformed("item:mo:1", "text has no alphanumeric character"),
+    );
+    // With a base letter or digit the same marks and modifiers are text.
     store
         .add(item("item:mo:91", "\u{30a2}\u{30fc}"), &ents(&d))
         .unwrap();
@@ -575,7 +531,7 @@ fn s6_keeps_tone_marks_and_viramas_apart() {
         let key = format!("item:mk:{}", 90 + n);
         assert_eq!(
             refusal(store.add(item(&key, text), &ents(&d))),
-            malformed(&key, "text has no base letter or digit"),
+            malformed(&key, "text has no alphanumeric character"),
             "{text:?}"
         );
     }

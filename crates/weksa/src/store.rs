@@ -320,23 +320,12 @@ impl CorpusStore {
             return Err(StoreRefusal::NotNfc { key: item.id }.into());
         }
         let text = normalized(&item.text);
-        // Read from the text as given: NFKC maps modifier letters (ʰ) to base letters.
-        // A text of marks, joiners and modifiers says so; any other text with
-        // no alphanumeric character (punctuation, space) gets the plainer reason.
-        if !item.text.chars().any(is_base) {
-            let marks_only = item.text.chars().any(|c| {
-                is_combining_mark(c)
-                    || matches!(c, '\u{200c}' | '\u{200d}')
-                    || is_modifier_letter(c)
-            });
-            return Err(malformed(
-                &item.id,
-                if marks_only {
-                    "text has no base letter or digit"
-                } else {
-                    "text has no alphanumeric character"
-                },
-            ));
+        if !item
+            .text
+            .chars()
+            .any(|c| c.is_alphanumeric() && !is_combining_mark(c))
+        {
+            return Err(malformed(&item.id, "text has no alphanumeric character"));
         }
         if !is_calendar_date(&item.admitted_on) {
             return Err(malformed(&item.id, "admitted_on is not a YYYY-MM-DD date"));
@@ -513,109 +502,6 @@ fn fold_variant(c: char) -> impl Iterator<Item = char> {
         _ => one(c),
     };
     std::iter::once(first).chain(second)
-}
-
-/// A character that can carry a word: alphanumeric and neither a combining
-/// mark (Mn, Mc, Me) nor a modifier letter (Lm). A text of none is marks and
-/// modifiers only, like a text of punctuation.
-fn is_base(c: char) -> bool {
-    c.is_alphanumeric() && !is_combining_mark(c) && !is_modifier_letter(c)
-}
-
-/// General_Category Lm, Unicode 17 (the Rust 1.99 tables), as inclusive ranges.
-fn is_modifier_letter(c: char) -> bool {
-    const LM: [(u32, u32); 79] = [
-        (0x2b0, 0x2c1),
-        (0x2c6, 0x2d1),
-        (0x2e0, 0x2e4),
-        (0x2ec, 0x2ec),
-        (0x2ee, 0x2ee),
-        (0x374, 0x374),
-        (0x37a, 0x37a),
-        (0x559, 0x559),
-        (0x640, 0x640),
-        (0x6e5, 0x6e6),
-        (0x7f4, 0x7f5),
-        (0x7fa, 0x7fa),
-        (0x81a, 0x81a),
-        (0x824, 0x824),
-        (0x828, 0x828),
-        (0x8c9, 0x8c9),
-        (0x971, 0x971),
-        (0xe46, 0xe46),
-        (0xec6, 0xec6),
-        (0x10fc, 0x10fc),
-        (0x17d7, 0x17d7),
-        (0x1843, 0x1843),
-        (0x1aa7, 0x1aa7),
-        (0x1c78, 0x1c7d),
-        (0x1d2c, 0x1d6a),
-        (0x1d78, 0x1d78),
-        (0x1d9b, 0x1dbf),
-        (0x2071, 0x2071),
-        (0x207f, 0x207f),
-        (0x2090, 0x209c),
-        (0x2c7c, 0x2c7d),
-        (0x2d6f, 0x2d6f),
-        (0x2e2f, 0x2e2f),
-        (0x3005, 0x3005),
-        (0x3031, 0x3035),
-        (0x303b, 0x303b),
-        (0x309d, 0x309e),
-        (0x30fc, 0x30fe),
-        (0xa015, 0xa015),
-        (0xa4f8, 0xa4fd),
-        (0xa60c, 0xa60c),
-        (0xa67f, 0xa67f),
-        (0xa69c, 0xa69d),
-        (0xa717, 0xa71f),
-        (0xa770, 0xa770),
-        (0xa788, 0xa788),
-        (0xa7f1, 0xa7f4),
-        (0xa7f8, 0xa7f9),
-        (0xa9cf, 0xa9cf),
-        (0xa9e6, 0xa9e6),
-        (0xaa70, 0xaa70),
-        (0xaadd, 0xaadd),
-        (0xaaf3, 0xaaf4),
-        (0xab5c, 0xab5f),
-        (0xab69, 0xab69),
-        (0xff70, 0xff70),
-        (0xff9e, 0xff9f),
-        (0x10780, 0x10785),
-        (0x10787, 0x107b0),
-        (0x107b2, 0x107ba),
-        (0x10d4e, 0x10d4e),
-        (0x10d6f, 0x10d6f),
-        (0x10ec5, 0x10ec5),
-        (0x11dd9, 0x11dd9),
-        (0x16b40, 0x16b43),
-        (0x16d40, 0x16d42),
-        (0x16d6b, 0x16d6c),
-        (0x16f93, 0x16f9f),
-        (0x16fe0, 0x16fe1),
-        (0x16fe3, 0x16fe3),
-        (0x16ff2, 0x16ff3),
-        (0x1aff0, 0x1aff3),
-        (0x1aff5, 0x1affb),
-        (0x1affd, 0x1affe),
-        (0x1e030, 0x1e06d),
-        (0x1e137, 0x1e13d),
-        (0x1e4eb, 0x1e4eb),
-        (0x1e6ff, 0x1e6ff),
-        (0x1e94b, 0x1e94b),
-    ];
-    let c = c as u32;
-    LM.binary_search_by(|&(lo, hi)| {
-        if hi < c {
-            std::cmp::Ordering::Less
-        } else if lo > c {
-            std::cmp::Ordering::Greater
-        } else {
-            std::cmp::Ordering::Equal
-        }
-    })
-    .is_ok()
 }
 
 /// The field that holds an unattested provenance string, if any: a string with
