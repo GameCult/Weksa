@@ -41,16 +41,18 @@ Before substantial implementation, state:
 
 ## Persistent State
 
-The live state architecture is ported from EpiphanyAgent in reduced form:
+Canonical campaign, body-map, and decision state lives in Weksa's Huginn mind:
 
-- `state/map.yaml` is canonical and slow-changing.
-- `state/scratch.md` is temporary and disposable.
-- `schemas/` explains state contracts in human language.
-- `crates/weksa` owns executable typed state.
+- `EUREKA_INSTANCE=weksa`, `HUGINN_ENDPOINT=rudp://10.77.0.1:17877`
+- `weksa-body` (Body map and substrate ownership) and `weksa-lowering` (campaign
+  state, rulings, and active decisions)
+- `crates/weksa` owns executable typed state (CultCache stores for packets,
+  inventory, corpus, entities, ontology, speaker state, and golf-loop runs).
+- `schemas/` holds published CultNet schemas generated from `crates/weksa`.
+- `state/map.yaml` is a non-canonical pointer to Huginn and `crates/weksa`.
 
-Project truth does not belong in agent personality memory. If Weksa later grows
-role dossiers or heartbeat scheduling, those surfaces must remain separate from
-language-project truth.
+Project truth does not belong in agent personality memory. Role dossiers or
+heartbeat scheduling remain separate from language-project truth.
 
 ## Building And Verifying
 

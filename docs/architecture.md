@@ -1,8 +1,9 @@
 # Architecture
 
-Weksa is a language-intent engine: currently a state spine, pipeline map,
-fixtures, ontology data and a planned service contract. No daemon runs; the
-planned packet crate is `crates/weksa` (cut `packet-store`).
+Weksa is a language-intent engine implemented in Rust under `crates/weksa`
+(live on `main`), with CultCache-backed stores, packet validation, lowering
+prompt construction, pronunciation planning, and golf-loop scoring/evaluation.
+No long-running daemon runs yet.
 
 See [Verse Service Contract](./verse-service-contract.md) for the
 CultCache/CultMesh authority map.
@@ -17,9 +18,11 @@ requests, and utterance handoff documents.
 
 ## Current Mechanism
 
-There is no long-running runtime loop yet. The repo contains persistent state
-surfaces that define the intended data flow
-and the ownership boundaries future code must respect.
+`crates/weksa` owns the live CLI and library (CultCache stores, packet
+validation, split derivation, scoring, pronunciation planning, and the
+golf-loop runner). No long-running daemon loop runs yet; the docs under
+`docs/` and Huginn (`weksa-body`, `weksa-lowering`) record the ownership
+boundaries and campaign state.
 
 The first shared contract is the [Interlingua Standard](./interlingua-standard.md):
 clients submit interlingua packets before any language project projects them
@@ -41,13 +44,11 @@ through its ontology.
 
 ## Intended Change
 
-Future implementation should turn the pipeline in `state/map.yaml` into a small,
-inspectable daemon. The first executable slice should validate a tiny
-interlingua packet, read a tiny language project definition, render glossed
-output, lower an accepted intent into target-language realizations, optionally
-project the accepted realization into a speech-provider request or
-pronunciation/utterance handoff, and produce a trace explaining which stage made
-each decision.
+Future implementation should turn the pipeline mapped in `weksa-body` and
+`crates/weksa` into a small, inspectable daemon once earned. The current
+executable slice validates interlingua packets, lowers admitted views into
+target-language realizations, plans English pronunciation, and traces stage
+decisions.
 
 Runtime should be fast and deterministic. Model-assisted English decomposition
 belongs in authoring tools or offline import flows, not in the required hot path.
