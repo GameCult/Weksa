@@ -15,16 +15,26 @@ appeal is real.
 
 The result is not instant occupation. It is generational replacement.
 
-Human children grow up fluent in alien memes and prestige codes. Alien aesthetic
-norms enter daily life. Human cultural inheritance does not vanish in one
-dramatic fire. It becomes provincial, crude, unfashionable, and then optional.
-The old world drains away because the new one is so hard to refuse.
+Nobody conquers Earth at gunpoint. People take the material upgrade with both
+hands, and nobody can reasonably argue the trade is unfair: living standards
+rise, goods and tools improve, and imperial culture delivers real beauty. What
+hurts is the quiet drain that follows. Human children grow up fluent in alien
+memes, tropes, and prestige codes. Alien aesthetic norms enter daily life. Human
+cultural inheritance does not vanish in one dramatic fire. It becomes
+provincial, crude, unfashionable, and then optional. The old world drains away
+because the new one is so hard to refuse.
 
 ## Core Tension
 
-The setting should make dominant-culture audiences feel the asymmetry they often
-export elsewhere: the humiliation of watching their heritage become local color
-inside somebody else's civilization.
+Rust to Dust is an allegory for soft power, economic colonization, and cultural
+hegemony. The setting should make dominant-culture audiences—especially American
+audiences—feel the asymmetry they usually export elsewhere: the quiet ache of
+watching their own heritage become local color inside somebody else's
+civilization after taking a deal too good to turn down.
+
+*Design touchstone:* older locals in Portugal who gladly traded hard labor for
+cars and televisions, know the material bargain made sense, and still look back
+feeling they were somehow better off fishing.
 
 ## Empire Pattern
 

@@ -13,6 +13,24 @@ overmatch as inelegant. The alien who arrives lightly equipped, even against
 human firepower, is more dangerous because they are actually pursuing honor
 through visible mastery.
 
+## Arena Provenance: Sion, Valais
+
+The empire did not seize Sion, Valais by force; it bought the town out cleanly
+and generously. Every resident walked away a millionaire. Like the wider
+absorption of Earth, it was a willing, lucrative deal that nobody could
+rationally refuse—and the result is a real Swiss alpine town converted into an
+orbital broadcast theater.
+
+Within a broadcast season, match destruction accumulates: craters, blast
+scorches, and collapsed rubble stay stamped in the valley floor from one
+broadcast to the next (`ArenaScarLedger`), so contenders fight across the
+wreckage of prior drops. Between seasons (roughly once per season), imperial
+restoration crews patch and rebuild Sion back to historical references like a
+maintained heritage set. That cadence explains both why the town can be wrecked
+on television every week and return intact for the next season, and why rebuilt
+exteriors can function as reconstructed historical facades—provided the visual
+craft still clears the bar of a plausible historical reconstruction.
+
 ## Broadcast
 
 An in-universe alien TV channel commentates on what players are doing. The
