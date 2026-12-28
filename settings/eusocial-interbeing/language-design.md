@@ -73,7 +73,8 @@ Provisional tendencies:
 
 The current room consensus pushes this further for introductory speech: Airawa
 should sound strong and imposing through deliberate hard edges, clipped or
-closed syllables, prominent `k/g/q/t/d`, textured `s/z/sh/zh`, and heavy stress
+closed syllables (word-final consonants only after Deru's 2026-11-06 ruling),
+prominent `k/g/t/d` (`q` retired), textured `s/z/sh/zh`, and heavy stress
 on socially important forms. The point is not harshness for its own sake. The
 point is that claims, permissions, borders, and obligations should land with
 weight.

@@ -15,9 +15,9 @@ plus a separately recorded chosen gloss per lowering).
 - `data/daodejing/`: its own stores (inventory revisions 1 to 3, one entity, five
   corpus items, five packets), apart from the production stores in `data/`.
   Revision 3 is `weksa::daodejing::revision()`; the packets are
-  `weksa::daodejing::packets()`. The scene revision (`speaker_scene_revision()`, also
-  numbered 3) is not applied in these stores and will need renumbering when it
-  is applied anywhere both meet.
+  `weksa::daodejing::packets()`. `speaker_scene_revision(n)` takes the revision
+  number dynamically (`main.rs:947` passes `latest + 1`), so it can be applied
+  after revision 3 without collision.
 - Rebuild: `weksa --corpus C --inventory I --entities E` with `inventory seed`,
   `inventory proof`, `inventory dao`, `entity put entity:laozi ...`,
   `corpus add ... --language en-US --source public-domain` per item, then `packet dao <store>`.

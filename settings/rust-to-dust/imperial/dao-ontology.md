@@ -64,9 +64,9 @@ by **fit between the act and the actor's path**:
 | Input (all typed facts) | Slot it comes from |
 |---|---|
 | the norm broken (decoration absent, obscenity, ...) | packet predication, or referent decoration state (a gap: `rtd.` extension first, see `language-design.md` section 6) |
-| the actor's **path**: field and what the actor's gift and practice are | `Speaker` slot (planned, cut `speaker-scene`) |
+| the actor's **path**: field and what the actor's gift and practice are | `Speaker` slot (`SpeakerStateStore` landed on `main`; `rtd-imperial` value inventory remains open) |
 | whether the act **serves the actor's own point** (the aim it emphasises) | not a packet fact; read by the ontology from the act and the path, never put in by the client |
-| scene: who watches, and whether the act is staged *for* them | `Scene` slot (planned) |
+| scene: who watches, and whether the act is staged *for* them | `Scene` slot (`LoweringInput::with_scene` landed on `main`; `rtd-imperial` value inventory remains open) |
 
 The output is a **reading**, chosen by the ontology, never sent in a packet:
 
@@ -159,7 +159,10 @@ has not defined, and must not be read as human shame/honour:
 
 ## 6. Open
 
-- The native name and sound of Dao.
+- Standalone confirmation of the native name for Dao (`hāra` `[I]` currently
+  appears inside the approved autonym **Senhara** `[E: rtd-imperial-culture-name-senhara]`
+  and language name **Senhara sūri** `[E: rtd-imperial-language-name-senhara-suri]`)
+  and the native physical sound of Dao.
 - Whether the unpainted exception reads as sincere or suspect to the commentator
   is the question Meta was asked; the answer so far is *path-true* is sincere
   and *gauche* is not [E→I], but how a commentator tells them apart from

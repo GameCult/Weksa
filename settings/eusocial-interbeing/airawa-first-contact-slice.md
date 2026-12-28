@@ -1,5 +1,18 @@
 # Airawa First-Contact Slice
 
+> **Supersession note (Deru, 2026-11-06):** See
+> [zyphos-name-briefs.md](./zyphos-name-briefs.md#derus-answers-2026-11-06-settled-by-deru-relayed-not-a-recorded-ruling).
+> Two phonotactic rulings bind both Airawa and Sa'ueia and supersede parts of
+> the historical seed below:
+> - **No `q`, only `k`:** `qatar`, `daruq`, `qerath`, `karuq`, `thaleq`, and
+>   `taruq` in the provisional table below require `k` respellings.
+> - **No adjacent consonants:** closed syllables followed by a consonant-initial
+>   syllable are forbidden (only a word-final consonant survives). `th` is
+>   settled as not a cluster; `sh` and `zh` (`kazhar`, `sherek`, `vezhar`) are
+>   provisional until Deru rules on whether they count as single consonants.
+> The historical room-consensus notes and seed table are preserved verbatim
+> below.
+
 This slice records the room consensus from the first Airawa introduction
 conversation. It is not a full language project yet. It is a durable pressure
 note for the first hand-authored Airawa language-project seed.
@@ -97,4 +110,30 @@ The first Airawa scene should be a narrow dialogue with speaker locks:
 This scene is valuable because it forces the language to decide what owns
 access, obligation, witness, honor, and bodily proof. That is the machine worth
 building. The word list is only the ash it leaves on the table.
+
+## Post-Ruling Verification (`sa-ueia/check.py`, `language='airawa'`)
+
+Checked against `table.yaml` after `q` → `k` respelling (the historical seed
+table above stays verbatim; nothing here is canon):
+
+| Original | Respelled | `check.py` (`language='airawa'`) |
+| --- | --- | --- |
+| `atar` | `atar` | passes |
+| `sakar` | `sakar` | passes |
+| `qatar` | `katar` | passes |
+| `daruq` | `daruk` | passes |
+| `tazek` | `tazek` | passes |
+| `kazhar` | `kazhar` | provisional error: adjacent consonants `zh` |
+| `qerath` | `kerath` | passes (`th` settled not a cluster; mirrors `sa-ueia/names.yaml`) |
+| `sherek` | `sherek` | provisional error: adjacent consonants `sh` |
+| `ramat` | `ramat` | passes |
+| `karuq` | `karuk` | passes |
+| `thaleq` | `thalek` | passes (`th` settled not a cluster) |
+| `taruq` | `taruk` | passes |
+| `vezhar` | `vezhar` | provisional error: adjacent consonants `zh` |
+| `Kaleth` | `Kaleth` | passes (`th` settled not a cluster) |
+| `Serak` | `Serak` | passes |
+
+12 of 15 pass; only `kazhar`, `sherek`, and `vezhar` wait on Deru's ruling for
+whether `sh` and `zh` count as single consonants.
 

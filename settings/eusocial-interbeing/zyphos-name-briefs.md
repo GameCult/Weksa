@@ -143,7 +143,14 @@ native nation-scale sense, not the Empire. Registers (Airawa imperial, native
 tribal, mother-tree-facing) must not collapse into one naming soup
 (`README.md`, Authority).
 
-### A1. Airawa self-name (candidates: `Qazhkar`, `Dozkai`, `Tegzhir`) — DRAFT
+### A1. Airawa tribe name (`Qazhkar`, `Dozkai`, `Tegzhir` superseded; `sa-ueia/names.yaml` drafts: `Goradaka`, `Gorakerath`) — DRAFT
+
+> **Superseded in scope and form (Deru, 2026-11-06):** Names are per tribe, each
+> linked to a matriarch tree (not pan-Airawa). `Qazhkar`, `Dozkai`, and `Tegzhir`
+> all fail the no-adjacent-consonants / no-`q` rules. Passing open-root
+> `weksa-placeholder` candidates live in [`sa-ueia/names.yaml`](./sa-ueia/names.yaml)
+> (`Goradaka` = `gora`+`daka`, `Gorakerath` = `gora`+`kerath`). Actual tribe
+> names are Deru's.
 
 ```yaml
 target:
@@ -198,7 +205,12 @@ namer:
 - **Preferred shape of choice (not a ruling):** pick by the meaning bundle, not
   by taste; all three pass the sound list, so sound is not a discriminator here.
 
-### A2. Mother tree (candidates: `Kharzdun`, `Qetoz`) — DRAFT
+### A2. Mother tree (`Kharzdun`, `Qetoz` superseded; `sa-ueia/names.yaml` draft root: `gora`, `Gorasara`) — DRAFT
+
+> **Superseded forms (Deru, 2026-11-06):** `Kharzdun` fails `kh`/`rz`/`zd` and
+> `Qetoz` fails `q`. Passing open-root `weksa-placeholder` forms in
+> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml): `gora` ("mother-tree body"),
+> `Gorasara` (`gora`+`sara`, "mother-tree web/network").
 
 ```yaml
 target:
@@ -237,7 +249,12 @@ target:
   the project owner rules the kind-word and the individual-tree-word must be
   separate and only one is given.
 
-### A3. Disconnected network (candidates: `Gisqat`, `Zhedkor`) — DRAFT
+### A3. Disconnected network (`Gisqat`, `Zhedkor` superseded; `sa-ueia/names.yaml` draft: `Zegedaka`) — DRAFT
+
+> **Superseded forms (Deru, 2026-11-06):** `Gisqat` fails `q`/`sq` and `Zhedkor`
+> fails `zh`/`dk`. Passing open-root `weksa-placeholder` candidate in
+> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml): `Zegedaka` (`zege`+`daka`,
+> "severed, still keeping memory").
 
 ```yaml
 target:
@@ -277,7 +294,13 @@ target:
   word (adjective for any severed tree) and the candidate is a *noun for the
   polity*, or vice versa.
 
-### A4. Imperial exonym for the natives (`Tkarzet`) — DRAFT
+### A4. Imperial exonym for the natives (`Tkarzet` superseded; `sa-ueia/names.yaml` drafts: `Tezasara`, `Saratezaur`) — DRAFT
+
+> **Superseded form (Deru, 2026-11-06):** `Tkarzet` fails `tk`/`rz`. Passing
+> open-root `weksa-placeholder` candidates in
+> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml): `Tezasara` (`teza`+`sara`,
+> "order/ordinance network") and `Saratezaur` (`sara`+`teza`+`ur`, "network
+> awaiting order").
 
 ```yaml
 target:
@@ -333,7 +356,17 @@ memory technology or route consequence (`language-design.md`, design target).
 The sound rules available are R-S1..R-S8 and R-A5; the inventory, syllable
 shapes and stress are still open.
 
-### S1. Sa'ueia self-name (candidates: `Ellumaiwa`, `Sauwele`) — DRAFT
+### S1. Sa'ueia self-name (`Ellumaiwa` superseded; `Sauwele` too close to `Sa'ueia`) — DRAFT
+
+> **Superseded in rationale and form (Deru, 2026-11-06):** No reputation
+> attaches to remembering, the partner, or the memory — only *sharing* memory
+> and knowledge is culturally emphasised. `Ellumaiwa` fails `ll` (no doubled
+> letters anywhere). Compounds are **head-initial** (main word first, e.g.
+> `ilawerum` = walk of knowledge). Passing `weksa-placeholder` Sa'ueia drafts in
+> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml) that keep the head-initial
+> pattern: `Manoila` (`mano`+`ila`), `Selamuna` (`sela`+`muna`), `Ilamuna`
+> (`ila`+`muna`), `Ilarena` (`ila`+`rena`), `Munaila` (`muna`+`ila`), `Kasu`,
+> `Kasumuna`, `Olunerena`, `Munasulo`.
 
 ```yaml
 target:
@@ -413,6 +446,11 @@ target:
   used for a camp; it replaces `olune` without Deru's say.
 
 ### S3. Route as obligation (no candidate) — DRAFT
+
+> **Note (Deru, 2026-11-06):** Sharing memory/knowledge carries no reputation
+> weight; any obligation sense here must rest on reciprocity/passage, not
+> memory-as-currency. Compounds are **head-initial** (main word first, as in
+> `ilawerum` = walk of knowledge).
 
 ```yaml
 target:

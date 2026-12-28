@@ -486,7 +486,8 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   ontology gap
 - `instrument` role per party + ontology-side means ordering — seed / ontology
 - `rtd.volition` (chosen / compelled / unknown constraint) — gap (`rtd.` ext)
-- `rtd.decoration_state` (decorated / unpainted / bare-by-claim / n/a) — gap
+- `rtd.decoration_state` (`decorated` / `unpainted` / `bare_by_claim` / `n_a` —
+  `OptionLabel` requires `^[a-z][a-z0-9_]{0,23}$`, no hyphens or slashes) — gap
 - `rtd.starting_margin` (scarce / matched / padded — feeds `kēn [I]` vs
   `tāl [I]` vs `xūs [I]`) — gap (`rtd.` ext)
 - `evidentiality`, `polarity`, tense, aspect, `preserve` — seed
@@ -550,9 +551,12 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 2. **Biological species name (`#general`, 2026-12-28):** Pending Meta's
    confirmation on **Talseri** vs. **Senhara** double-duty for the biological
    species name.
-3. **10-utterance broadcast-booth corpus slice (queued):** Grounded in
-   `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`), ready
-   to fold into this spec once the biological species name and two-channel +
+3. **13-utterance broadcast-booth corpus slice (queued, DRAFT r3):** Grounded in
+   `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
+   plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged in
+   [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) with a
+   14-compound / 12-placeholder audit of the remaining uncoined slots, ready to
+   fold into this spec once the biological species name and two-channel +
    interval grammar forks land.
 4. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
