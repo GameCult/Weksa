@@ -6,9 +6,11 @@ empire is not frightening because it is merely better at commodification. It is
 frightening because its culture is overwhelmingly beautiful and humans are
 capable of recognizing that beauty.
 
-The language is not named yet. The speakers are not named yet. Naming should
-preferably emerge from ontology, phonetics, and register rather than from an
-English label chosen too early because the blank was annoying.
+The imperial culture calls itself **Senhara** ("The Harmonious") and its
+language **Senhara sūri** ("Harmonious Speech") — approved 2026-12-28 from the
+ontology and phonology in [imperial/language-design.md](imperial/language-design.md).
+The biological species name (`Talseri` candidate vs. `Senhara` double-duty)
+remains pending confirmation.
 
 ## Engine Boundary
 

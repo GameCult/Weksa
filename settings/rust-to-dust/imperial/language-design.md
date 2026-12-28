@@ -4,16 +4,21 @@ Status: **DRAFT r1 (reconciled 2026-12-28).** First conlang project for Rust to
 Dust. Evidence and rulings carry explicit provenance tags below; everything
 tagged `[I]` or `[E→I]` remains a proposal until the operator rules on it.
 
-The Imperial culture's name for itself is **Senhara** (`sēn` "painted scale /
-finish" + `hāra` "Dao", HTR `/seːn.haː.ra/`, human clip *Senha*), approved by
-Meta on 2026-12-28 (`[E: rtd-imperial-culture-name-senhara]`, `#general` event
-`-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`) as representing their unifying
-principle. The **language name** (`Kalsuri` candidate), **biological species
-name** (`Talseri` candidate vs. `Senhara` double-duty), and **two-channel +
-interval grammar split** remain `[I]` pending Meta's confirmation. Working slug:
-`rtd-imperial` (in-world prestige register: **High Imperial**
-`[E: high-imperial-morphology-independent]`). Section 5 records the approved
-culture name alongside the open candidates and fourteen foundational roots.
+The Imperial culture's name for itself is **Senhara** ("The Harmonious", `sēn`
+"painted scale / finish" + `hāra` "Dao", HTR `/seːn.haː.ra/`, human clip
+*Senha*), approved by Meta on 2026-12-28 (`[E: rtd-imperial-culture-name-senhara]`,
+`#general` event `-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`) as representing their
+unifying principle. The language's native name is **Senhara sūri** ("Harmonious
+Speech", `sēn + hāra + sūri`, HTR `/seːn.haː.ra suː.ri/`), approved by Meta on
+2026-12-28 (`[E: rtd-imperial-language-name-senhara-suri]`, `#general` events
+`-1AEPPnavBSglSY` and `bashVDyeSh02s6laj_bjUnaVCbLT5JKONXOsKx7aYwvfiA`, retiring
+`Kalsuri` as a language-name candidate while keeping `kāl` "chosen constraint"
+in the lexicon). Working slug: `rtd-imperial` (in-world prestige register:
+**High Imperial** `[E: high-imperial-morphology-independent]`). The **biological
+species name** (`Talseri` candidate vs. `Senhara` double-duty) and **two-channel
++ interval grammar split** remain `[I]` pending Meta's confirmation. Section 5
+records the approved names alongside the open biological-species candidate and
+fourteen foundational roots.
 
 ## How To Read This
 
@@ -394,26 +399,30 @@ below specifies its **abstract twin-syrinx profile** (the actual language
 identity) alongside its **Human-Tract Realization (HTR)**, every citation
 obeying the HTR `(C)V(C)` phonotactics above (`a i u e`, codas `s n l ʔ` only).
 
-### Approved culture name `[E]` & open naming candidates `[I]`
+### Approved names `[E]` & open biological-species candidate `[I]`
 
-Three compounds derived strictly from the fourteen roots defined below
-(avoiding Airawa's voiced dorsals `g d q` and Sa'ueia's soft flow; all
-pronounceable in HTR and natural to clip in human slang):
+Derived strictly from the fourteen roots defined below (avoiding Airawa's
+voiced dorsals `g d q` and Sa'ueia's soft flow; all pronounceable in HTR and
+natural to clip in human slang):
 
-1. **Senhara — Imperial culture's name for itself `[E: rtd-imperial-culture-name-senhara, #general 2026-12-28T12:28Z -UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I]`**
-   (native compound `sēn + hāra`, HTR `/seːn.haː.ra/`, human clip *Senha*):
+1. **Senhara ("The Harmonious") — Imperial culture's name for itself `[E: rtd-imperial-culture-name-senhara, rtd-imperial-language-name-senhara-suri]`**
+   (native compound `sēn + hāra`, HTR `/seːn.haː.ra/`, human clip *Senha*;
+   `#general` 2026-12-28T12:28Z `-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`, cultural
+   gloss `"The Harmonious"` recorded 2026-12-28T12:31Z–12:33Z): literally
    *"those whose form is in accord."* Approved as the Imperial culture's own
    autonym, representing their unifying principle. Low anchor holds open bright
    `sēn` (painted scale / visible finish) resolving cleanly into the `2:1`
    octave lock of `hāra` (Dao). *(Whether `Senhara` also serves as the
    biological species name or stays strictly cultural remains pending Meta's
    confirmation below.)*
-2. **Kalsuri — language name candidate `[I — pending Meta's confirmation]`**
-   (native compound `kāl + sūri`, HTR `/kaːl.suː.ri/`, human clip *Suri*):
-   *"the bounded voices"* / *"those who sing within the cut."* Sharp labial
-   gate onset (`kāl`, chosen constraint) opening into twin-voice overtone
-   shimmer (`sūri`). Proposed specifically as the native name of the language
-   (High Imperial) rather than the culture.
+2. **Senhara sūri ("Harmonious Speech") — approved language name `[E: rtd-imperial-language-name-senhara-suri]`**
+   (native phrase `sēn + hāra` + `sūri`, HTR `/seːn.haː.ra suː.ri/`; `#general`
+   2026-12-28T12:31Z–12:33Z `-1AEPPnavBSglSY` and
+   `bashVDyeSh02s6laj_bjUnaVCbLT5JKONXOsKx7aYwvfiA`): *"Harmonious Speech"* —
+   the twin-voiced living speech (`sūri`) of the Harmonious (`Senhara`).
+   *(Rejected-path note: `Kalsuri` = `kāl + sūri` is retired as a language-name
+   candidate; the root `kāl` "chosen constraint" remains core in the grammar
+   and lexicon below.)*
 3. **Talseri — biological species name candidate `[I — pending Meta's confirmation vs. Senhara double-duty]`**
    (native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip *Talser*):
    *"the finished stillness."* Anchors on `tāl` (ancient sense: unshaken
@@ -421,7 +430,7 @@ pronounceable in HTR and natural to clip in human slang):
    filigree (`sēri`). Proposed if the biological species carries a distinct
    autonym apart from the pan-imperial culture `Senhara`.
 
-### Core lexicon roots (14 foundational seeds) `[I; sēn & hāra anchored by Senhara]`
+### Core lexicon roots (14 foundational seeds) `[I; sēn, hāra & sūri anchored by Senhara sūri]`
 
 | HTR citation | Abstract twin-syrinx profile (low / high / aperture / Q) | Context-tagged senses (no single English gloss) |
 |---|---|---|
@@ -481,6 +490,13 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   event `-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`) — **Senhara** (`sēn` "painted
   scale/finish" + `hāra` "Dao") is approved as the Imperial culture's name for
   itself, representing their unifying principle.
+- `weksa-body:ruling:rtd-imperial-language-name-senhara-suri` (2026-12-28,
+  `#general` events `-1AEPPnavBSglSY` and
+  `bashVDyeSh02s6laj_bjUnaVCbLT5JKONXOsKx7aYwvfiA`) — **Senhara sūri**
+  ("Harmonious Speech", `sēn + hāra + sūri`, HTR `/seːn.haː.ra suː.ri/`) is
+  approved as the language name for `rtd-imperial`, with **"The Harmonious"**
+  recorded as `Senhara`'s cultural gloss; `Kalsuri` retired as a language-name
+  candidate (`kāl` stays in the lexicon).
 - `weksa-body:ruling:imperial-voice-syrinx` — space daoists; vocal organ leans
   syrinx (sketch), far from human morphology; script is not a transliteration
   target.
@@ -519,13 +535,13 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    Meta's confirmation on whether the interval between low and high voices
    carries **stance & path-fit appraisal** (recommended above) or syntactic
    clause relation.
-2. **Language name & biological species name (`#general`, 2026-12-28):**
-   Pending Meta's confirmation on **Kalsuri** as the language name and
-   **Talseri** vs. **Senhara** double-duty for the biological species name.
+2. **Biological species name (`#general`, 2026-12-28):** Pending Meta's
+   confirmation on **Talseri** vs. **Senhara** double-duty for the biological
+   species name.
 3. **10-utterance broadcast-booth corpus slice (queued):** Grounded in
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`), ready
-   to fold into this spec once the open naming and two-channel + interval
-   grammar forks land.
+   to fold into this spec once the biological species name and two-channel +
+   interval grammar forks land.
 4. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
    from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *

@@ -58,10 +58,11 @@ feeling they were somehow better off fishing.
 
 ## Naming Status
 
-The imperial culture's name for itself is **Senhara** (`sēn` "painted scale /
-finish" + `hāra` "Dao"), representing their unifying principle (approved
-2026-12-28, `weksa-body:ruling:rtd-imperial-culture-name-senhara`). The language
-name and biological species name remain pending confirmation in
-[imperial/language-design.md](imperial/language-design.md); names emerge from
-the language project's ontology and phonetics rather than from English-facing
-branding.
+The imperial culture's name for itself is **Senhara** ("The Harmonious", `sēn`
+"painted scale / finish" + `hāra` "Dao"), representing their unifying principle
+(approved 2026-12-28, `weksa-body:ruling:rtd-imperial-culture-name-senhara`).
+Their language is **Senhara sūri** ("Harmonious Speech", `sēn + hāra + sūri`,
+HTR `/seːn.haː.ra suː.ri/`, approved 2026-12-28,
+`weksa-body:ruling:rtd-imperial-language-name-senhara-suri`). The biological
+species name (`Talseri` candidate vs. `Senhara` double-duty) remains pending
+confirmation in [imperial/language-design.md](imperial/language-design.md).
