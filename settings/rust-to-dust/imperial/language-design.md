@@ -4,11 +4,16 @@ Status: **DRAFT r1 (reconciled 2026-12-28).** First conlang project for Rust to
 Dust. Evidence and rulings carry explicit provenance tags below; everything
 tagged `[I]` or `[E→I]` remains a proposal until the operator rules on it.
 
-The language and species still have no canon name. Working slug: `rtd-imperial`
-(in-world prestige register: **High Imperial** `[E: high-imperial-morphology-independent]`).
-Section 5 drafts three `[I]` species-name candidates and fourteen foundational
-roots derived from the ontology and twin-syrinx acoustics below, for operator
-selection.
+The Imperial culture's name for itself is **Senhara** (`sēn` "painted scale /
+finish" + `hāra` "Dao", HTR `/seːn.haː.ra/`, human clip *Senha*), approved by
+Meta on 2026-12-28 (`[E: rtd-imperial-culture-name-senhara]`, `#general` event
+`-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`) as representing their unifying
+principle. The **language name** (`Kalsuri` candidate), **biological species
+name** (`Talseri` candidate vs. `Senhara` double-duty), and **two-channel +
+interval grammar split** remain `[I]` pending Meta's confirmation. Working slug:
+`rtd-imperial` (in-world prestige register: **High Imperial**
+`[E: high-imperial-morphology-independent]`). Section 5 records the approved
+culture name alongside the open candidates and fourteen foundational roots.
 
 ## How To Read This
 
@@ -381,7 +386,7 @@ English first are unfolded HTR evaluation tags (`sīra [I]`, `xūs [I]`,
 `kāl [I]`, `hāra [I]`) and compressed prestige labels — kids trading broadcast
 appraisal words as slang memes (`../setting.md`).
 
-## 5. Draft Naming & Core Lexicon Seed [I — PROPOSALS, NOT CANON]
+## 5. Naming Status & Core Lexicon Seed
 
 Per [dao-ontology.md](dao-ontology.md) Section 3, native terms carry
 **context-tagged senses** rather than one-to-one English glosses. Each root
@@ -389,39 +394,34 @@ below specifies its **abstract twin-syrinx profile** (the actual language
 identity) alongside its **Human-Tract Realization (HTR)**, every citation
 obeying the HTR `(C)V(C)` phonotactics above (`a i u e`, codas `s n l ʔ` only).
 
-### Species / polity name candidates [I]
+### Approved culture name `[E]` & open naming candidates `[I]`
 
-Three candidates derived strictly from the fourteen roots defined below
+Three compounds derived strictly from the fourteen roots defined below
 (avoiding Airawa's voiced dorsals `g d q` and Sa'ueia's soft flow; all
 pronounceable in HTR and natural to clip in human slang):
 
-1. **Senhara** (native compound `sēn + hāra`, HTR `/seːn.haː.ra/`, human clip
-   *Senha*): *"those whose form is in accord."* Low anchor holds open bright
-   `sēn` (visible finish / painted scale) resolving cleanly into the `2:1`
-   octave lock of `hāra` (Dao). Emphasizes aesthetic presentation and path-fit;
-   carries the quiet irony that their own name asserts finished harmony.
-   *Gives up:* less explicit reference to chosen constraint or the twin-voice
-   organ.
-2. **Kalsuri** (native compound `kāl + sūri`, HTR `/kaːl.suː.ri/`, human clip
-   *Suri*): *"the bounded voices"* / *"those who sing within the cut."* Sharp
-   labial gate onset (`kāl`, chosen constraint) opening into twin-voice overtone
-   shimmer (`sūri`). Emphasizes discipline and vocal morphology directly.
-   *Gives up:* feels slightly more martial/warrior-narrow than a whole
-   galaxy-spanning civilian civilization.
-3. **Talseri** (native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip
-   *Talser*): *"the finished stillness."* Anchors on `tāl` (ancient sense:
-   unshaken stillness; end-of-history sense: the comfort ache) draped in
-   high-register filigree (`sēri`). Deeply poignant once the player learns
-   `tāl` soured from stillness into ache at the end of history.
-   *Gives up:* relies on historical semantic drift to explain why an ancient
-   empire would bear an ache-colored root in its own autonym.
+1. **Senhara — Imperial culture's name for itself `[E: rtd-imperial-culture-name-senhara, #general 2026-12-28T12:28Z -UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I]`**
+   (native compound `sēn + hāra`, HTR `/seːn.haː.ra/`, human clip *Senha*):
+   *"those whose form is in accord."* Approved as the Imperial culture's own
+   autonym, representing their unifying principle. Low anchor holds open bright
+   `sēn` (painted scale / visible finish) resolving cleanly into the `2:1`
+   octave lock of `hāra` (Dao). *(Whether `Senhara` also serves as the
+   biological species name or stays strictly cultural remains pending Meta's
+   confirmation below.)*
+2. **Kalsuri — language name candidate `[I — pending Meta's confirmation]`**
+   (native compound `kāl + sūri`, HTR `/kaːl.suː.ri/`, human clip *Suri*):
+   *"the bounded voices"* / *"those who sing within the cut."* Sharp labial
+   gate onset (`kāl`, chosen constraint) opening into twin-voice overtone
+   shimmer (`sūri`). Proposed specifically as the native name of the language
+   (High Imperial) rather than the culture.
+3. **Talseri — biological species name candidate `[I — pending Meta's confirmation vs. Senhara double-duty]`**
+   (native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip *Talser*):
+   *"the finished stillness."* Anchors on `tāl` (ancient sense: unshaken
+   stillness; end-of-history sense: the comfort ache) draped in high-register
+   filigree (`sēri`). Proposed if the biological species carries a distinct
+   autonym apart from the pan-imperial culture `Senhara`.
 
-**Recommendation [I]:** **Senhara** for an ancient, stately autonym of aesthetic
-accord, or **Talseri** if we want the empire's own name to carry semantic drift
-from *"unshaken stillness"* → *"the ache of having nothing left to strive
-against."* Both wait on Meta's ear.
-
-### Core lexicon roots (14 foundational seeds) [I]
+### Core lexicon roots (14 foundational seeds) `[I; sēn & hāra anchored by Senhara]`
 
 | HTR citation | Abstract twin-syrinx profile (low / high / aperture / Q) | Context-tagged senses (no single English gloss) |
 |---|---|---|
@@ -476,7 +476,11 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 
 ### In-force rulings reconciled here (all in `weksa-body`)
 
-**Operator rulings & sketches (2026-11-20):**
+**Operator rulings & sketches (2026-11-20 & 2026-12-28):**
+- `weksa-body:ruling:rtd-imperial-culture-name-senhara` (2026-12-28, `#general`
+  event `-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`) — **Senhara** (`sēn` "painted
+  scale/finish" + `hāra` "Dao") is approved as the Imperial culture's name for
+  itself, representing their unifying principle.
 - `weksa-body:ruling:imperial-voice-syrinx` — space daoists; vocal organ leans
   syrinx (sketch), far from human morphology; script is not a transliteration
   target.
@@ -510,14 +514,21 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   Design reconciliation and AquaSynth vocal-tract prototyping can proceed
   without blocking `weksa-lowering`.
 
-### Open operator forks
-1. **Interval assignment (`#general`, 2026-12-28):** Confirm whether the
-   interval between low and high voices carries **stance & path-fit appraisal**
-   (recommended above) or syntactic clause relation.
-2. **Species name:** Choose among `Senhara`, `Kalsuri`, `Talseri` (or steer a
-   different root compound) once the sound sits right.
-3. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
+### Open operator forks & queued slice
+1. **Two-channel + interval grammar split (`#general`, 2026-12-28):** Pending
+   Meta's confirmation on whether the interval between low and high voices
+   carries **stance & path-fit appraisal** (recommended above) or syntactic
+   clause relation.
+2. **Language name & biological species name (`#general`, 2026-12-28):**
+   Pending Meta's confirmation on **Kalsuri** as the language name and
+   **Talseri** vs. **Senhara** double-duty for the biological species name.
+3. **10-utterance broadcast-booth corpus slice (queued):** Grounded in
+   `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`), ready
+   to fold into this spec once the open naming and two-channel + interval
+   grammar forks land.
+4. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
    from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *
    tension` sweep law if unison is ever desired) so Meta can *hear* pure octave
-   lock vs. `~15:8` ache-rub vs. FM load-detuned `xūs` before locking any names.
+   lock vs. `~15:8` ache-rub vs. FM load-detuned `xūs` before locking any
+   further phonetic choices.

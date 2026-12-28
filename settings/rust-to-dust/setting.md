@@ -56,8 +56,12 @@ feeling they were somehow better off fishing.
 - The empire does not need humans to love it. It needs human life to route
   through imperial meanings.
 
-## Open Naming
+## Naming Status
 
-The aliens and their language are not named yet. Names should preferably emerge
-from the first language project's ontology and phonetics rather than from
-English-facing branding.
+The imperial culture's name for itself is **Senhara** (`sēn` "painted scale /
+finish" + `hāra` "Dao"), representing their unifying principle (approved
+2026-12-28, `weksa-body:ruling:rtd-imperial-culture-name-senhara`). The language
+name and biological species name remain pending confirmation in
+[imperial/language-design.md](imperial/language-design.md); names emerge from
+the language project's ontology and phonetics rather than from English-facing
+branding.
