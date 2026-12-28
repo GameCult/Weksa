@@ -17,10 +17,18 @@ Claims carry the same tags as `language-design.md`:
 
 [E] The empire's value system centres on one concept that human words only
 loosely map. Its working label is **Dao**, a **placeholder** that Meta accepted
-until a native name and sound exist. It means living well: roughly
-self-actualization. Everyone is given gifts so that they may be used; getting
-better at what one does is close to divine; presenting oneself is something
-everyone must do.
+until a native name and sound exist (draft `[I]` root candidate: `hāra` in
+[language-design.md](language-design.md), Section 5). It means living well:
+roughly self-actualization. Everyone is given gifts so that they may be used;
+getting better at what one does is close to divine; presenting oneself is
+something everyone must do.
+
+[E: #general, 2026-12-17] At the end of history, unbroken privilege and unmarked
+comfort create an **ache** rather than a boast: pampered stillness deprives
+citizens of the real friction that sharpens a gift. That is why the empire
+glorifies heroes who build mastery **from nothing** (draft `[I]` roots `tāl`
+and `kēn` in [language-design.md](language-design.md)) and watches human arenas
+as a living spectacle of the Dao.
 
 [E→I] What follows, and what this ontology therefore does *not* use:
 
