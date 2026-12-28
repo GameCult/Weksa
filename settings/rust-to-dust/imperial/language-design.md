@@ -555,7 +555,7 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
    plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged in
    [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) with a
-   14-compound / 12-placeholder audit of the remaining uncoined slots, ready to
+   13-compound / 12-placeholder audit of the remaining uncoined slots, ready to
    fold into this spec once the biological species name and two-channel +
    interval grammar forks land.
 4. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
