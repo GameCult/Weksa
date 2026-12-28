@@ -31,19 +31,29 @@ surface text and a trace. The campaign makes that design real for a live
 reader, and gives Weksa's Persona a working body when her mind
 (`eureka-body:follow_up:weksa-mind`) wakes.
 
-## Body today (facts: docs/research/2026-10-29-weksa-substrate-facts.md)
+## Live substrate (reconciled 2026-12-28; 2026-10-29 opening baseline in `docs/research/2026-10-29-weksa-substrate-facts.md`)
 
-- The interlingua is a prose standard (`interlingua-standard.md`, 0.1-draft)
-  with no machine schema and no validator. Its only producer is a stub that
-  wraps raw text; its only consumer passes packets through unvalidated.
-- No lowering exists in code. `lowerInterlinguaToSpeechText` returns the
-  supplied text. The "LLM-free hot path" is a design statement. Real lowerings
-  so far are hand-run LLM prompts and hand-authored fixtures.
-- The daemon is a Node shim for one MiMo TTS command, runs nowhere, and is an
-  Idunn target only in the Starfire-local profile. Eve surfaces are quarantined
-  (55c75e3).
-- Her Face state is VoidBot-shaped (`.voidbot/state/weksa.cc`), not
-  `gamecult.persona_state.v0`; 41 files carry stale machine paths.
+- The interlingua has typed Rust structures, 11 published JSON Schemas in
+  `schemas/cultnet/` (including `weksa.interlingua_packet.schema.json`,
+  `weksa.ontology_entry.schema.json`, `weksa.scene.schema.json`, and
+  `weksa.speaker.schema.json`), CultCache stores under `data/`, and a live
+  validator and CLI in `crates/weksa` (`weksa validate`, `corpus`, `inventory`,
+  `entity`, `ontology`, `scene`, `packet`, `pronounce`, `score`, `split`,
+  `loop`, `schema`).
+- Prompt-driven staged-distill lowering (`weksa loop open|round|cycle`) and
+  scoring (`weksa score`: chrF, meaning cosine, leak diagnostics) are live in
+  `crates/weksa` alongside `data/ontology/ontology.cc` (en-US and ja-JP). The
+  earlier JS `lowerInterlinguaToSpeechText` stub left `main` when the Node
+  daemon was parked; deterministic Grammatical Framework rendering
+  (`weksa-lowering:ruling:deterministic-conlang-pivot`, `gf-adopted`) is the
+  ruled target renderer.
+- No Node daemon runs on `main`: the earlier Node MiMo-TTS shim is parked at
+  tag `parked/weksa-node-body`. Eve surfaces remain quarantined (`55c75e3`),
+  and no new Eve surface has been added.
+- Weksa's live Face state is stored as `gamecult.persona_state.v0` in Huginn
+  (`huginn@weksa.service`, served by `mind-face@weksa.service` on Yggdrasil;
+  `huginn persona get`), superseding the legacy VoidBot `.voidbot/state/weksa.cc`
+  format.
 
 ## Prior art (docs/research/2026-10-29-interlingua-lowering-prior-art.md)
 
@@ -83,10 +93,14 @@ reader, and gives Weksa's Persona a working body when her mind
 - `corpus-clean`: no corpus item comes from Discord or another source whose
   terms forbid training use.
 
-## Open forks (questions in the mind)
+## Opening forks (now ruled in `weksa-lowering`)
 
-- Lowerer shape: deterministic, model, or both with one contract.
-- What the loop's metric is, and where the corpus comes from.
+- Lowerer shape: answered by `weksa-lowering:ruling:deterministic-conlang-pivot`
+  and `weksa-lowering:ruling:gf-adopted` (GF deterministic renderer; current
+  prompted `weksa loop` is the calibration/staged-distill bed).
+- Metric and corpus: answered by `weksa-lowering:ruling:golf-metric-automatic`
+  and `weksa-lowering:ruling:corpus-cast-plus-public-domain`. See
+  `huginn rulings weksa-lowering` for the full set in force.
 
 ## Not in scope
 
