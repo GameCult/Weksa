@@ -9,7 +9,9 @@ Claims carry the same tags as `language-design.md`:
 
 - **[E]** evidence: the source says it. Sources are Meta's words in #weksa on
   2026-11-06 (the Dao placeholder, the path-fit norm-breaking examples and
-  the Dao De Jing analogy) or a cited file under `settings/rust-to-dust/`.
+  the Dao De Jing analogy), Meta's `#general` semantic frame on 2026-12-17
+  (end-of-history comfort ache and the Dao of mastery from nothing), or a cited
+  file under `settings/rust-to-dust/`.
 - **[I]** invention: this draft proposes it; the operator can overrule it.
 - **[E→I]** extension: a source seed this draft develops.
 

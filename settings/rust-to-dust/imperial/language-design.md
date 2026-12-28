@@ -1,12 +1,12 @@
 # Rust to Dust Imperial Language: Design Spec
 
 Status: **DRAFT r1 (reconciled 2026-12-28).** First conlang project for Rust to
-Dust. Operator rulings are marked `[E]` with their Huginn ids; everything tagged
-`[I]` or `[E→I]` remains a proposal until the operator rules on it.
+Dust. Evidence and rulings carry explicit provenance tags below; everything
+tagged `[I]` or `[E→I]` remains a proposal until the operator rules on it.
 
 The language and species still have no canon name. Working slug: `rtd-imperial`
 (in-world prestige register: **High Imperial** `[E: high-imperial-morphology-independent]`).
-Section 5 drafts three `[I]` species-name candidates and twelve foundational
+Section 5 drafts three `[I]` species-name candidates and fourteen foundational
 roots derived from the ontology and twin-syrinx acoustics below, for operator
 selection.
 
@@ -14,20 +14,26 @@ selection.
 
 Every claim carries a tag:
 
-- **[E]** evidence: setting prose, an in-force Operator ruling in Huginn
-  (`weksa-body`), or verified source code in `GameCult/AquaSynth`.
+- **[E]** evidence: setting prose, an in-force **Operator** ruling/sketch in
+  Huginn (`weksa-body`), the 2026-12-17 `#general` semantic frame, or verified
+  source code in `GameCult/AquaSynth`. Where an Operator ruling explicitly
+  marks an idea as *"Sketches, not decided"*, this spec preserves that sketch
+  status rather than promoting it to settled canon.
+- **[M]** Mind ruling: an in-force `authority: Mind` ruling in `weksa-body`
+  (2026-11-05), distinct from Operator rulings.
 - **[I]** invention: this draft proposes it. The operator can overrule it, and
   it is the part most worth attacking.
-- **[E→I]** extension: a source seed or Operator ruling this draft develops.
+- **[E→I]** extension: a source seed or ruling this draft develops.
 
-Sources read: everything under `settings/rust-to-dust/` (`README`, `setting`,
-`aliens`, `story`, `battle-royale`, `language-design`, `imperial/dao-ontology`),
-the five 2026-11-20 Operator rulings in `weksa-body` (`imperial-voice-syrinx`,
+Sources read: everything under `settings/rust-to-dust/` (`../README.md`,
+`../setting.md`, `../aliens.md`, `../story.md`, `../battle-royale.md`,
+`../language-design.md`, `dao-ontology.md`), the five 2026-11-20 Operator
+rulings in `weksa-body` (`imperial-voice-syrinx`,
 `high-imperial-morphology-independent`, `high-imperial-twin-syrinx`,
-`high-imperial-voice-split`, `every-language-is-multichannel`), the 2026-11-05
-Mind rulings, the 2026-12-17 `#general` semantic frame recorded in Weksa's
-persona state, Weksa's `docs/interlingua-standard.md`, `docs/language-model.md`,
-and `docs/targets/weksa-render.md` (invariant `voice-channels`), and AquaSynth's
+`high-imperial-voice-split`, `every-language-is-multichannel`), the four
+2026-11-05 Mind rulings in `weksa-body`, the 2026-12-17 `#general` semantic
+frame recorded in Weksa's persona state, Weksa's `docs/interlingua-standard.md`
+and `docs/language-model.md`, and `GameCult/AquaSynth`
 `patches/advanced/bird-syrinx-graph.aqua`, `patches/advanced/syrinx-voice.aqua`,
 and `tools/aqua-playground/lowered/advanced-bird-syrinx-graph.dsp`.
 
@@ -35,19 +41,19 @@ and `tools/aqua-playground/lowered/advanced-bird-syrinx-graph.dsp`.
 
 ### Who speaks it [E]
 
-The empire's core speakers are space daoists (`imperial-voice-syrinx`):
+The empire's core speakers are space daoists (`imperial-voice-syrinx`, sketch):
 reptilian, scale-decorating, organized around aesthetics as moral truth, where
-honor is devotion to aesthetic perfection in a chosen field (`aliens.md`). The
-empire is galaxy-spanning, so High Imperial is a **network language** held by
-its speakers to be eternal and perfect, and realizable by **any vocal
+honor is devotion to aesthetic perfection in a chosen field (`../aliens.md`).
+The empire is galaxy-spanning, so High Imperial is a **network language** held
+by its speakers to be eternal and perfect, and realizable by **any vocal
 morphology** (`high-imperial-morphology-independent`).
 
 Client species realize High Imperial through their own vocal tracts, take pride
-in getting as close as possible to the native twin-syrinx prestige realization,
-and many modify their bodies to close the gap
-(`high-imperial-morphology-independent`). Humans are not native speakers. They
-meet High Imperial through broadcasts, subtitles, memes, and unfolded
-human-tract loanwords (`language-design.md`, Registers).
+in getting as close as possible to the native prestige realization, and many
+modify their bodies to close the gap (`high-imperial-morphology-independent`).
+Humans are not native speakers. They meet High Imperial through broadcasts,
+subtitles, memes, and unfolded human-tract loanwords (`../language-design.md`,
+Registers).
 
 ### The end-of-history semantic frame [E: #general, 2026-12-17]
 
@@ -59,39 +65,43 @@ Dao of mastery from nothing), and they watch humanity's crude, desperate arena
 fights and refusals as a living spectacle of the Dao they can no longer easily
 touch at home.
 
-This frame governs the entire lexicon and stance mapping:
+This frame governs the entire lexicon and stance mapping [E→I]:
 - Comfort without friction is not triumph; it is a quiet deprivation.
 - Rough human craft driven by real stakes draws genuine tenderness, envy, and
-  aesthetic respect — not mere condescension.
+  aesthetic respect, not mere condescension.
 - Chosen constraint (fighting in a stock salvage hull, or speaking with
-  disciplined restraint under pressure) is how a privileged imperial manufactures
-  real friction on purpose.
+  disciplined restraint under pressure) is how a privileged imperial
+  manufactures real friction on purpose.
 
 ### Speech situations [E→I]
 
-`language-design.md` lists registers. Each is modeled as a situation with a
+`../language-design.md` lists registers. Each is modeled as a situation with a
 speaker, an addressee, and a stake:
 
 | Situation | Speaker → addressee | Stake | Source |
 |---|---|---|---|
-| Broadcast commentary | commentator → mass imperial audience, about a performer | rendering an aesthetic verdict in real time | E (battle-royale) |
+| Broadcast commentary | commentator → mass imperial audience, about a performer | rendering an aesthetic verdict in real time | E (`../battle-royale.md`) |
 | High honor speech | warrior or master → rival, patron, or witness | binding a vow, naming a performance | E (register list) |
 | Warrior discourse | practitioner ↔ practitioner of one field | form, discipline, challenge | E (register list) |
-| Commercial acquisition | buyer ↔ seller, or buyer → cultural object | access and integration phrased as uplift | E (setting: commerce as delivery rail) |
-| Panel-show media | host ↔ guest before an audience | turning the guest's stance into performance | E (story: the panel) |
-| Tourist admiration | tourist → anything | consuming a safe spectacle | E (aliens: tourists) |
+| Commercial acquisition | buyer ↔ seller, or buyer → cultural object | access and integration phrased as uplift | E (`../setting.md`: commerce as delivery rail) |
+| Panel-show media | host ↔ guest before an audience | turning the guest's stance into performance | E (`../story.md`: the panel) |
+| Tourist admiration | tourist → anything | consuming a safe spectacle | E (`../aliens.md`: tourists) |
 | Address to humans | any → human | uplift, fascination, appraisal, quiet envy | E→I (2026-12-17 frame) |
 
-The first proving slice remains **broadcast commentary** [E] (`battle-royale.md`).
+The first proving slice remains **broadcast commentary** [E]
+(`../battle-royale.md`).
 
-### Status ladder [E: rtd-imperial-two-axis-status; E→I details]
+### Status ladder [M: rtd-imperial-two-axis-status; steps kept tagged I]
 
-Status is two axes, not one:
+Per `weksa-body:ruling:rtd-imperial-two-axis-status` (`authority: Mind`,
+2026-11-05), status is ruled as two axes (field and standing, by claim versus
+demonstrated constraint), while the five-step ladder itself remains explicitly
+tagged **[I]**:
 
-- **Field.** The discipline one is devoted to (combat, speech, hosting, trade,
-  politics, art). Honor is field-relative [E]. A master of one field has no
+- **Field [E]:** The discipline one is devoted to (combat, speech, hosting,
+  trade, politics, art). Honor is field-relative; a master of one field has no
   rank in another.
-- **Standing in the field**, by *claim and demonstrated constraint*, not by
+- **Standing in the field [I],** by *claim and demonstrated constraint*, not by
   force:
   1. **Unclaimed.** No decoration in a field. By default a failure to present
      oneself (heresy against Dao), unless path-true ([dao-ontology.md](dao-ontology.md)).
@@ -100,98 +110,125 @@ Status is two axes, not one:
   3. **Practitioner.** Decorated, with constraint demonstrated in the field.
   4. **Master.** Constraint demonstrated before witnesses.
   5. **Exemplar.** Master whose form others cite.
-- **Bare-by-claim** sits off the ladder: going unpainted as a claim that the
-  performance alone is art [E]. The grammar marks it as *path-true*, not low.
+- **Bare-by-claim [E→I]** sits off the ladder: going unpainted as a claim that
+  the performance alone is art [E]. The grammar marks it as *path-true*, not
+  low.
 
 ## 2. Multichannel Architecture & Vocal-Tract Realizations
 
-### Abstract contrasts first, morphology downstream [E]
+### Abstract contrasts first, morphology downstream
 
 Three 2026-11-20 Operator rulings reshape the earlier r0 phonology completely:
 
-1. **No language is text-only** (`every-language-is-multichannel`). Every
+1. **No language is text-only [E: every-language-is-multichannel].** Every
    Weksa language renders a set of channels (English and Japanese render at
    least segmental + prosodic channels); written text is a deterministic lossy
-   projection.
-2. **High Imperial is morphology-independent**
-   (`high-imperial-morphology-independent`). The language's sound system is
-   defined as **abstract multichannel contrasts** (carrier contour, harmonic
-   layering, interval relation, global aperture, gating, and timbral purity),
-   not as human IPA segments. Each species' vocal tract is a realization of
-   those abstract contrasts, and closeness to the native twin-syrinx prestige
-   realization is a social gradient.
-3. **Native prestige body: twin syrinxes an octave apart at rest**
-   (`imperial-voice-syrinx`, `high-imperial-twin-syrinx`). Imperials have two
-   syrinxes resting an octave apart (`2:1`), so they natively harmonize with
-   themselves. Poets weave dense fractals of layered meaning across the
-   formants and frequencies of both voices — packing what sounds to human ears
-   like a single sculpted word with a paragraph of meaning. Their script encodes
-   these layered forms directly and is **not** a transliteration target into
-   human orthography (`imperial-voice-syrinx`).
+   projection, and High Imperial's two voices each carry their own prosody.
+2. **High Imperial is morphology-independent [E: high-imperial-morphology-independent].**
+   The empire's eternal, perfect language is compatible with any vocal
+   morphology; client species realize it through their own tracts and take
+   pride in closeness (many modify their bodies to get closer).
+   **[E→I design reading]:** the language's sound system is defined as abstract
+   multichannel contrasts (carrier contour, harmonic layering, interval
+   relation, global aperture, labial gating, and timbral purity), with each
+   species' vocal tract realizing those contrasts at varying closeness to the
+   prestige realization.
+3. **Native prestige body: twin syrinxes an octave apart at rest [E: imperial-voice-syrinx, high-imperial-twin-syrinx — Operator sketches, not yet finalized canon].**
+   Imperials have a syrinx-leaning vocal organ far from human vocal morphology,
+   specifically two syrinxes resting an octave apart (`2:1`), so speakers
+   natively harmonize with themselves. When a poet wants, High Imperial becomes
+   a dense fractal of layered meaning conveyed through the interplay of
+   formants and frequencies of both voices — letting a master pack what sounds
+   to human ears like a single word with a paragraph of meaning. **Density is
+   an abstract-level register, and round-trip parsing must recover every
+   layer** (`high-imperial-twin-syrinx`). Because of how far their vocal
+   morphology sits from human tracts, transliterating from their script into
+   human orthography is not a target (`imperial-voice-syrinx`) [E]; how their
+   script directly encodes layered forms belongs to a separate script cut
+   [E→I].
 
 **Supersession note:** The 2026-11-05 Mind ruling
-`rtd-imperial-human-stylized-tract` is superseded as the *language's* phonology
-by `high-imperial-morphology-independent` and `high-imperial-twin-syrinx`. Its
+`rtd-imperial-human-stylized-tract` (`authority: Mind`) is superseded as the
+*language's* phonology by the 2026-11-20 Operator rulings
+`high-imperial-morphology-independent` and `high-imperial-twin-syrinx`. Its
 human-pronounceable `(C)V(C)` inventory is retained below strictly as the
 **Human-Tract Realization (HTR)** — one client projection used for human speech,
 loanwords, and readable romanized glosses, never the source representation.
 
 ### Cross-check against AquaSynth's syrinx DSP [E: GameCult/AquaSynth]
 
-Inspected `F:\Projects\AquaSynth\patches\advanced\bird-syrinx-graph.aqua`,
+Inspected `GameCult/AquaSynth` `patches/advanced/bird-syrinx-graph.aqua`,
 `patches/advanced/syrinx-voice.aqua`, and
 `tools/aqua-playground/lowered/advanced-bird-syrinx-graph.dsp` (lines 1–238).
-The physical model gives concrete acoustic constraints that High Imperial's
-native realization must respect (and can exploit as grammar):
+The physical model imposes concrete acoustic constraints that High Imperial's
+native realization must respect (and can use as grammar):
 
 1. **Dual independent labia (`left_labium`, `right_labium`):**
    - Each side has its own bronchus (`left_bronchus`, `right_bronchus`), `mass`,
-     `stiffness`, `damping`, `pressure` (air drive), `opening` (labial gate),
-     and `tension` (pitch/Q control).
+     `stiffness`, `damping`, `pressure` (air drive, clamped by `clip01` to
+     `[0, 1]` at `.dsp:119, 155` even though slider max is `1.5`), `opening`
+     (labial gate), and `tension` (pitch/Q control).
    - Pitch obeys `f = (SR / 2π) * sqrt(stiffness_eff / mass)` where
      `stiffness_eff = stiffness * (0.55 + 1.10 * tension)`
-     (`advanced-bird-syrinx-graph.dsp:122-123, 158-159`).
-   - Across `tension ∈ [0, 1]`, each labium sweeps `sqrt(1.65 / 0.55) = √3 ≈ 1.732×`
-     (**~9.5 semitones**) continuously without register break.
-   - **Resting octave requirement:** The existing bird reference patch tunes
-     left and right nearly symmetric (`mass 0.24 / 0.25`, `stiffness 0.032 / 0.036`,
-     bird-high ~2.0–3.6 kHz at 48 kHz SR). To realize High Imperial's **octave
-     apart at rest** (`2:1`), an imperial syrinx patch needs a **`4:1` ratio of
+     (`.dsp:122-123, 158-159`).
+   - Across `tension ∈ [0, 1]`, each labium sweeps
+     `sqrt(1.65 / 0.55) = √3 ≈ 1.732×` (**~9.5 semitones**) continuously
+     without register break.
+   - **Resting octave requirement & minimum interval floor:** The reference
+     `bird-syrinx-graph.aqua` patch tunes left and right nearly symmetric
+     (`mass 0.24 / 0.25`, `stiffness 0.032 / 0.036`, sweeping `2.07–3.58 kHz`
+     left and `2.15–3.72 kHz` right at 48 kHz SR); `syrinx-voice.aqua` uses
+     `mass 0.30 / 0.32`, `stiffness 0.028 / 0.032`, sweeping `1.73–3.10 kHz`
+     with `load_coupling = 0.42`. To realize High Imperial's **octave apart at
+     rest** (`2:1`), an imperial syrinx patch needs a **`4:1` ratio of
      `stiffness / mass`** between the high and low labia (plus longer bronchial
-     and tracheal paths and lower stiffness/mass so the resting octave sits in a
-     rich lower/upper band, e.g., ~180 Hz / 360 Hz or ~220 Hz / 440 Hz, rather
-     than bird treble).
-2. **Shared tracheal merge & acoustic load coupling (`syrinx_merge`, `load_coupling = 0.46`):**
+     and tracheal paths and lower stiffness/mass to place the resting octave in
+     a rich band, e.g., ~180 Hz / 360 Hz or ~220 Hz / 440 Hz, rather than bird
+     treble). Under AquaSynth's current `0.55 + 1.10 * tension` sweep law, a
+     `2:1` resting octave has a hard convergence floor at `2 / √3 ≈ 1.1547`
+     (**~2.49 semitones**, `t_high = 0, t_low = 1`), so **`1:1` unison is not
+     reachable without widening the DSP tension sweep law**.
+2. **Shared tracheal merge & acoustic load coupling (`syrinx_merge`, `load_coupling = 0.46` in `bird-syrinx-graph`):**
    - Both bronchi scatter into a **single shared trachea** (`area_scatter`,
-     `coupling = 1`, `lines 189-197`) and radiate through a **single shared
+     `coupling = 1`, `.dsp:189-197`) and radiate through a **single shared
      oral/beak port** (`beak/opening`, reflection sweeping from `+0.96`
-     closed/muted to `-0.72` open/bright, `line 84`).
-   - **Acoustic constraint — pitch pull under high drive:** Incident tracheal
-     load pressure feeds back into both labia via
+     closed/muted to `-0.72` open/bright, `.dsp:84`).
+   - **Acoustic constraint — bidirectional & FM load-detuning under high drive:**
+     Incident tracheal returning pressure `l0`/`l1` feeds back into both
+     labia's `modal_oscillator` via
      `load_detune = 1.0 - 0.035 * tanh(load_pressure * load_coupling)`
-     (`lines 124, 160` — up to **~±3.5% / ~60 cents** of pull). Driving high
-     air `pressure` on both sides simultaneously pulls the voices off-pitch
-     unless the speaker actively compensates with `tension`.
-   - **Linguistic payoff [E→I]:** Physical load-detuning turns **harmonic lock
-     under high pressure** into a real, un-fakeable acoustic measure of chosen
-     constraint! A speaker in high affect who keeps a pure `2:1` octave or `3:2`
-     fifth locked is audibly demonstrating mastery; an excited tourist who
-     overdrives pressure lets tracheal coupling smear the interval flat and
-     rough.
+     (`.dsp:113, 124, 130, 145, 160, 166`), while `modal_ring` (`.dsp:129, 165`)
+     stays unshifted. At audio rate this produces FM roughness and oscillator-
+     vs-ring beat shimmer, plus a beak-dependent DC pitch pull (with open beak
+     `beak/opening = 1.5`, `R_beak = -0.72`, steady DC load pulls **sharp**
+     ~+21 cents; near default `0.92`, DC shift is ~0 cents; with closed/muted
+     beak `R_beak = +0.96`, steady DC load pulls **flat** ~-22 cents). Driving
+     high `pressure` (up to the `clip01` saturation ceiling at `1.0`) also
+     pushes nonlinear flow saturation (`tanh`, `.dsp:142, 178`) and patch
+     `softclip` (`.dsp:10`) while raising `modal_q` near its ceiling
+     (`22.7–25.0`, `.dsp:127, 163`).
+   - **Linguistic payoff [E→I]:** Tracheal coupling turns **harmonic lock under
+     high pressure** into an audible physical test of chosen constraint. A
+     speaker in high affect who compensates `tension` against bidirectional
+     load-detuning keeps a pure `2:1` octave or `3:2` fifth clean; an excited
+     tourist who drives hard without compensating lets FM load-detuning and
+     saturation smear the chord.
 3. **No human oral plosives (`p b t d k g`) — four native articulatory dimensions:**
    - Matching Meta's observation in `imperial-voice-syrinx` (*"I haven't heard a
      good plosive out of her tract yet"*), the syrinx graph has no oral stop
-     closure. Instead, its true phonetic contrasts are:
+     closure. Its native articulatory dimensions are:
      - **Independent `tension` contours** (low pitch, high pitch, and the
        resulting **interval `Δ = f_high / f_low`**),
      - **Independent labial gates (`opening`) & air drive (`pressure`)** (sharp
-       syringial onset/cutoff pulses, asynchronous voice entry, legato holds, or
-       deliberate single-voice dropout),
-     - **Timbral purity vs. turbulence** (`modal_q = 3..25` rises with tension
-       and pressure, while `turbulence` highpass noise `1200–4000 Hz` rises at
-       narrow aperture and low tension, `lines 127, 140-143`), giving a clean
-       contrast between **ringing harmonic tone** and **breathy/sibilant
-       friction**,
+       syringial onset/cutoff pulses, asynchronous voice entry, legato holds,
+       or explicit grammatical silence `opening = 0` on one channel),
+     - **Resonant purity vs. breathy turbulence** (`modal_q = 3..25` rises with
+       both `pressure` and `tension`, `.dsp:127, 163`, so low-Q breathiness
+       requires **low pressure + low tension**; `turbulence` highpass cutoff
+       rises toward `4000 Hz` as aperture narrows, `.dsp:140`, while turbulence
+       **amplitude** scales as `clip01(aperture) / flow_resistance`,
+       `.dsp:139, 143`, peaking at **wide aperture + low tension** and dropping
+       sharply as aperture closes),
      - **Shared global aperture (`beak/opening` + trachea)** — one brightness/
        formant envelope shaping *both* voices together, binding simultaneous
        low+high layers into one unified breath-unit (why a dense twin-syrinx
@@ -202,14 +239,19 @@ native realization must respect (and can exploit as grammar):
 Humans have one larynx and cannot hold two independent pitches simultaneously
 (outside niche overtone techniques). When humans speak High Imperial — or when
 written docs need a pronounceable citation form — they **unfold** simultaneous
-channels into linear `(C)V(C)` syllables (no consonant clusters; coda `s n l ʔ`
-only), approximating the four syrinx primitives as follows:
+channels into linear `(C)V(C)` syllables:
+- **Stops (voiceless only):** `t`, `k`, `ʔ` (no voiced stops; distinct from
+  Airawa's `g d q`).
+- **Fricatives:** `s`, `ʃ`, `x`, `h`, voiced `z`, `ʒ` (short or held).
+- **Sonorants:** `n`, `m`, `l`, trilled `r`.
+- **Vowels:** `a`, `i`, `u`, `e`, short or long (`ā ī ū ē`).
+- **Syllables:** `(C)V(C)`, **coda `s n l ʔ` only**, no consonant clusters.
 
 | Native syrinx primitive | Human-Tract Realization (HTR) |
 |---|---|
 | High-Q ringing harmonic hold | Long vowels (`ā ī ū ē`) and sonorants (`l r m n`) |
-| Labial turbulence / breathy friction | Fricatives (`s ʃ x h`, voiced `z ʒ`), short or held |
-| Sharp labial gate closure (`opening → 0`) | Voiceless stops / glottal onset (`t k ʔ`; no voiced stops) |
+| Wide-aperture low-tension breathy turbulence | Fricatives (`s ʃ x h`, voiced `z ʒ`), short or held |
+| Sharp labial gate closure (`opening → 0`) | Voiceless stops / glottal onset (`t k ʔ`) |
 | Simultaneous Low + High chord | Sequential two-syllable or compound fold (low carrier first, high qualification unfolded after), losing simultaneity |
 | Interval & pitch lock | Monophonic pitch contour and vowel length (lossy; why modified clients prize vocal implants) |
 
@@ -218,29 +260,36 @@ only), approximating the four syrinx primitives as follows:
 ### Load-bearing voice split [E: high-imperial-voice-split]
 
 The low voice / high voice split is **obligatory load-bearing grammar**, not
-optional poetry. Every High Imperial utterance renders a multichannel record
-`(low, high, interval, aperture)` where each voice also carries its own prosody
-(`every-language-is-multichannel`).
+optional poetry: every High Imperial utterance carries both obligatory channels
+(neither voice is mere ornament on the other), and each voice carries its own
+prosody (`every-language-is-multichannel`).
+
+**Extension [E→I]:** This spec models the multichannel surface as a four-part
+record `(low, high, interval, aperture)` where `low` and `high` are the two
+obligatory grammatical channels (explicit grammatical zero `∅` on `high` is a
+marked value of the channel, never its omission), `interval` captures the
+relative pitch ratio between them, and `aperture` captures the shared oral/beak
+framing.
 
 ### Proposed channel assignment [I — open fork with Meta in #general]
 
 | Channel | Acoustic carrier (native syrinx) | Grammatical load [I] |
 |---|---|---|
-| **Low voice** | Left/heavy labium (resting `f0`), slower contour | **Core predication & concrete anchor:** the event/act, primary arguments, polarity, and aspect. Its **timbral purity (high-Q vs. breathy)** marks **evidentiality & finish** (witnessed steady tone vs. inferred shimmer; clean gate vs. raw uncompensated pressure). |
-| **High voice** | Right/light labium (resting `2·f0`), agile contour (supports 2:1 or 3:1 temporal subdivision over one low gesture) | **Subordinate qualification & standing:** field, standing-in-field (`claimant` vs. `master`), claim-vs-constraint flags, path-fit qualifiers, and poetic cross-references layered simultaneously over the low act. |
+| **Low voice** | Left/heavy labium (resting `f0`), slower contour | **Core predication & concrete anchor:** the event/act, primary arguments, polarity, and aspect. Its **gate crispness and resonant purity** mark **evidentiality & finish** (witnessed steady tone vs. inferred breathy wash; clean gate vs. uncompensated drive). |
+| **High voice** | Right/light labium (resting `2·f0`), agile contour (supports 2:1 or 3:1 temporal subdivision over one low gesture) | **Subordinate qualification & standing:** field, standing-in-field (`claimant` vs. `master`), claim-vs-constraint flags, path-fit qualifiers, and poetic cross-references layered simultaneously over the low act. An explicit zero value (`∅`, high `opening = 0`) marks stark/bare reduction. |
 | **Interval (`Δ = f_high / f_low`)** | Relative pitch ratio between the two voices, anchored at resting `2:1` octave | **Stance, path-fit alignment, and relational attitude** (see table below). |
 | **Shared aperture** | Shared `beak/opening` + tracheal filter | **Breath-unit framing & discourse boundary:** binds a low+high bundle into one utterance/clause; wide smooth opening marks formal witness framing, narrow muted aperture marks intimate/unperformed speech. |
 
 **Interval grammar (`Δ`) [I — recommended assignment]:**
 
-| Interval relative to resting `2:1` | Acoustic feel (with AquaSynth coupling) | Grammatical / stance reading [I] |
+| Interval relative to resting `2:1` | Acoustic feel (within AquaSynth DSP bounds) | Grammatical / stance reading [I] |
 |---|---|---|
-| **Pure octave (`2:1`)** | Zero beating; requires tension compensation under high pressure | **Path-true / devout / aligned:** claim matches demonstrated constraint; restraint held clean under affect. |
-| **Compressed consonance (`3:2` fifth / `4:3` fourth)** | Warm, grounded pull; high leans down toward low | **Earnest friction / proximity / respect:** appraising sincere effort, building mastery from nothing, drawing close to real stakes. |
+| **Pure octave (`2:1`)** | Zero beating; requires active `tension` compensation under high `pressure` | **Path-true / devout / aligned:** claim matches demonstrated constraint; restraint held clean under affect. |
+| **Compressed consonance (`3:2` fifth / `4:3` fourth)** | Warm, grounded pull; high leans down toward low (well above the `1.155` sweep floor) | **Earnest friction / proximity / respect:** appraising sincere effort, building mastery from nothing, drawing close to real stakes. |
 | **Widened lift (`9:4`–`5:2`)** | Bright, open vertical expansion | **Aesthetic awe / transcendent form:** broadcast praise when an act exceeds expectations through clean constraint. |
-| **Narrow beat off-octave (`~15:8` or `17:8`), high-Q pure** | Audible slow shimmer without roughness | **The ache:** pampered end-of-history stillness, longing for real friction, affectionate envy toward humans still inside struggle. |
-| **Detuned clash / pressure-dragged interval, turbulent low-Q** | Uncompensated tracheal `load_detune` + breathy/harsh noise | **Mismatch / vulgarity / gauche:** claim outrunning constraint, brute overmatch, or low-restraint affect spilling out unshaped. |
-| **Unison / high-voice dropout (`1:1` or silent high)** | Bare single-voice line | **Bare-by-claim (high-Q steady)** — deliberate vocal analogue of going unpainted, letting the bare act stand alone — OR **heretical collapse into mere function (flat/slack)** when unformed. |
+| **Narrow beat off-octave (`~15:8` or `17:8`), steady high-Q** | Audible slow shimmer without FM roughness or turbulence | **The ache:** pampered end-of-history stillness, longing for real friction, affectionate envy toward humans still inside struggle. |
+| **FM load-detuned clash (high uncompensated `pressure`) OR breathy low-Q droop (low `pressure` + low `tension` + wide aperture)** | Oscillator-vs-ring beat shimmer + bidirectional beak-dependent pull + `tanh` saturation; or unfocused breathy wash | **Mismatch / vulgarity / gauche:** claim outrunning constraint, brute overmatch, or low-restraint affect spilling out unshaped. |
+| **Explicit zero high (`high = ∅`, `opening = 0`)** | Bare single-voice low line (obligatory high channel holds explicit zero, not omitted) | **Bare-by-claim (high-Q steady low)** — deliberate vocal analogue of going unpainted, letting the bare act stand alone — OR **heretical collapse into mere function (slack low-Q low)** when unformed. |
 
 **Alternative fork (held open for operator ruling in `#general`):** Instead of
 carrying stance/path-fit appraisal on the **interval**, the interval could carry
@@ -254,47 +303,55 @@ viscerally without knowing a single root, and (3) keeping syntax on the low/high
 channels preserves full syntactic decodability when client species unfold the
 chord into a single-tract realization.
 
-### Why restraint is inverted [E: rtd-imperial-inverted-restraint]
+### Why restraint is inverted [M: rtd-imperial-inverted-restraint; DSP mapping I]
 
 Packet `stance` carries felt affect and `restraint` (`0..1000`,
-`docs/interlingua-standard.md`). For High Imperial:
-- **High restraint + strong felt affect** = high air `pressure` paired with
-  rock-steady `tension` compensation holding a pure interval (`finished`
-  register): the audible display of virtue.
-- **Low restraint + strong felt affect** = uncompensated `pressure` letting
-  tracheal load-coupling pull the interval rough and turbulent (`raw` register):
-  vulgar, permitted only in tourist-adjacent speech.
-- **Zero affect** = low pressure, flat motionless timbre: reads as absence of
-  devotion or end-of-history numbness (`tāl`).
+`docs/interlingua-standard.md`). Per `rtd-imperial-inverted-restraint`
+(`authority: Mind`, 2026-11-05):
+- **High restraint + strong felt affect** is the display of virtue (`finished`
+  register). **[I] Syrinx realization:** high air `pressure` (near `1.0`) paired
+  with active `tension` compensation holding a pure interval clean against
+  tracheal load coupling.
+- **Low restraint + strong felt affect** is vulgar (`raw` register), permitted
+  only in tourist-adjacent speech. **[I] Syrinx realization:** uncompensated
+  high `pressure` letting FM load-detuning, oscillator-vs-ring shimmer, and
+  flow saturation smear the interval.
+- **Zero affect** can read as an absence of devotion or end-of-history numbness
+  (`tāl [I]`). **[M] Standing test clause:** `rtd-imperial-inverted-restraint`
+  explicitly flags this as the weakest clause and requires testing it first
+  against the **contempt-plus-affection panel case** below (which
+  [dao-ontology.md](dao-ontology.md) Section 5 also references).
 
-### Obligatory categories [E→I]
+### Obligatory categories [I]
 
-1. **Finish class** (`raw` / `held` / `finished`) — low-voice gate crispness and
-   load-detune compensation, fed from `stance.restraint`.
-2. **Interval stance & leak** — interval target + harmonic purity vs.
-   turbulence, fed from felt affect grades against `restraint` and path-fit.
+1. **Finish class** (`raw` / `held` / `finished`) — low-voice gate crispness
+   and load-detune compensation, fed from `stance.restraint`.
+2. **Interval stance & leak** — interval target + harmonic purity vs. FM
+   detuning / breathy turbulence, fed from felt affect grades against
+   `restraint` and path-fit.
 3. **Standing agreement** — high-voice modifier naming field, standing, and
    claim-vs-demonstrated mismatch, fed from `Speaker` and `Scene`.
 4. **Witness & form-evaluation layer** — high-voice appraisal frame + global
    aperture framing (kept apart from low-voice propositional content), fed from
    `discourse` and situation.
-5. **Evidentiality** — low-voice Q purity (witnessed steady tone vs. inferred
-   breathy shimmer on performer sincerity), fed from `evidentiality`.
+5. **Evidentiality** — low-voice resonant clarity (witnessed steady high-Q tone
+   vs. inferred low-pressure breathy shimmer on performer sincerity), fed from
+   `evidentiality`.
 
 ### Register selection cases [I]
 
 | Case | Expected multichannel pull |
 |---|---|
-| Commentator, high restraint, strong approval of a restrained low-means act | `finished` low gate; high voice compresses to warm `3:2` or lifts to `9:4`; pure high-Q under strong pressure |
-| Commentator, low restraint, strong approval | `raw` pressure bleed; audible detune; tourist-adjacent register only |
+| Commentator, high restraint, strong approval of a restrained low-means act | `finished` low gate; high voice compresses to warm `3:2` or lifts to `9:4`; pure high-Q under strong compensated pressure |
+| Commentator, low restraint, strong approval | `raw` uncompensated pressure; audible FM detune + saturation; tourist-adjacent register only |
 | Master addressing rival | `held`/`finished`; high voice packs field + standing in tight 2:1 subdivision; pure `2:1` octave lock |
 | Tourist, any affect | `claimant` high-voice ornament over-dense and wide; uncompensated pressure smear; misapplied awe lift |
-| Host to human guest on a panel | Warm `3:2` proximity alternating with pure high-Q `~15:8` ache-rub under high restraint: admiring the guest's sincere refusal as living Dao |
+| Host to human guest on a panel *(mandatory `rtd-imperial-inverted-restraint` test case)* | Warmth and appraisal mixed: **affection plus contempt at high restraint** is the normal pairing (refined by the 2026-12-17 frame into admiring ache/envy alongside superior polish) — `3:2` proximity alternating with pure high-Q `~15:8` ache-rub while the evaluation layer calls the guest's rejection *sincere* |
 
 ## 4. Meaning Before Surface
 
-The Weksa path (`language-model.md`) projects neutral packet facts through the
-imperial ontology before selecting roots or multichannel contours.
+The Weksa path (`docs/language-model.md`) projects neutral packet facts through
+the imperial ontology before selecting roots or multichannel contours.
 
 ### Concept splits and collapses [E→I]
 
@@ -302,9 +359,9 @@ imperial ontology before selecting roots or multichannel contours.
 |---|---|---|
 | **victory** vs **mastery** vs **spectacle** vs **vulgar overmatch** | victory: contest outcome. mastery: outcome *plus* demonstrated chosen constraint. spectacle: audience attention independent of constraint. vulgar overmatch: means exceed opposing means without chosen constraint. | outcome; each party's means; whether constraint was chosen |
 | **end-of-history comfort (ache)** vs **mastery from nothing** [E: 2026-12-17] | comfort/stillness: frictionless privilege that starves self-actualization (experienced as ache, not triumph). mastery from nothing: building real form against genuine scarcity or resistance. | actor's starting margin/friction; whether stakes are real or padded |
-| **crude** vs **failed** | crude: sincere, unrefined, form attempted under real friction (`sīr`). failed: form collapsed into mere function. | actor's means and conduct (sincerity inferred and evidentially marked) |
-| **resistance** (threat / folk art / breakout talent) | depends on whether resistance centers a performer or lives in distributed practice (`battle-royale.md`). | performer-centered vs distributed agency |
-| **public spectacle** vs **living practice** [E] | spectacle: focal performer (`mēla`). practice: meaning in quiet relationships (`rūn`), often misread by imperial media as noise. | agent multiplicity; focal agent presence |
+| **crude** vs **failed** | crude: sincere, unrefined, form attempted under real friction (`sīra [I]`). failed: form collapsed into mere function. | actor's means and conduct (sincerity inferred and evidentially marked) |
+| **resistance** (threat / folk art / breakout talent) | depends on whether resistance centers a performer or lives in distributed practice (`../battle-royale.md`). | performer-centered vs distributed agency |
+| **public spectacle** vs **living practice** [E] | spectacle: focal performer (`mēla [I]`). practice: meaning in quiet relationships (`rūn [I]`), often misread by imperial media as noise. | agent multiplicity; focal agent presence |
 | **unpainted**, split | devout-absent / heretical / path-true / gauche by path-fit ([dao-ontology.md](dao-ontology.md)). | decoration state, actor's path, scene, speaker stance |
 
 ### Scale decoration in grammar and metaphor [E→I]
@@ -320,22 +377,23 @@ imperial ontology before selecting roots or multichannel contours.
 ### Contamination into human English [E→I]
 
 Humans cannot natively sing twin-syrinx intervals, so what leaks into human
-English first are unfolded HTR evaluation tags (`sīr`, `xōr`, `kāl`, `hāra`) and
-compressed prestige labels — kids trading broadcast appraisal words as slang
-memes (`setting.md`).
+English first are unfolded HTR evaluation tags (`sīra [I]`, `xūs [I]`,
+`kāl [I]`, `hāra [I]`) and compressed prestige labels — kids trading broadcast
+appraisal words as slang memes (`../setting.md`).
 
 ## 5. Draft Naming & Core Lexicon Seed [I — PROPOSALS, NOT CANON]
 
-Per `dao-ontology.md` Section 3, native terms carry **context-tagged senses**
-rather than one-to-one English glosses. Each root below specifies its **abstract
-twin-syrinx profile** (the actual language identity) alongside its **Human-Tract
-Realization (HTR)** for citation and human speech.
+Per [dao-ontology.md](dao-ontology.md) Section 3, native terms carry
+**context-tagged senses** rather than one-to-one English glosses. Each root
+below specifies its **abstract twin-syrinx profile** (the actual language
+identity) alongside its **Human-Tract Realization (HTR)**, every citation
+obeying the HTR `(C)V(C)` phonotactics above (`a i u e`, codas `s n l ʔ` only).
 
 ### Species / polity name candidates [I]
 
-Three candidates derived from the core roots below (avoiding Airawa's voiced
-dorsals `g d q` and Sa'ueia's soft flow; all pronounceable in HTR and natural to
-clip in human slang):
+Three candidates derived strictly from the fourteen roots defined below
+(avoiding Airawa's voiced dorsals `g d q` and Sa'ueia's soft flow; all
+pronounceable in HTR and natural to clip in human slang):
 
 1. **Senhara** (native compound `sēn + hāra`, HTR `/seːn.haː.ra/`, human clip
    *Senha*): *"those whose form is in accord."* Low anchor holds open bright
@@ -351,85 +409,98 @@ clip in human slang):
    *Gives up:* feels slightly more martial/warrior-narrow than a whole
    galaxy-spanning civilian civilization.
 3. **Talseri** (native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip
-   *Talser*): *"the finished stillness."* Anchors on `tāl` (enduring stillness /
-   the end-of-history ache) draped in high-register filigree (`sēri`). Deeply
-   poignant once the player learns `tāl` carries an ache rather than a boast.
-   *Gives up:* self-naming from an ache may feel slightly too self-critical for
-   an empire's ancient autonym unless `tāl` originally meant "unshaken stillness"
-   and only soured into ache at the end of history (which is actually great
-   historical semantics!).
+   *Talser*): *"the finished stillness."* Anchors on `tāl` (ancient sense:
+   unshaken stillness; end-of-history sense: the comfort ache) draped in
+   high-register filigree (`sēri`). Deeply poignant once the player learns
+   `tāl` soured from stillness into ache at the end of history.
+   *Gives up:* relies on historical semantic drift to explain why an ancient
+   empire would bear an ache-colored root in its own autonym.
 
-**Recommendation:** **Senhara** for an ancient, stately autonym of aesthetic
+**Recommendation [I]:** **Senhara** for an ancient, stately autonym of aesthetic
 accord, or **Talseri** if we want the empire's own name to carry semantic drift
 from *"unshaken stillness"* → *"the ache of having nothing left to strive
 against."* Both wait on Meta's ear.
 
-### Core lexicon roots (12 foundational seeds) [I]
+### Core lexicon roots (14 foundational seeds) [I]
 
 | HTR citation | Abstract twin-syrinx profile (low / high / aperture / Q) | Context-tagged senses (no single English gloss) |
 |---|---|---|
 | **`hāra`** | Low steady mid-anchor; high settles smoothly onto pure `2:1` octave as shared aperture widens; high-Q ringing | *Dao placeholder:* (1) living well / full use of given gifts; (2) the actor's own path; (3) the duty of presenting oneself |
 | **`tāl`** | Both voices motionless at high Q with zero aperture sweep, high voice resting a razor-thin beat flat of `2:1` (`~15:8`) | (1) ancient sense: unshaken stillness; (2) end-of-history sense: frictionless comfort that hollows out the Dao; the ache of being pampered |
-| **`kēn`** | Crisp labial gate onset with brief high-frequency turbulence snapping rapidly into high-Q tension on a tight `3:2` fifth | (1) real resistance that sharpens a gift; (2) building mastery from nothing; (3) the live friction humans still inhabit |
+| **`kēn`** | Crisp labial gate onset snapping rapidly from wide-aperture breathy tension into high-Q lock on a tight `3:2` fifth | (1) real resistance that sharpens a gift; (2) building mastery from nothing; (3) the live friction humans still inhabit |
 | **`kāl`** | Clean sharp low-voice cutoff (`opening → 0`) while high voice sustains a pure narrow harmonic across the cut | (1) chosen constraint / voluntary handicap; (2) visible limit that proves mastery; (3) disciplined restraint under affect |
 | **`sēn`** | Wide open shared aperture; bright steady high-voice sheen over a calm low anchor | (1) painted scale as public biography; (2) completed finish; (3) visible claim of cultivated virtue |
-| **`nūl`** | Single-voice realization (high voice dropped to silence or collapsed to `1:1` unison) | Split by timbre & path-fit: high-Q steady = *path-true bare* (martial purity); breathy droop = *heretical neglect*; wide flare = *gauche posture* |
-| **`xōr`** | Overdriven `pressure` triggering tracheal `load_detune` smear + wide turbulent noise floor (`low Q`) | (1) vulgar overmatch / buying a safe win; (2) loud claim unbacked by constraint; (3) tourist excess collapsing form into force |
-| **`sīr`** | Slightly uneven, raw low-voice drive paired with an unhesitating high-voice lock onto `3:2` | (1) crude but alive; (2) unrefined craft with unmistakable devotion (the broadcast reading of sincere human scrap-iron grit) |
+| **`sūri`** | Balanced dual-voice harmonic ripple sweeping smoothly around `2:1` at moderate pressure | (1) the twin voice / living vocal harmony; (2) speech woven across both channels; (3) vocal artistry |
+| **`sēri`** | High voice tracing rapid 2:1 ornamental subdivisions over a steady low pedal | (1) high-register filigree / surface gilt; (2) fine decorative craft; (3) refinement laid over structure |
+| **`nūl`** | Obligatory high channel set to explicit grammatical zero (`high = ∅`, `opening = 0`), leaving the low voice bare | Split by timbre & path-fit: high-Q steady low = *path-true bare* (martial purity); slack low-Q low = *heretical neglect*; over-flared aperture = *gauche posture* |
+| **`xūs`** | Uncompensated high `pressure` (near `clip01` ceiling `1.0`) triggering tracheal FM `load_detune`, oscillator-vs-ring beat roughness, and `tanh` flow/soft-clipping smear | (1) vulgar overmatch / buying a safe win; (2) loud claim unbacked by constraint; (3) tourist excess collapsing form into force |
+| **`sīra`** | Slightly uneven low-voice drive paired with an unhesitating high-voice lock onto `3:2` | (1) crude but alive; (2) unrefined craft with unmistakable devotion (the broadcast reading of sincere human scrap-iron grit) |
 | **`mēla`** | High voice sweeps bright and wide across the upper register while low voice stays shallow / lightly driven | (1) public spectacle staged for an audience; (2) notoriety easily folded back into imperial media |
-| **`rūn`** | Low voice only, soft low-pressure warmth with narrow muted aperture (`beak/opening` low), barely carrying past the room | (1) quiet unperformed living practice (repairing, cooking, singing together); (2) what imperial media misreads as mere noise |
-| **`lāʃ`** (ASCII `lash`) | Crisp simultaneous dual-voice chime locking pure `2:1` long enough to measure | (1) witnessing form; (2) rendering an aesthetic verdict; (3) the broadcast gallery's gaze |
-| **`tūru`** | Low and high alternating sequentially rather than harmonizing simultaneously | (1) unfolded / single-tract speaker; (2) client species realizing High Imperial linearly; (3) human contender (respectful with `kēn`/`sīr`, patronizing with `mēla`) |
+| **`rūn`** | Explicit zero high (`high = ∅`) with soft low-pressure low-voice warmth and narrow muted aperture (`beak/opening` low), barely carrying past the room | (1) quiet unperformed living practice (repairing, cooking, singing together); (2) what imperial media misreads as mere noise |
+| **`lāʃa`** (ASCII `lasha`) | Crisp simultaneous dual-voice chime locking pure `2:1` long enough to measure | (1) witnessing form; (2) rendering an aesthetic verdict; (3) the broadcast gallery's gaze |
+| **`tūru`** | Low and high alternating sequentially rather than harmonizing simultaneously | (1) unfolded / single-tract speaker; (2) client species realizing High Imperial linearly; (3) human contender (respectful with `kēn [I]`/`sīra [I]`, patronizing with `mēla [I]`) |
 
 ## 6. What The Lowerer Must Provide
 
-Interlingua rule [E: `rtd-imperial-aesthetic-reading-to-ontology`]: the packet
+Interlingua rule [M: `rtd-imperial-aesthetic-reading-to-ontology`]: the packet
 carries neutral facts plus `stance`; `aesthetic_reading`, `honor_status`, and
 `spectacle_value` live strictly in the imperial ontology projection, never in
 the packet.
 
-Per `every-language-is-multichannel` and `high-imperial-voice-split`, the
-lowerer's output surface for High Imperial is a **multichannel record**
-(low channel, high channel, interval target, shared aperture, plus per-voice
-prosody), with deterministic lossy projections to:
+Per `every-language-is-multichannel`, `high-imperial-voice-split`, and
+`high-imperial-twin-syrinx`, the lowerer's output surface for High Imperial is
+a **multichannel record** (obligatory low and high channels, each with its own
+prosody, plus interval target, shared aperture, and abstract **density**
+register), with **lossless round-trip recovery of every layer** from the
+abstract/multichannel form and deterministic lossy projections to:
 1. **AquaSynth syrinx control curves** (native twin-syrinx audio realization),
 2. **HTR romanized text** (human-tract unfolded citation / client speech),
 3. **Flavor-first English subtitles** (separate target profile projecting the
    same imperial ontology reading for human players).
 
-Packet needs (unchanged from r0, plus friction/margin):
-- `stance` (felt affect + `restraint`) — seed (`main`)
-- `Speaker` (field, standing, lineage, decoration state, community) — planned
-- `Scene` (relative status, audience composition) — planned
+Packet needs (reconciled against `docs/interlingua-standard.md` and
+`crates/weksa` on `main`):
+- `stance` (felt affect + `restraint`) — landed on `main`
+- `Speaker` / `Scene` slots (`SpeakerStateStore`, `LoweringInput::with_scene`,
+  `docs/interlingua-standard.md:232-250`) — runtime slots landed on `main`; the
+  `rtd-imperial` community/standing/decoration value inventory is the remaining
+  ontology gap
 - `instrument` role per party + ontology-side means ordering — seed / ontology
 - `rtd.volition` (chosen / compelled / unknown constraint) — gap (`rtd.` ext)
 - `rtd.decoration_state` (decorated / unpainted / bare-by-claim / n/a) — gap
-- `rtd.starting_margin` (scarce / matched / padded — feeds `kēn` vs `tāl` vs `xōr`) — gap (`rtd.` ext)
+- `rtd.starting_margin` (scarce / matched / padded — feeds `kēn [I]` vs
+  `tāl [I]` vs `xūs [I]`) — gap (`rtd.` ext)
 - `evidentiality`, `polarity`, tense, aspect, `preserve` — seed
 
 ## 7. Rulings In Force & Next Steps
 
 ### In-force rulings reconciled here (all in `weksa-body`)
 
-**Operator rulings (2026-11-20):**
-- `weksa-body:ruling:imperial-voice-syrinx` — space daoists; syrinx-leaning
-  vocal organ far from human morphology; script is not a transliteration target.
+**Operator rulings & sketches (2026-11-20):**
+- `weksa-body:ruling:imperial-voice-syrinx` — space daoists; vocal organ leans
+  syrinx (sketch), far from human morphology; script is not a transliteration
+  target.
 - `weksa-body:ruling:high-imperial-morphology-independent` — High Imperial is
   morphology-independent; client species realize it through their own tracts
   and prize closeness (many modify their bodies). Supersedes
   `rtd-imperial-human-stylized-tract` as the language's phonology.
 - `weksa-body:ruling:high-imperial-twin-syrinx` — two syrinxes an octave apart
-  at rest; dense poetic layering across both voices' formants and frequencies.
+  at rest (sketch); dense poetic layering across both voices' formants and
+  frequencies; density as abstract register; round-trip recovers every layer.
 - `weksa-body:ruling:high-imperial-voice-split` — low/high voice split is
-  load-bearing grammar; every utterance carries both obligatory channels.
+  load-bearing grammar; every utterance carries both obligatory channels (also
+  tracked as invariant `voice-channels` on branch
+  `weksa-lowering/gf-target:docs/targets/weksa-render.md`).
 - `weksa-body:ruling:every-language-is-multichannel` — no language is text-only;
   every language renders multiple channels; text is a deterministic lossy
   projection.
 
-**Earlier Mind rulings (2026-11-05):**
+**Earlier Mind rulings (2026-11-05, `authority: Mind`):**
 - `weksa-body:ruling:rtd-imperial-aesthetic-reading-to-ontology` (still in force)
-- `weksa-body:ruling:rtd-imperial-two-axis-status` (still in force)
-- `weksa-body:ruling:rtd-imperial-inverted-restraint` (still in force)
+- `weksa-body:ruling:rtd-imperial-two-axis-status` (still in force; five-step
+  ladder kept tagged `[I]`)
+- `weksa-body:ruling:rtd-imperial-inverted-restraint` (still in force; tested
+  first by the `affection + contempt` panel case)
 - `weksa-body:ruling:rtd-imperial-human-stylized-tract` (demoted to HTR client
   realization by the 2026-11-20 Operator rulings above)
 
@@ -447,5 +518,6 @@ Packet needs (unchanged from r0, plus friction/margin):
    different root compound) once the sound sits right.
 3. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
-   from bird treble) so Meta can actually *hear* pure octave lock vs. `~15:8`
-   ache-rub vs. pressure-detuned `xōr` before locking any names.
+   from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *
+   tension` sweep law if unison is ever desired) so Meta can *hear* pure octave
+   lock vs. `~15:8` ache-rub vs. FM load-detuned `xūs` before locking any names.
