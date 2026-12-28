@@ -143,14 +143,13 @@ native nation-scale sense, not the Empire. Registers (Airawa imperial, native
 tribal, mother-tree-facing) must not collapse into one naming soup
 (`README.md`, Authority).
 
-### A1. Airawa tribe name (`Qazhkar`, `Dozkai`, `Tegzhir` superseded; `sa-ueia/names.yaml` drafts: `Goradaka`, `Gorakerath`) — DRAFT
+### A1. Airawa tribe name (`Qazhkar`, `Dozkai`, `Tegzhir` superseded; `sa-ueia/names.yaml` kind-of-people draft: `Gorakerath`) — DRAFT
 
 > **Superseded in scope and form (Deru, 2026-11-06):** Names are per tribe, each
 > linked to a matriarch tree (not pan-Airawa). `Qazhkar`, `Dozkai`, and `Tegzhir`
-> all fail the no-adjacent-consonants / no-`q` rules. Passing open-root
-> `weksa-placeholder` candidates live in [`sa-ueia/names.yaml`](./sa-ueia/names.yaml)
-> (`Goradaka` = `gora`+`daka`, `Gorakerath` = `gora`+`kerath`). Actual tribe
-> names are Deru's.
+> all fail the no-adjacent-consonants / no-`q` rules. The passing open-root
+> `weksa-placeholder` kind-of-people candidate in [`sa-ueia/names.yaml`](./sa-ueia/names.yaml)
+> is `Gorakerath` (`gora`+`kerath`). Actual tribe names are Deru's.
 
 ```yaml
 target:
@@ -205,12 +204,13 @@ namer:
 - **Preferred shape of choice (not a ruling):** pick by the meaning bundle, not
   by taste; all three pass the sound list, so sound is not a discriminator here.
 
-### A2. Mother tree (`Kharzdun`, `Qetoz` superseded; `sa-ueia/names.yaml` draft root: `gora`, `Gorasara`) — DRAFT
+### A2. Mother tree (`Kharzdun`, `Qetoz` superseded; `sa-ueia/names.yaml` drafts: `gora`, `Goradaka`) — DRAFT
 
 > **Superseded forms (Deru, 2026-11-06):** `Kharzdun` fails `kh`/`rz`/`zd` and
-> `Qetoz` fails `q`. Passing open-root `weksa-placeholder` forms in
-> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml): `gora` ("mother-tree body"),
-> `Gorasara` (`gora`+`sara`, "mother-tree web/network").
+> `Qetoz` fails `q`. Passing open-root `weksa-placeholder` forms for the mother
+> tree in [`sa-ueia/names.yaml`](./sa-ueia/names.yaml): `gora` ("mother-tree
+> body") and `Goradaka` (`gora`+`daka`, mother tree as a kind). (`Gorasara` in
+> that file targets the Airawa home continent, not the tree.)
 
 ```yaml
 target:
@@ -294,13 +294,13 @@ target:
   word (adjective for any severed tree) and the candidate is a *noun for the
   polity*, or vice versa.
 
-### A4. Imperial exonym for the natives (`Tkarzet` superseded; `sa-ueia/names.yaml` drafts: `Tezasara`, `Saratezaur`) — DRAFT
+### A4. Imperial exonym for the natives (`Tkarzet` superseded; `sa-ueia/names.yaml` draft: `Saratezaur`) — DRAFT
 
-> **Superseded form (Deru, 2026-11-06):** `Tkarzet` fails `tk`/`rz`. Passing
-> open-root `weksa-placeholder` candidates in
-> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml): `Tezasara` (`teza`+`sara`,
-> "order/ordinance network") and `Saratezaur` (`sara`+`teza`+`ur`, "network
-> awaiting order").
+> **Superseded form (Deru, 2026-11-06):** `Tkarzet` fails `tk`/`rz`. The
+> passing open-root `weksa-placeholder` exonym candidate in
+> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml) is `Saratezaur`
+> (`sara`+`teza`+`ur`, "network awaiting order"). (`Tezasara` in that file is
+> the Airawa Empire's own self-name, not the exonym for natives.)
 
 ```yaml
 target:
@@ -362,11 +362,13 @@ shapes and stress are still open.
 > attaches to remembering, the partner, or the memory — only *sharing* memory
 > and knowledge is culturally emphasised. `Ellumaiwa` fails `ll` (no doubled
 > letters anywhere). Compounds are **head-initial** (main word first, e.g.
-> `ilawerum` = walk of knowledge). Passing `weksa-placeholder` Sa'ueia drafts in
-> [`sa-ueia/names.yaml`](./sa-ueia/names.yaml) that keep the head-initial
-> pattern: `Manoila` (`mano`+`ila`), `Selamuna` (`sela`+`muna`), `Ilamuna`
-> (`ila`+`muna`), `Ilarena` (`ila`+`rena`), `Munaila` (`muna`+`ila`), `Kasu`,
-> `Kasumuna`, `Olunerena`, `Munasulo`.
+> `ilawerum` = walk of knowledge). The passing `weksa-placeholder` S1
+> family-unit self-name draft in [`sa-ueia/names.yaml`](./sa-ueia/names.yaml)
+> is `Manoila` (`mano`+`ila`). *(Other entries in `sa-ueia/names.yaml` target
+> other briefs — e.g. `Ilamuna`/`Ilarena` for S3 routes and `Olunerena` for S2
+> breeding-ground patterns — and `Selamuna`/`Kasumuna` were retired in Zyphos
+> PR #2 `9f568df` for encoding reputation-by-memory; Weksa `main`'s copy of
+> `sa-ueia/names.yaml` predates unmerged Weksa PR #23.)*
 
 ```yaml
 target:

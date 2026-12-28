@@ -3,8 +3,8 @@
 Grounded in live broadcast feed lines from `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`).
 Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-design.md` (`@81f2f0c`, DRAFT r1) and the interlingua rule (`rtd-imperial-aesthetic-reading-to-ontology`):
 
-- **Neutral scene facts and speaker `stance` belong in the packet.**
-- **Imperial ontology readings (scale/finish/vulgarity/Dao-fit) belong downstream in target projection.**
+- **Neutral scene facts and speaker `stance` (felt-affect grades + `restraint` only, per `Slot::Stance`) belong in the packet; `evidentiality` belongs in predication features (`Slot::Predication`).**
+- **Imperial ontology readings (register, appraisal, scale/finish/vulgarity/Dao-fit) belong strictly downstream in target projection, never in the packet.**
 - **Layer split:** `Senhara` (`sēn` "painted scale/finish" + `hāra` "Dao, trodden way") and `Senhara sūri` (`sēn` + `hāra` + `sūri` "voices/speech") keep morpheme glosses strictly separate from approximate English cultural-translation handles (`"The Harmonious"` / `"Harmonious Speech"`).
 
 > Status: Draft archived in repo (kept separate from `language-design.md`), queued to fold into `settings/rust-to-dust/imperial/language-design.md` once Meta weighs in on (1) two-channel + interval grammar split and (2) biological species name (`Talseri` vs. `Senhara` double-duty). See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
@@ -30,51 +30,53 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 
 ## 13 Broadcast-Commentary Utterances (10 `Broadcast.cs` + 3 Live-Match)
 
+*(Note on `Packet (stance)`: uses `docs/interlingua-standard.md` seed felt-affect names — `anger`, `fear`, `sadness`, `joy`, `disgust`, `surprise`, `contempt`, `affection`, `shame` — plus `restraint`. Any non-seed imperial affect placeholder is tagged `[I]` per `dao-ontology.md` §5. Register and aesthetic appraisal stay exclusively in `Downstream ontology projection`.)*
+
 ### 1. `MatchStart` (Sion alpine ring)
-- **Live English (`Broadcast.cs:167`)**: `"Imperial Broadcast opens the alpine ring over Sion. Twelve unvarnished rigs enter for the gallery's amusement."`
+- **Live English (`Broadcast.cs:166`)**: `"Imperial Broadcast opens the alpine ring over Sion. Twelve unvarnished rigs enter for the gallery's amusement."`
 - **Packet (neutral facts)**: `{ event: match_open, location: sion_alpine_ring, participant_count: 12, participant_class: human_contender, exterior_finish: none, audience: ring_gallery }`
-- **Packet (stance)**: `{ register: ceremonial_opening, affect: anticipatory_ache, restraint: high, appraisal: unmarked_potential }`
-- **Downstream ontology projection**: Opening rite frames unpainted (`nūl`) single-tract entrants (`tūru`) entering public spectacle (`mēla`) under the gallery's gaze (`lāʃa`).
+- **Packet (stance)**: `{ affect: { joy: low, sadness: low, longing_ache[I]: moderate }, restraint: high }`
+- **Downstream ontology projection**: Ceremonial opening frames unpainted (`nūl`) single-tract entrants (`tūru`) as unmarked potential entering public spectacle (`mēla`) under the gallery's gaze (`lāʃa`).
 - **Expected surface**:
   - `L`: `[UNCOINED: open/begin]` + `[UNCOINED: ring/arena]` + `mēla` (spectacle) / `lāʃa` (witnessed, live broadcast)
   - `H`: `nūl` (`high=∅` on entrants) contrasted with `sēn` / `sēri` (gallery finish) and `tūru` (single-tract entrants)
   - `L:H`: `2:1` pure on the opening clause, drifting toward `~15:8` slow beat on the gallery's watching
 
 ### 2. `TouristPull`
-- **Live English (`Broadcast.cs:172`)**: `"{who} fires on a gilded tourist — crude, lucrative, and deeply impolite."`
+- **Live English (`Broadcast.cs:171`)**: `"{who} fires on a gilded tourist — crude, lucrative, and deeply impolite."`
 - **Packet (neutral facts)**: `{ event: weapon_fire, actor: contender, target: spectator_tier_tourist, target_state_before: neutral_display, stake: high_salvage_value }`
-- **Packet (stance)**: `{ register: broadcast_aside, affect: offended_amusement, restraint: moderate, appraisal: breached_decorum }`
-- **Downstream ontology projection**: Firing on an ornamented, non-engaging spectator mixes crude living boldness (`sīra`) with jarring tourist excess / vulgar clash (`xūs`).
+- **Packet (stance)**: `{ affect: { contempt: moderate, joy: low, surprise: low }, restraint: moderate }`
+- **Downstream ontology projection**: Broadcast aside reads firing on an ornamented, non-engaging spectator as breached decorum — mixing crude living boldness (`sīra`) with jarring tourist excess / vulgar clash (`xūs`).
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: strike/fire]` + `[UNCOINED: gilded/spectator]` (witnessed)
   - `H`: `sīra` (crude but alive) sliding into `xūs` (vulgar overmatch / tourist excess) on the impoliteness tag
   - `L:H`: FM load-detuned clash briefly on the breach, snapped back to dry `3:2`
 
 ### 3. `ExemplarWakeup`
-- **Live English (`Broadcast.cs:176`)**: `"An exemplar accepts the provocation of {who}. The gallery hushes."`
+- **Live English (`Broadcast.cs:175`)**: `"An exemplar accepts the provocation of {who}. The gallery hushes."`
 - **Packet (neutral facts)**: `{ event: engage_accepted, actor: spectator_tier_exemplar, provocateur: contender, crowd_delta: silence }`
-- **Packet (stance)**: `{ register: solemn_turn, affect: awe_and_stillness, restraint: maximum, appraisal: worthy_test }`
-- **Downstream ontology projection**: A finished master voluntarily steps into friction (`kēn`) under chosen constraint (`kāl`); the gallery holds its gaze (`lāʃa`) in stillness (`tāl`).
+- **Packet (stance)**: `{ affect: { surprise: moderate, affection: moderate, awe[I]: high }, restraint: maximum }`
+- **Downstream ontology projection**: Solemn turn reads a finished master voluntarily stepping into friction (`kēn`) under chosen constraint (`kāl`) as a worthy test; the gallery holds its gaze (`lāʃa`) in stillness (`tāl`).
 - **Expected surface**:
   - `L`: `[UNCOINED: exemplar]` + `[UNCOINED: accept/answer]` + `{who}` + `lāʃa` (gallery witness)
   - `H`: `kāl` (chosen constraint) paired with `kēn` (earnest friction)
   - `L:H`: `9:4`–`5:2` awe lift on the exemplar clause, dropping into `tāl` (held stillness) on the hush
 
 ### 4. `PatronClearance`
-- **Live English (`Broadcast.cs:180`)**: `"{who} breaches the perimeter line; ring patrons take clearance to correct their posture."`
+- **Live English (`Broadcast.cs:179`)**: `"{who} breaches the perimeter line; ring patrons take clearance to correct their posture."`
 - **Packet (neutral facts)**: `{ event: boundary_breach, actor: contender, responder: spectator_tier_patron, action: defensive_clearance }`
-- **Packet (stance)**: `{ register: cool_correction, affect: composed_disdain, restraint: high, appraisal: posture_error }`
-- **Downstream ontology projection**: Perimeter violation is treated not as danger but as sloppy stance violating `kāl` (boundary/constraint) and lacking `sēn` (cultivated finish).
+- **Packet (stance)**: `{ affect: { contempt: moderate, disgust: low }, restraint: high }`
+- **Downstream ontology projection**: Cool correction frames perimeter violation not as danger but as a posture error violating `kāl` (boundary/constraint) and lacking `sēn` (cultivated finish).
 - **Expected surface**:
-  - `L`: `{who}` + `[UNCOINED: cross/breach]` + `[UNCOINED: boundary]`; patrons `[UNCOINED: clear/adjust]`
+  - `L`: `{who}` + `[UNCOINED: cross/breach]` + `[UNCOINED: boundary/perimeter]`; patrons `[UNCOINED: clear/adjust]`
   - `H`: `kāl` (rule/boundary) vs absent `sēn` (unformed posture)
   - `L:H`: `2:1` pure on the patron response (cool alignment; deliberately no heat)
 
 ### 5. `ChassisSwap`
-- **Live English (`Broadcast.cs:184`)**: `"{who} sheds a ruin and mounts a {chassisName}. Vulgar improvisation, yet watchable."`
+- **Live English (`Broadcast.cs:183`)**: `"{who} sheds a ruin and mounts a {chassisName}. Vulgar improvisation, yet watchable."`
 - **Packet (neutral facts)**: `{ event: chassis_replace, actor: contender, old_state: damaged_frame, new_item: chassisName, context: mid_match }`
-- **Packet (stance)**: `{ register: wry_commentary, affect: grudging_interest, restraint: moderate, appraisal: unrefined_resourceful }`
-- **Downstream ontology projection**: Refitting on the fly offends aesthetic continuity (`sēn`), reads as vulgar (`xūs`), yet holds live spectacle (`mēla`) and grit (`sīra` + `hāra`).
+- **Packet (stance)**: `{ affect: { disgust: low, contempt: low, affection: low }, restraint: moderate }`
+- **Downstream ontology projection**: Wry commentary reads refitting on the fly as offending aesthetic continuity (`sēn`) and vulgar (`xūs`), yet unrefined-resourceful enough to hold live spectacle (`mēla`) and grit (`sīra` + `hāra`).
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: shed]` + `[UNCOINED: ruin]` / `[UNCOINED: mount]` + `{chassisName}` + `mēla` ("watchable" / spectacle)
   - `H`: `xūs` (vulgar improvisation) balanced by `sīra` (crude but alive)
@@ -83,8 +85,8 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 ### 6. `QuickBolt`
 - **Live English (`Broadcast.cs:187`)**: `"{who} quick-bolts {moduleName} onto {hardpoint} mid-run. Crude fieldcraft, live fire ready."`
 - **Packet (neutral facts)**: `{ event: module_attach, actor: contender, item: moduleName, slot: hardpoint, timing: active_combat }`
-- **Packet (stance)**: `{ register: brisk_play_by_play, affect: sharp_respect, restraint: moderate, appraisal: effective_improv }`
-- **Downstream ontology projection**: Unpolished hand-work under fire reads as authentic (`kēn` in motion, `sīra` grit — never workshop `sēri`).
+- **Packet (stance)**: `{ affect: { affection: moderate, surprise: low }, restraint: moderate }`
+- **Downstream ontology projection**: Brisk play-by-play reads unpolished hand-work under fire as effective improvisation — authentic `kēn` in motion and `sīra` grit, never workshop `sēri`.
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: fasten]` + `{moduleName}` + `{hardpoint}` (present-witnessed)
   - `H`: `sīra` (crude but alive) + `kēn` (mastery under friction)
@@ -93,28 +95,28 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 ### 7. `Overheat`
 - **Live English (`Broadcast.cs:199`)**: `"{who} glows past the thermal plateau — the crowd admires the smoke."`
 - **Packet (neutral facts)**: `{ event: thermal_threshold_exceeded, actor: contender, observable: visible_glow_and_smoke, crowd_reaction: admiration }`
-- **Packet (stance)**: `{ register: aesthetic_appreciation, affect: wistful_delight, restraint: high, appraisal: cost_made_visible }`
-- **Downstream ontology projection**: Heat exceeding restraint turns the contender into visible expenditure; the gallery's gaze (`lāʃa`) reads the smoke as proof of an unpadded hand (`hāra`).
+- **Packet (stance)**: `{ affect: { joy: moderate, sadness: low, longing_ache[I]: moderate }, restraint: high }`
+- **Downstream ontology projection**: Aesthetic appreciation reads heat exceeding restraint as cost made visible; the gallery's gaze (`lāʃa`) reads the smoke as proof of an unpadded hand (`hāra`).
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: pass/glow]` + `[UNCOINED: heat-limit]` + `lāʃa` (gallery gaze/admiration)
   - `H`: `tāl` (aching stillness) on the gallery's gaze, `rūn` (living practice) withheld/contrasted
   - `L:H`: `~15:8` slow beat (admiring ache: the crowd sees the burn it avoids)
 
 ### 8. `Elimination` (by spectator)
-- **Live English (`Broadcast.cs:206`)**: `"{killer} restores boundary decorum over {victim}. Order keeps its shine."`
+- **Live English (`Broadcast.cs:205`)**: `"{killer} restores boundary decorum over {victim}. Order keeps its shine."`
 - **Packet (neutral facts)**: `{ event: elimination, actor: killer, actor_class: spectator, target: victim, cause: boundary_enforcement }`
-- **Packet (stance)**: `{ register: formal_verdict, affect: flat_satisfaction, restraint: maximum, appraisal: order_preserved }`
-- **Downstream ontology projection**: Spectator kills are framed as polishing/restoring finish (`sēn`), not combat triumph.
+- **Packet (stance)**: `{ affect: { joy: low, contempt: low }, restraint: maximum }`
+- **Downstream ontology projection**: Formal verdict frames spectator kills as order preserved — polishing and restoring finish (`sēn`), not combat triumph.
 - **Expected surface**:
-  - `L`: `{killer}` + `[UNCOINED: restore/keep]` + `[UNCOINED: boundary]`
+  - `L`: `{killer}` + `[UNCOINED: restore/keep]` + `[UNCOINED: boundary/perimeter]`
   - `H`: `sēn` (finish/shine) + `sēri` (finished order)
   - `L:H`: locked `2:1` pure octave (unflinching alignment; zero beat)
 
 ### 9. `Elimination` (by contender)
-- **Live English (`Broadcast.cs:207`)**: `"{killer} performs a decisive eviction on {victim}. The gallery notes the sincerity."`
-- **Packet (neutral facts)**: `{ event: elimination, actor: killer, actor_class: contender, target: victim, actor_method: decisive }`
-- **Packet (stance)**: `{ register: approving_record, affect: solemn_respect, restraint: high, appraisal: sincere_struggle, evidentiality: inferred }`
-- **Downstream ontology projection**: Contender-on-contender kills carry authentic weight; per `dao-ontology.md` §2 ("the performer's sincerity is not telemetry"), the commentator infers **`path-true`** fit from conduct alone and marks `evidentiality: inferred` while rendering an aesthetic verdict (`lāʃa`) recognizing `kēn` + `hāra`.
+- **Live English (`Broadcast.cs:206`)**: `"{killer} performs a decisive eviction on {victim}. The gallery notes the sincerity."`
+- **Packet (neutral facts & predication features)**: `{ event: elimination, actor: killer, actor_class: contender, target: victim, actor_method: decisive, predication_features: { evidentiality: inferred } }`
+- **Packet (stance)**: `{ affect: { affection: moderate, joy: low }, restraint: high }`
+- **Downstream ontology projection**: Approving record reads contender-on-contender kills as sincere struggle; per `dao-ontology.md` §2 ("the performer's sincerity is not telemetry"), the commentator infers **`path-true`** fit from conduct alone (consuming predication-level `evidentiality: inferred`) while rendering an aesthetic verdict (`lāʃa`) recognizing `kēn` + `hāra`.
 - **Expected surface**:
   - `L`: `{killer}` + `[UNCOINED: remove/evict]` + `{victim}` + `lāʃa` (`evidentiality: inferred`, verdict rendered)
   - `H`: `kēn` (mastery from nothing) + `hāra` (on the Dao)
@@ -123,18 +125,18 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 ### 10. `Victory`
 - **Live English (`Broadcast.cs:212`)**: `"{who} outlasts the alpine ring / the dust and the gallery's patience. Broadcast closes with reluctant applause."`
 - **Packet (neutral facts)**: `{ event: match_end, winner: who, arena: map_kind, audience_reaction: delayed_applause }`
-- **Packet (stance)**: `{ register: closing_coda, affect: bittersweet_ache, restraint: maximum, appraisal: enduring_but_unpolished }`
-- **Downstream ontology projection**: Endurance without privilege earns the gallery's reluctant verdict (`lāʃa`) closing the spectacle (`mēla`); applause carries the sting of watching someone else walk `hāra`.
+- **Packet (stance)**: `{ affect: { sadness: moderate, affection: low, contempt: low, longing_ache[I]: high }, restraint: maximum }`
+- **Downstream ontology projection**: Closing coda reads endurance without privilege as enduring-yet-unpolished; the gallery renders its reluctant verdict (`lāʃa`) closing the spectacle (`mēla`), carrying the sting of watching someone else walk `hāra`.
 - **Expected surface**:
-  - `L`: `{who}` + `[UNCOINED: outlast/remain]` + `[UNCOINED: ring/dust]` + `mēla` / `lāʃa` (perfective close)
+  - `L`: `{who}` + `[UNCOINED: outlast/remain]` + `[UNCOINED: ring/arena]` / `[UNCOINED: dust]` + `mēla` / `lāʃa` (perfective close)
   - `H`: `hāra` (trodden way) against `tāl` (stillness/ache of the gallery)
   - `L:H`: `~15:8` slow beat settling toward `2:1` only on the final note
 
 ### 11. `ConsumableApply` (live match `rtd-nibu-vs-weksa-1`)
 - **Live English (`state_*.json`)**: `"{who} applies a Field Repair Patch (4s fast restore under fire)."` / `"{who} activates an Apex Nanokit (12s full restore, -25C cooling flush; pauses under fire)."`
 - **Packet (neutral facts)**: `{ event: consumable_use, actor: contender, item_class: field_patch_or_nanokit, effect: restore_and_or_cooling_flush, interruptible_under_fire: true }`
-- **Packet (stance)**: `{ register: brisk_play_by_play, affect: attentive_appraisal, restraint: moderate, appraisal: sustained_under_pressure }`
-- **Downstream ontology projection**: Field repair under live fire pulls private maintenance (`rūn`, quiet unperformed practice) out into the broadcast ring (`mēla`). A fast patch under fire reads as gritty `sīra` + `kēn`; a full nanokit flush that *pauses under fire* reads as fragile `sēri` / borrowed comfort needing `kāl` (chosen cover/pause) to finish.
+- **Packet (stance)**: `{ affect: { affection: low, surprise: low }, restraint: moderate }`
+- **Downstream ontology projection**: Brisk play-by-play reads field repair under live fire as sustaining form under pressure — pulling private maintenance (`rūn`, quiet unperformed practice) out into the broadcast ring (`mēla`). A fast patch under fire reads as gritty `sīra` + `kēn`; a full nanokit flush that *pauses under fire* reads as fragile `sēri` / borrowed comfort needing `kāl` (chosen cover/pause) to finish.
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: mend/restore]` + `[UNCOINED: cooling-flush]` (optional, nanokit) + `lāʃa` (present-witnessed)
   - `H`: `rūn` (living maintenance dragged public) vs. `sīra` (patch under fire) or `sēri` (nanokit comfort)
@@ -143,8 +145,8 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 ### 12. `PatronSponsorship` (live match `rtd-nibu-vs-weksa-1`)
 - **Live English (`state_*.json`)**: `"PATRON SPONSORSHIP — Gallery patrons drop {items} ahead of {who}!"`
 - **Packet (neutral facts)**: `{ event: external_supply_drop, actor: gallery_patron, recipient: contender, items: dropped_items, location: ahead_of_recipient }`
-- **Packet (stance)**: `{ register: ceremonial_interruption, affect: ambivalent_fascination, restraint: high, appraisal: margin_altered_from_outside }`
-- **Downstream ontology projection**: Padded privilege (`tāl`) reaches into `kēn` (mastery from nothing) and hands the contender finished craft (`sēri` / `Copper Fin Radiator` / `Gold-Leaf Phase Radiator`). The gallery is caught between admiring the contender's grit and secretly softening the friction it came to watch — an **end-of-history contradiction** (`kēn` undercut by patron `xūs` if over-given).
+- **Packet (stance)**: `{ affect: { affection: moderate, contempt: low, longing_ache[I]: moderate }, restraint: high }`
+- **Downstream ontology projection**: Ceremonial interruption flags margin altered from outside: padded privilege (`tāl`) reaches into `kēn` (mastery from nothing) and hands the contender finished craft (`sēri` / `Copper Fin Radiator` / `Gold-Leaf Phase Radiator`). The gallery is caught between admiring the contender's grit and secretly softening the friction it came to watch — an **end-of-history contradiction** (`kēn` undercut by patron `xūs` if over-given).
 - **Expected surface**:
   - `L`: `[UNCOINED: patron]` + `[UNCOINED: drop/bestow]` + `{items}` + `{who}` + `lāʃa` (broadcast announcement)
   - `H`: `sēri` (gifted finish) colliding with `kēn` (earned friction) and `tāl` (the gallery's aching intervention)
@@ -153,8 +155,8 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 ### 13. `ImperialSanction` & `ContestedDrop` (live match `rtd-nibu-vs-weksa-1`)
 - **Live English (`state_*.json`)**: `"IMPERIAL SANCTION — Skirmisher Lumen-IV (Kestrel) claims an in-ring handicap duel against {who}!"` / `"CONTESTED DROP — Wave {n}: {pods} Heavy/Imperial pods ({kits} repair kits) and {redeployed} redeployed contender(s) inbound at the center ring!"`
 - **Packet (neutral facts)**: `{ event: sanctioned_handicap_duel_or_wave_drop, actor: imperial_exemplar_or_broadcast, target: contender_or_center_ring, constraint: handicap_imposed_or_wave_ingress }`
-- **Packet (stance)**: `{ register: solemn_edict, affect: stern_anticipation, restraint: maximum, appraisal: structured_ordeal }`
-- **Downstream ontology projection**: Unlike a tourist breach (`#2`), a sanctioned handicap duel is **voluntary `kāl` enforced downward** — an imperial actor wearing a deliberate limit to test a `tūru` contender cleanly before the gallery (`lāʃa`). A contested drop resets the ring's scarce margin, pulling `rūn` (repair kits) and returning contenders into shared `mēla` spectacle.
+- **Packet (stance)**: `{ affect: { joy: low, awe[I]: moderate }, restraint: maximum }`
+- **Downstream ontology projection**: Solemn edict frames a structured ordeal. Unlike a tourist breach (`#2`), a sanctioned handicap duel is **voluntary `kāl` enforced downward** — an imperial actor wearing a deliberate limit to test a `tūru` contender cleanly before the gallery (`lāʃa`). A contested drop resets the ring's scarce margin, pulling `rūn` (repair kits) and returning contenders into shared `mēla` spectacle.
 - **Expected surface**:
   - `L`: `[UNCOINED: sanction/claim]` + `{actor}` + `[UNCOINED: duel]` / `[UNCOINED: drop/wave]` + `{target}` + `lāʃa` (edict)
   - `H`: `kāl` (enforced constraint) + `sēn` (imperial standing) vs. `tūru` (human contender)
@@ -169,7 +171,7 @@ Updated in r3 after recovering `mēla` and `lāʃa` (`81f2f0c`) and adding live-
 | Domain | Slots still uncoined | Broadcast lines |
 |---|---|---|
 | **Arena / space** | `ring/arena`, `dust`, `boundary/perimeter`, `drop/wave` | 1, 4, 8, 10, 13 |
-| **Participant tiers** | `gilded/spectator` (vs. `patron` vs. `exemplar`) | 2, 3, 4, 12 |
+| **Participant tiers** | `gilded/spectator`, `patron`, `exemplar` | 2, 3, 4, 12 |
 | **Broadcast actions** | `open/begin`, `accept/answer`, `restore/keep`, `remove/evict`, `outlast/remain`, `drop/bestow`, `sanction/claim` | 1, 3, 8, 9, 10, 12, 13 |
 | **Combat / fieldcraft** | `strike/fire`, `cross/breach`, `clear/adjust`, `shed`, `ruin`, `mount`, `fasten`, `pass/glow`, `heat-limit`, `mend/restore`, `cooling-flush`, `duel` | 2, 4, 5, 6, 7, 11, 13 |
 
@@ -179,28 +181,32 @@ Note: Before coining new roots for these 26 slots, check whether Senhara sūri c
 
 ## Compound-First Audit & Draft Root Placeholders (`[I]` — NOT yet canon)
 
-Keeping the 14-root boundary strict in utterances #1–#13 above, this section audits all 26 uncoined slots: **14 slots collapse into compounds** of existing roots (plus draft stems below), and **12 slots** are given phonotactically valid HTR placeholder roots (`[I]`, pending approval and native twin-syrinx acoustic profiling once the two-channel + interval fork lands).
+Keeping the 14-root boundary strict in utterances #1–#13 above, this section partitions all 26 uncoined slots without double-counting: **7 slots** resolve strictly by compounding existing 14 roots (`A1`), **6 slots** resolve by hybrid compounds combining existing roots with Section B draft stems (`A2`), and the remaining **13 slots** are covered by **12 minimal HTR placeholder stems** in Section B (with `lūra` covering both `drop/bestow` and `shed`), all `[I]` pending approval and native twin-syrinx acoustic profiling once the two-channel + interval fork lands.
 
-### A. Slots resolved by compounding (14 / 26 — zero new roots)
+### A1. Pure existing-root compounds (7 / 26 — zero new roots)
 
 | Slot | Draft compound | Literal gloss / rationale | Broadcast lines |
 |---|---|---|---|
 | `boundary/perimeter` | `kāl-mēla` | spectacle's chosen limit / ring-line | 4, 8 |
 | `gilded/spectator` | `sēri-lāʃa` (or `xūs-lāʃa` derogatory) | filigree-watcher / excess-watcher (Claimant tier) | 2 |
-| `patron` | `tāl-lāʃa` | stillness-watcher (padded privilege observing grit) | 4, 12 |
+| `patron` | `tāl-lāʃa` *(inter-morphemic `l.l` degemination rule TBD)* | stillness-watcher (padded privilege observing grit) | 4, 12 |
 | `exemplar` | `kēn-sēn` | polish earned through real resistance | 3 |
 | `restore/keep` | `sēn-kāl` | re-finish and hold the limit | 8 |
 | `sanction/claim` | `lāʃa-kāl` | witnessed / decreed constraint | 13 |
+| `duel` | `kāl-kēn` | constrained friction / symmetrical ordeal | 13 |
+
+### A2. Hybrid compounds using Section B draft stems (6 / 26)
+
+| Slot | Draft compound | Literal gloss / rationale | Broadcast lines |
+|---|---|---|---|
 | `clear/adjust` | `nēra-kāl` | take up / re-align to the limit | 4 |
 | `mount` (chassis) | `nēra-sēn` | take on a new frame / finish | 5 |
 | `heat-limit` | `kāl-hēsa` | thermal ceiling / heat constraint | 7 |
 | `mend/restore` | `rūn` (`rūn-kēla` for field patch) | quiet living maintenance pulled into public view | 11 |
 | `cooling-flush` | `tāl-hēsa` | stillness against heat (nanokit comfort flush) | 11 |
-| `duel` | `kāl-kēn` | constrained friction / symmetrical ordeal | 13 |
 | `drop/wave` (noun) | `lūra-mēla` | falling ingress into the spectacle | 13 |
-| `shed` (verb) | `lūra` (reuses `drop/bestow` stem) | let fall / cast off a worn ruin | 5 |
 
-### B. Minimal draft new-root placeholders (12 / 26 — HTR `CV.CV` checked)
+### B. Minimal draft new-root placeholders (12 stems covering remaining 13 / 26 slots — HTR `CV.CV` checked)
 
 All 12 obey HTR inventory (`t k ʔ`, `s ʃ x h z ʒ`, `n m l r`, `a i u e` + long `ā ī ū ē`), open `CV.CV` syllables (zero clusters, zero codas), and have zero collision with the 14 foundational roots or `Senhara` / `Senhara sūri` / `Talseri`. Native twin-syrinx profiles below are `[I]` sketches pending AquaSynth verification:
 
@@ -209,14 +215,14 @@ All 12 obey HTR inventory (`t k ʔ`, `s ʃ x h z ʒ`, `n m l r`, `a i u e` + lon
 | **`zāla`** | `ring/arena` | curved ring / arena floor | symmetrical resonant chamber sweep, open→closed→open |
 | **`zūsa`** | `dust` | dry grit / loose ash | low breathy grit rising into thin dry hiss |
 | **`tēra`** | `open/begin` | open / unseal / initiate | crisp labial gate onset launching bright sustained aperture |
-| **`nēra`** | `accept/answer` (and base for `mount`) | receive / take up / meet | resonant low reception locking onto incoming pitch |
+| **`nēra`** | `accept/answer` *(also stem for A2 `clear/adjust`, `mount`)* | receive / take up / meet | resonant low reception locking onto incoming pitch |
 | **`kūsa`** | `remove/evict` | cast out / sever / evict | sharp `k` cut followed by rapid downward sweep |
-| **`lūra`** | `drop/bestow`, `shed` | release downward / let fall | smooth unforced falling contour (`l`→`r` glide) |
+| **`lūra`** | `drop/bestow`, `shed` *(also stem for A2 `drop/wave`)* | release downward / let fall | smooth unforced falling contour (`l`→`r` glide) |
 | **`rēna`** | `outlast/remain` | endure under wear *(vs. frictionless `tāl`)* | steady slightly rough low hold refusing to drop |
 | **`tāsa`** | `strike/fire` | strike / fire / loose a blow | percussive onset spike with crisp breathy tail |
 | **`xāla`** | `cross/breach` | cross over / breach a line | gliding aperture shift crossing the resting midpoint |
 | **`zēra`** | `ruin` | spent husk / fractured frame | buzzing uneven tone dropping to slack low-Q decay |
-| **`kēla`** | `fasten` | lock / fasten / bolt together | hard onset snapping cleanly into pure harmonic lock |
-| **`hēsa`** | `pass/glow` | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
+| **`kēla`** | `fasten` *(also stem for A2 `rūn-kēla`)* | lock / fasten / bolt together | hard onset snapping cleanly into pure harmonic lock |
+| **`hēsa`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
 
 *Verification note:* None of these 12 roots are promoted to `language-design.md` yet. They stay quarantined here as working placeholders until Meta rules on the two-channel + interval split and biological species name.

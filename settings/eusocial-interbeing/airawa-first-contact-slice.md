@@ -136,4 +136,3 @@ table above stays verbatim; nothing here is canon):
 
 12 of 15 pass; only `kazhar`, `sherek`, and `vezhar` wait on Deru's ruling for
 whether `sh` and `zh` count as single consonants.
-
