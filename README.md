@@ -5,8 +5,10 @@ culture, and constraint, and the planned lowerer that turns an agent's
 meaning packet into the reader's display language.
 
 **What is valuable here.** The interlingua standard and the lowering design: a
-meaning packet owns what is meant, the scene state (live: `weksa scene put|dump`, labelled by the rule in
-`docs/scene-annotation.md`; speaker documents are planned) owns the speaker's relation to the addressee, which selects register,
+meaning packet owns what is meant, the speaker state (live: `weksa speaker put|dump`
+for speaker documents and `weksa scene put|dump`, labelled by the rule in
+`docs/scene-annotation.md`, for scene relations) owns the speaker's stable axes
+and relation to the addressee, which selects register,
 address and politeness, and a lowerer owns surface text and leaves a trace.
 
 **The problem it solves.** An agent's outward speech today is one English
@@ -21,7 +23,7 @@ measured.
 - `crates/weksa`: the packet, inventory and corpus types, `validate`, the
   derived split, the scorer (`score`: chrF, meaning cosine through an Ollama
   embedder, whole output against whole reference with no mask, leak diagnostics) and the `weksa` CLI
-  (`weksa validate`, `corpus`, `entity`, `inventory`, `split`, `schema`);
+  (`weksa validate`, `corpus`, `entity`, `inventory`, `ontology`, `scene`, `speaker`, `split`, `schema`);
   published schemas in `schemas/cultnet/`.
 - `data/corpus/corpus.cc`, `data/entity/entity.cc` and `data/interlingua/inventory.cc`: the English
   corpus, its entities and the inventory, read with `weksa corpus dump`,
@@ -87,7 +89,7 @@ target-specific English receipt.
 
 The language ontology is `data/ontology/ontology.cc` (read it with
 `weksa ontology dump`): per language, the lexicon, grammar and discourse choices a lowerer
-reads for a stance, a discourse and a scene relation. Only an entry with a Scene condition names an
+reads for a stance, a discourse, a speaker's stable axes, and a scene relation. Only an entry with a Scene condition names an
 address or politeness level; the relation, from `data/original/speaker-state.cc`, picks it. Its
 en-US and ja-JP entries and the keeper scenes are model-drafted or model-annotated, never Test evidence. Nothing yet grows them from accepted
 rounds; until that mint exists they change only by a new `weksa ontology admit`. ja-JP holds Scene entries `onto:ja-JP:10` to `:13`. It holds none for an above-status out-group
