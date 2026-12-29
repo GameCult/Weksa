@@ -64,7 +64,7 @@ by **fit between the act and the actor's path**:
 | Input (all typed facts) | Slot it comes from |
 |---|---|
 | the norm broken (decoration absent, obscenity, ...) | packet predication, or referent decoration state (a gap: `rtd.` extension first, see `language-design.md` section 6) |
-| the actor's **path**: field and what the actor's gift and practice are | `Speaker` slot (`SpeakerStateStore` landed on `main`; `rtd-imperial` value inventory remains open) |
+| the actor's **path**: field and what the actor's gift and practice are | `Speaker` slot (`SpeakerStateStore`, `LoweringInput::with_speaker`, `ontology::select`, and `weksa speaker put\|dump` landed on `main` at `3d5b6a4`; `rtd-imperial` value inventory remains open) |
 | whether the act **serves the actor's own point** (the aim it emphasises) | not a packet fact; read by the ontology from the act and the path, never put in by the client |
 | scene: who watches, and whether the act is staged *for* them | `Scene` slot (`LoweringInput::with_scene` landed on `main`; `rtd-imperial` value inventory remains open) |
 
@@ -138,8 +138,9 @@ not started) compare lowerings of one term.
 ## 4. What This Gives The Lowerer
 
 [I] Nothing new in the packet. The reading is selected from `stance`, `Speaker`
-and `Scene` features (see `LoweringInput::with_scene` for the scene side) by the
-planned `select(profile, stance, speaker, scene)`; the packet carries facts, not
+and `Scene` features (loaded via `LoweringInput::with_speaker` and
+`LoweringInput::with_scene` and evaluated by live `ontology::select`; the
+`rtd-imperial` value inventory remains open); the packet carries facts, not
 *heretical* or *gauche*. This keeps the lowerer from English-to-alien
 substitution: no English word is a key.
 

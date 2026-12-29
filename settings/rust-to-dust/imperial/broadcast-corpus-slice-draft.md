@@ -214,7 +214,7 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 |---|---|---|---|
 | **`zāla`** | `ring/arena` | curved ring / arena floor | symmetrical resonant chamber sweep, open→closed→open |
 | **`ʒūmi`** | `dust` | dry grit / loose ash | low breathy grit rising into warm muted hum |
-| **`tēʃi`** | `open/begin` | open / unseal / initiate | crisp labial gate onset launching bright sustained aperture |
+| **`tēʃi`** | `open/begin` | open / unseal / initiate | crisp valve-gate onset launching bright sustained aperture |
 | **`nēʔu`** | `accept/answer` *(also stem for A2 `clear/adjust`, `mount`)* | receive / take up / meet | resonant low reception locking onto incoming pitch |
 | **`kūʃa`** | `remove/evict` | cast out / sever / evict | sharp `k` cut followed by rapid downward sweep |
 | **`lūra`** | `drop/bestow`, `shed` *(also stem for A2 `drop/wave`)* | release downward / let fall | smooth unforced falling contour (`l`→`r` glide) |
