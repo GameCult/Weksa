@@ -1700,9 +1700,9 @@ mod ontology {
             "five conditions",
             vec![OntologyEntry { when: (0..5).map(|_| restraint()).collect(), ..entry("ja-JP", 1) }],
         ));
-        for slot in [Slot::Speaker, Slot::Predication] {
+        for slot in [Slot::Referent, Slot::Predication] {
             cases.push((
-                "slot not Stance, Discourse or Scene",
+                "slot not Stance, Discourse, Scene or Speaker",
                 vec![OntologyEntry {
                     when: vec![when(slot, "restraint", Test::AtLeast(Grade::new(1).unwrap()))],
                     ..entry("ja-JP", 1)
@@ -1779,7 +1779,7 @@ mod ontology {
     }
 
     #[test]
-    fn ontology_admit_takes_scene_refuses_speaker() {
+    fn ontology_admit_takes_scene_and_speaker_refuses_other_slots() {
         use weksa::inventory::{proof_revision, speaker_scene_revision};
         let d = dir();
         let mut inventory = InventoryStore::open(&d.path().join("i.cc")).unwrap();
@@ -1796,23 +1796,33 @@ mod ontology {
         };
         let above = Test::Is(FeatValue::Option(lab("above")));
         let mut s = store(&d);
-        // A Scene condition on a Scene feature admits.
+        // A Scene condition on a Scene feature and a Speaker condition on a Speaker feature admit.
         assert_eq!(
-            s.admit(vec![at(Slot::Scene, scene_feature("relative_status"), above.clone())], &inventory)
-                .unwrap(),
+            s.admit(
+                vec![
+                    at(Slot::Scene, scene_feature("relative_status"), above.clone()),
+                    OntologyEntry {
+                        n: 2,
+                        ..at(Slot::Speaker, scene_feature("education"), Test::AtLeast(Grade::new(1).unwrap()))
+                    },
+                ],
+                &inventory
+            )
+            .unwrap(),
             AddOutcome::Added
         );
-        // Speaker and Predication slots refuse, and a Scene condition naming a
-        // Stance feature refuses.
+        // Predication and Referent slots refuse, and Scene/Speaker conditions naming
+        // wrong-slot features refuse.
         for bad in [
-            at(Slot::Speaker, scene_feature("education"), Test::AtLeast(Grade::new(1).unwrap())),
             at(Slot::Predication, feature("modality"), Test::Is(FeatValue::Option(lab("actual")))),
+            at(Slot::Referent, feature("restraint"), Test::AtLeast(Grade::new(1).unwrap())),
             at(Slot::Scene, feature("restraint"), Test::AtLeast(Grade::new(1).unwrap())),
+            at(Slot::Speaker, feature("restraint"), Test::AtLeast(Grade::new(1).unwrap())),
         ] {
-            let bad = OntologyEntry { n: 2, ..bad };
+            let bad = OntologyEntry { n: 3, ..bad };
             assert!(s.admit(vec![bad], &inventory).is_err());
         }
-        assert_eq!(s.all().unwrap().len(), 1);
+        assert_eq!(s.all().unwrap().len(), 2);
     }
 
     #[test]

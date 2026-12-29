@@ -956,7 +956,11 @@ fn lowering_prompts(dao: &Dao, inventory: &InventoryStore) -> Vec<(String, Promp
                 .admit(packet, inventory, &corpus, dao.run.entities())
                 .unwrap();
             let state = weksa::SpeakerStateStore::open(&dir.path().join("s.cc")).unwrap();
-            let view = view.with_scene(&inv, &state, &corpus).unwrap();
+            let view = view
+                .with_scene(&inv, &state, &corpus)
+                .unwrap()
+                .with_speaker(&inv, &state)
+                .unwrap();
             let speaker = corpus.get(key.as_str()).unwrap().unwrap().speaker;
             let prompt = Prompt::lower(&view, &key, &speaker, "en-US", &inv, dao.run.entities(), &weksa::Ontology::empty()).unwrap();
             (key.to_string(), prompt)
@@ -5439,6 +5443,181 @@ fn a_run_reads_entries_and_scenes_at_its_own_head() {
         &["en-US".to_string()],
     );
     assert!(run.is_ok(), "{:?}", run.err());
+}
+
+#[test]
+fn create_refuses_a_speaker_its_inventory_cannot_read() {
+    use weksa::packet::{FeatValue, FeatureValue};
+    let src = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/daodejing");
+    let dir = tempfile::tempdir().unwrap();
+    for (from, to) in [("corpus.cc", "c.cc"), ("entity.cc", "e.cc")] {
+        std::fs::copy(src.join(from), dir.path().join(to)).unwrap();
+    }
+    common::dao_rev3_at(&dir.path().join("i.cc"));
+    let rich = dir.path().join("rich.cc");
+    common::dao_rev3_at(&rich);
+    let mut rich_inv = InventoryStore::open(&rich).unwrap();
+    let (rev, entries) = weksa::inventory::speaker_scene_revision(4);
+    rich_inv.admit_revision(rev, entries).unwrap();
+    let education = rich_inv
+        .inventory()
+        .unwrap()
+        .entries()
+        .find(|e| e.gloss == "education")
+        .unwrap()
+        .id;
+    let state = common::speaker_state_in(dir.path());
+    let item = CorpusStore::open(&dir.path().join("c.cc"))
+        .unwrap()
+        .get("item:daodejing:1")
+        .unwrap()
+        .unwrap();
+    weksa::SpeakerStateStore::open(&state)
+        .unwrap()
+        .put_speaker(
+            weksa::Speaker {
+                entity: item.speaker,
+                n: 1,
+                inventory_rev: 4,
+                features: vec![FeatureValue {
+                    feature: education,
+                    value: FeatValue::Grade(common::grade(700)),
+                }],
+                annotator: weksa::Annotator::Operator,
+            },
+            &rich_inv,
+            &weksa::EntityStore::open(&dir.path().join("e.cc")).unwrap(),
+        )
+        .unwrap();
+    let ontology = common::ontology_in(dir.path());
+    let root = dir.path().join("run");
+    let err = RunStores::create(
+        &root,
+        "x",
+        RunPaths {
+            corpus: &dir.path().join("c.cc"),
+            inventory: &dir.path().join("i.cc"),
+            entities: &dir.path().join("e.cc"),
+            ontology: &ontology,
+            speaker_state: &state,
+        },
+        "fake-model",
+        "bag",
+        weksa::run::LowererReach::ToolLessRelay,
+        ModelFamily::Unrecorded,
+        &["en-US".to_string()],
+    )
+    .err();
+    assert_eq!(err, Some(RunError::SpeakerState));
+    assert!(!root.join("run.cc").exists());
+    assert!(!root.join("inventory.cc").exists());
+}
+
+#[test]
+fn round_prompts_carry_speaker_selected_entries_without_raw_values() {
+    use weksa::packet::{FeatValue, FeatureValue};
+    use weksa::{Condition, Layer, OntologyEntry, OntologyStore, Slot, Test};
+    let mut dao = dao_build(
+        |corpus, entities| {
+            let mut entity_store = weksa::EntityStore::open(entities).unwrap();
+            entity_store
+                .put(ent("othervoice", "en-US", &["Othervoice"]))
+                .unwrap();
+            let mut store = CorpusStore::open(corpus).unwrap();
+            let mut item = store.get("item:daodejing:3").unwrap().unwrap();
+            // Replace item 3 with a distinct speaker in a withdrawn/re-added twin
+            // so item 3 has a speaker doc while items 1 and 2 have NoSpeaker.
+            store.withdraw("item:daodejing:3").unwrap();
+            item.id = "item:daodejing:93".into();
+            item.text = "The highest excellence speaks through another voice.".into();
+            item.speaker = common::eid("othervoice");
+            item.names = vec![];
+            item.prior_turns = vec![];
+            store.add(item, &entity_store).unwrap();
+        },
+        &["en-US"],
+        |ontology, inventory| {
+            let dir = ontology.parent().unwrap();
+            let mut inv_store = InventoryStore::open(inventory).unwrap();
+            let (rev, entries) = weksa::inventory::speaker_scene_revision(4);
+            inv_store.admit_revision(rev, entries).unwrap();
+            let inv = inv_store.inventory().unwrap();
+            let id = |gloss: &str| inv.entries().find(|e| e.gloss == gloss).unwrap().id;
+            let state_path = common::speaker_state_beside(ontology);
+            weksa::SpeakerStateStore::open(&state_path)
+                .unwrap()
+                .put_speaker(
+                    weksa::Speaker {
+                        entity: common::eid("othervoice"),
+                        n: 1,
+                        inventory_rev: 4,
+                        features: vec![
+                            FeatureValue {
+                                feature: id("education"),
+                                value: FeatValue::Grade(common::grade(817)),
+                            },
+                            FeatureValue {
+                                feature: id("age_cohort"),
+                                value: FeatValue::Option(common::lab("elder")),
+                            },
+                        ],
+                        annotator: weksa::Annotator::Operator,
+                    },
+                    &inv_store,
+                    &weksa::EntityStore::open(&dir.join("e.cc")).unwrap(),
+                )
+                .unwrap();
+            OntologyStore::open(ontology)
+                .unwrap()
+                .admit(
+                    vec![OntologyEntry {
+                        language: "en-US".into(),
+                        n: 1,
+                        inventory_rev: 4,
+                        layer: Layer::Discourse,
+                        when: vec![
+                            Condition {
+                                slot: Slot::Speaker,
+                                feature: id("education"),
+                                test: Test::AtLeast(common::grade(700)),
+                            },
+                            Condition {
+                                slot: Slot::Speaker,
+                                feature: id("age_cohort"),
+                                test: Test::Is(FeatValue::Option(common::lab("elder"))),
+                            },
+                        ],
+                        choice: "ENSPEAKERSELECT".into(),
+                        examples: vec![],
+                        annotator: weksa::Annotator::Operator,
+                    }],
+                    &inv_store,
+                )
+                .unwrap();
+        },
+    );
+    let mut model = fake(&addressing(None));
+    model
+        .answers
+        .insert("item:daodejing:93".into(), json(&draft_of(3)));
+    model
+        .lowered
+        .insert("item:daodejing:93".into(), "The lowered line.".into());
+    recorded(round(&mut dao.run, &mut model, &Scorer::new(Bag)).unwrap());
+    let lowered = lowering_texts(&model);
+    assert_eq!(lowered.len(), 3);
+    let with = lowering_of(&model, "\nonto:en-US:1 [discourse] ENSPEAKERSELECT");
+    assert_eq!(with.len(), 1, "only item 93's speaker has a speaker document");
+    assert!(!with[0].contains("817"), "raw grade leaked into prompt: {}", with[0]);
+    assert!(
+        !with[0].contains(r#""elder""#),
+        "raw option value leaked into prompt: {}",
+        with[0]
+    );
+    assert_eq!(
+        lowered.iter().filter(|t| t.contains("ontology: none")).count(),
+        2
+    );
 }
 
 // ---- test-text-guard: no prompt file or answer for a prompt holding Test text ----

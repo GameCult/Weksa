@@ -50,6 +50,9 @@ fn lower_error_display_names_the_variant_and_no_identifier() {
             entity: entity(),
             why: SENTINEL.into(),
         },
+        LowerError::SceneUnread,
+        LowerError::SpeakerUnread,
+        LowerError::SpeakerTokenTaken,
     ]);
     assert_eq!(
         LowerError::NoPronunciation { entity: entity() }.to_string(),

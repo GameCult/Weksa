@@ -55,8 +55,8 @@ pub enum Test {
     AtMostOrUnset(Grade),
 }
 
-/// One feature of one slot of the view, tested. `Stance`, `Discourse` and
-/// `Scene` reach a lowering view; `Speaker` does not yet.
+/// One feature of one slot of the view, tested. `Stance`, `Discourse`,
+/// `Scene` and `Speaker` reach a lowering view.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
 pub struct Condition {
     pub slot: Slot,
@@ -157,9 +157,10 @@ impl Ontology {
 }
 
 /// The entries of exactly `language` whose every condition holds against the
-/// view's stance, discourse and scene-relation features (the scene's only when
-/// `with_scene` selected a relation), in `n` order. An absent feature meets no
-/// condition except `AtMostOrUnset`. Nothing else of the view is read.
+/// view's stance, discourse, scene-relation and speaker features (the scene's
+/// only when `with_scene` selected a relation; the speaker's only when
+/// `with_speaker` selected a speaker document), in `n` order. An absent
+/// feature meets no condition except `AtMostOrUnset`. Nothing else of the view is read.
 pub fn select<'a>(
     o: &'a Ontology,
     language: &str,
@@ -173,6 +174,7 @@ pub fn select<'a>(
                 Slot::Stance => c.holds(&input.stance().features),
                 Slot::Discourse => c.holds(&input.discourse().features),
                 Slot::Scene => c.holds(input.scene()),
+                Slot::Speaker => c.holds(input.speaker_features()),
                 _ => false,
             })
         })

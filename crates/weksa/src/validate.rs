@@ -7,8 +7,10 @@
 //! list, in slot `Stance`. The rules are V1..V8, V10..V12 and V14..V17: the
 //! shape of an id or a grade is its type's parse, not a rule, so V9 is retired
 //! and not renumbered; V13 is retired too. [`LoweringInput::with_scene`] reads the
-//! scene of the view's own item group from the speaker-state store, and
-//! `feature_refusals` is the one feature check it and that store share.
+//! scene of the view's own item group from the speaker-state store,
+//! [`LoweringInput::with_speaker`] reads the item's speaker document from the
+//! speaker-state store, and `feature_refusals` is the one feature check they
+//! and that store share.
 //!
 //! `validate` owns form and capacity and makes no leak decision. A packet's one
 //! free text is its trace (`notes` and `rejected_readings`): `validate` does not
@@ -470,7 +472,8 @@ impl<'a> Inventoried<'a> {
     }
 }
 
-/// The one feature check of the speaker-state documents and `with_scene`: V10
+/// The one feature check of the speaker-state documents, `with_scene` and
+/// `with_speaker`: V10
 /// when `rev` has no record, else the rules the packet's own check applies to a
 /// feature list in `slot` (V5 to V8, V11).
 pub(crate) fn feature_refusals(
@@ -518,6 +521,23 @@ pub enum SceneRead {
     /// The scene holds no relation from the speaker to this addressee.
     NoRelation { rev: u32 },
     /// The relation was found; its features may be none.
+    Selected {
+        rev: u32,
+        features: Vec<FeatureValue>,
+    },
+}
+
+/// What `with_speaker` found for a view: the speaker revision `rev` it read,
+/// or why it selected no speaker features. Each case is distinct so a missing
+/// annotation or a store at the wrong path cannot look like a speaker document
+/// that held no features.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SpeakerRead {
+    /// `with_speaker` has not run.
+    Unread,
+    /// The store holds no speaker document for the item's speaker.
+    NoSpeaker,
+    /// The speaker document was found; its features may be none.
     Selected {
         rev: u32,
         features: Vec<FeatureValue>,
@@ -580,6 +600,10 @@ pub enum SceneRead {
 /// fn read(l: weksa::LoweringInput) { let _ = l.scene; }
 /// ```
 ///
+/// ```compile_fail
+/// fn read(l: weksa::LoweringInput) { let _ = l.speaker_state; }
+/// ```
+///
 /// Scene values come only from the store: the call names neither speaker nor
 /// scene. The first block is the call with the store; the second hands it a
 /// scene value and a speaker and fails for that alone.
@@ -609,6 +633,36 @@ pub enum SceneRead {
 /// ```compile_fail
 /// fn pick(l: weksa::LoweringInput, i: &weksa::Inventory) {
 ///     let _ = l.with_scene(i, vec![]);
+/// }
+/// ```
+///
+/// Speaker values come only from the store: the call names no speaker. The
+/// first block is the call with the store; the second and third hand it a
+/// speaker value or a list and fail for that alone.
+///
+/// ```
+/// fn pick_speaker(
+///     l: weksa::LoweringInput,
+///     i: &weksa::Inventory,
+///     s: &weksa::SpeakerStateStore,
+/// ) {
+///     let _ = l.with_speaker(i, s);
+/// }
+/// ```
+///
+/// ```compile_fail
+/// fn pick_speaker(
+///     l: weksa::LoweringInput,
+///     i: &weksa::Inventory,
+///     s: &weksa::speaker::Speaker,
+/// ) {
+///     let _ = l.with_speaker(i, s);
+/// }
+/// ```
+///
+/// ```compile_fail
+/// fn pick_speaker(l: weksa::LoweringInput, i: &weksa::Inventory) {
+///     let _ = l.with_speaker(i, vec![]);
 /// }
 /// ```
 ///
@@ -656,6 +710,7 @@ pub struct LoweringInput {
     speaker: EntityId,
     group: String,
     scene: SceneRead,
+    speaker_state: SpeakerRead,
 }
 
 impl LoweringInput {
@@ -675,6 +730,7 @@ impl LoweringInput {
             speaker: item.speaker.clone(),
             group: item.group.clone(),
             scene: SceneRead::Unread,
+            speaker_state: SpeakerRead::Unread,
         }
     }
 
@@ -742,6 +798,35 @@ impl LoweringInput {
         Ok(self)
     }
 
+    /// Reads the item's speaker document, the only path for speaker values into
+    /// a view. The speaker is the item's speaker and the document is the latest
+    /// the store holds for that entity; the caller names neither. What the read
+    /// found is recorded on the view as a [`SpeakerRead`], never an empty
+    /// feature list standing for three cases: unread, no speaker document for
+    /// the speaker, or a speaker document whose features are checked like every
+    /// feature list in slot `Speaker` at this view's inventory revision. A read
+    /// replaces any earlier one.
+    pub fn with_speaker(
+        mut self,
+        inventory: &Inventory,
+        state: &SpeakerStateStore,
+    ) -> Result<Self, StoreError> {
+        self.speaker_state = SpeakerRead::Unread;
+        let Some(speaker) = state.speaker(&self.speaker)? else {
+            self.speaker_state = SpeakerRead::NoSpeaker;
+            return Ok(self);
+        };
+        let out = feature_refusals(inventory, self.inventory_rev, &speaker.features, Slot::Speaker);
+        if !out.is_empty() {
+            return Err(StoreError::Invalid(out));
+        }
+        self.speaker_state = SpeakerRead::Selected {
+            rev: speaker.n,
+            features: speaker.features,
+        };
+        Ok(self)
+    }
+
     pub fn inventory_rev(&self) -> u32 {
         self.inventory_rev
     }
@@ -784,5 +869,18 @@ impl LoweringInput {
     /// What `with_scene` read; `Unread` until it ran.
     pub fn scene_read(&self) -> &SceneRead {
         &self.scene
+    }
+    /// The features of the item's speaker document. Empty for every
+    /// [`SpeakerRead`] but `Selected` (and for a selected speaker document that
+    /// has no features): ask [`speaker_read`](Self::speaker_read) which.
+    pub fn speaker_features(&self) -> &[FeatureValue] {
+        match &self.speaker_state {
+            SpeakerRead::Selected { features, .. } => features,
+            _ => &[],
+        }
+    }
+    /// What `with_speaker` read; `Unread` until it ran.
+    pub fn speaker_read(&self) -> &SpeakerRead {
+        &self.speaker_state
     }
 }

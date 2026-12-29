@@ -52,8 +52,11 @@ fn an_uncited_speaker_is_absent_from_the_lowering_prompt() {
         .admit(proof_packet(), &cast_inv, &corpus, &entities)
         .unwrap();
     let state = weksa::SpeakerStateStore::open(&dir.path().join("s.cc")).unwrap();
+    let inv = cast_inv.inventory().unwrap();
     let view = view
-        .with_scene(&cast_inv.inventory().unwrap(), &state, &corpus)
+        .with_scene(&inv, &state, &corpus)
+        .unwrap()
+        .with_speaker(&inv, &state)
         .unwrap();
     let held = Held(vec![
         spoken("nibu", "Nibu"),

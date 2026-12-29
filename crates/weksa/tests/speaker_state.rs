@@ -501,3 +501,291 @@ fn refusal_displays_print_numbers_and_no_identifiers() {
     };
     assert_eq!(r.to_string(), "SceneSpeakerMissing");
 }
+
+mod with_speaker {
+    use super::*;
+    use weksa::packet::proof_packet;
+    use weksa::speaker::PairRelation;
+    use weksa::{
+        Condition, Layer, LoweringInput, OntologyEntry, OntologyStore, Packet, PacketStore, Scene,
+        Slot, SpeakerRead, Test, select,
+    };
+
+    fn view_of(w: &W, rev: u32, speaker_slug: &str, addressee: Option<&str>) -> LoweringInput {
+        let mut p: Packet = proof_packet();
+        p.inventory_rev = rev;
+        p.discourse.addressee = addressee.map(common::nd);
+        let key = format!("item:{speaker_slug}:1");
+        if w.corpus.get(&key).unwrap().is_none() {
+            let mut item = item_in(&key, &format!("Line by {speaker_slug}."), "g", cast());
+            item.speaker = eid(speaker_slug);
+            let mut c = CorpusStore::open(&w.dir.path().join("c.cc")).unwrap();
+            c.add(item, &w.entities).unwrap();
+        }
+        p.provenance.corpus_item = weksa::CorpusItemId::parse(&key).unwrap();
+        let scratch = tempfile::tempdir().unwrap();
+        PacketStore::open(&scratch.path().join("p.cc"))
+            .unwrap()
+            .admit(p, &w.inventory, &w.corpus, &w.entities)
+            .unwrap()
+    }
+
+    fn inv(w: &W) -> weksa::Inventory {
+        w.inventory.inventory().unwrap()
+    }
+
+    fn speaker_doc(entity: &str, n: u32, features: Vec<FeatureValue>) -> Speaker {
+        Speaker {
+            entity: eid(entity),
+            n,
+            inventory_rev: 3,
+            features,
+            annotator: Annotator::Operator,
+        }
+    }
+
+    #[test]
+    fn with_speaker_reads_latest_revision_and_distinguishes_unread_missing_empty() {
+        let mut w = world();
+        // Store holds a speaker doc for brokkr, not yet for nibu.
+        let brokkr_doc = speaker_doc(
+            "brokkr",
+            1,
+            vec![feat("age_cohort", FeatValue::Option(lab("child")))],
+        );
+        put_speaker(&mut w, brokkr_doc).unwrap();
+
+        let unread = view_of(&w, 3, "nibu", None);
+        assert_eq!(unread.speaker_read(), &SpeakerRead::Unread);
+        assert!(unread.speaker_features().is_empty());
+
+        // No speaker document for nibu even though brokkr has one.
+        let missing = unread.with_speaker(&inv(&w), &w.state).unwrap();
+        assert_eq!(missing.speaker_read(), &SpeakerRead::NoSpeaker);
+        assert!(missing.speaker_features().is_empty());
+
+        // Empty feature list is Selected { rev: 1, features: [] }, distinct from NoSpeaker.
+        put_speaker(&mut w, speaker_doc("nibu", 1, vec![])).unwrap();
+        let empty = missing.with_speaker(&inv(&w), &w.state).unwrap();
+        assert_eq!(
+            empty.speaker_read(),
+            &SpeakerRead::Selected {
+                rev: 1,
+                features: vec![]
+            }
+        );
+        assert!(empty.speaker_features().is_empty());
+
+        // Latest revision wins (rev 2 replaces rev 1).
+        let rev2_feats = vec![
+            feat("age_cohort", FeatValue::Option(lab("elder"))),
+            feat("education", FeatValue::Grade(grade(650))),
+        ];
+        put_speaker(&mut w, speaker_doc("nibu", 2, rev2_feats.clone())).unwrap();
+        let selected = empty.with_speaker(&inv(&w), &w.state).unwrap();
+        assert_eq!(
+            selected.speaker_read(),
+            &SpeakerRead::Selected {
+                rev: 2,
+                features: rev2_feats.clone(),
+            }
+        );
+        assert_eq!(selected.speaker_features(), rev2_feats.as_slice());
+
+        // Re-reading against an empty store replaces Selected with NoSpeaker.
+        let empty_store = SpeakerStateStore::open(&w.dir.path().join("empty.cc")).unwrap();
+        let cleared = selected.with_speaker(&inv(&w), &empty_store).unwrap();
+        assert_eq!(cleared.speaker_read(), &SpeakerRead::NoSpeaker);
+        assert!(cleared.speaker_features().is_empty());
+    }
+
+    #[test]
+    fn with_speaker_refuses_features_invalid_at_views_inventory_rev() {
+        let mut w = world();
+        // Admitted at rev 3; view at rev 2 predates the Speaker features -> V5.
+        put_speaker(&mut w, speaker(1, "adult")).unwrap();
+        let err = view_of(&w, 2, "nibu", None)
+            .with_speaker(&inv(&w), &w.state)
+            .unwrap_err();
+        match err {
+            StoreError::Invalid(rs) => {
+                assert_eq!(rs.iter().map(Refusal::rule).collect::<Vec<_>>(), ["V5"]);
+            }
+            other => panic!("expected Invalid, got {other}"),
+        }
+        // Re-reading a Selected view against an inventory missing its revision refuses (V10).
+        let selected = view_of(&w, 3, "nibu", None)
+            .with_speaker(&inv(&w), &w.state)
+            .unwrap();
+        assert!(matches!(selected.speaker_read(), SpeakerRead::Selected { rev: 1, .. }));
+        let mut old_inv_store = InventoryStore::open(&w.dir.path().join("old_i.cc")).unwrap();
+        for (rev, entries) in [seed(), proof_revision()] {
+            old_inv_store.admit_revision(rev, entries).unwrap();
+        }
+        let err = selected
+            .with_speaker(&old_inv_store.inventory().unwrap(), &w.state)
+            .unwrap_err();
+        match err {
+            StoreError::Invalid(rs) => {
+                assert_eq!(rs.iter().map(Refusal::rule).collect::<Vec<_>>(), ["V10"]);
+            }
+            other => panic!("expected Invalid, got {other}"),
+        }
+    }
+
+    #[test]
+    fn select_reads_speaker_slot_alone_and_combined_with_scene_and_stance() {
+        let mut w = world();
+        put_speaker(
+            &mut w,
+            speaker_doc(
+                "nibu",
+                1,
+                vec![
+                    feat("age_cohort", FeatValue::Option(lab("elder"))),
+                    feat("education", FeatValue::Grade(grade(700))),
+                ],
+            ),
+        )
+        .unwrap();
+        put_scene(
+            &mut w,
+            Scene {
+                group: "g".into(),
+                n: 1,
+                inventory_rev: 3,
+                participants: vec![eid("nibu"), eid("brokkr")],
+                relations: vec![PairRelation {
+                    from: eid("nibu"),
+                    to: Party::Unnamed,
+                    features: vec![feat("intimacy", FeatValue::Grade(grade(300)))],
+                }],
+                annotator: Annotator::Operator,
+            },
+        )
+        .unwrap();
+
+        let id = |gloss: &str| feat(gloss, FeatValue::Flag(false)).feature;
+        let entry = |n: u32, when: Vec<Condition>| OntologyEntry {
+            language: "ja-JP".into(),
+            n,
+            inventory_rev: 3,
+            layer: Layer::Grammar,
+            when,
+            choice: "a choice".into(),
+            examples: vec![],
+            annotator: Annotator::Operator,
+        };
+        let cond = |slot, gloss, test| Condition {
+            slot,
+            feature: id(gloss),
+            test,
+        };
+        let mut store = OntologyStore::open(&w.dir.path().join("o.cc")).unwrap();
+        store
+            .admit(
+                vec![
+                    entry(
+                        1,
+                        vec![cond(
+                            Slot::Speaker,
+                            "age_cohort",
+                            Test::Is(FeatValue::Option(lab("elder"))),
+                        )],
+                    ),
+                    entry(
+                        2,
+                        vec![cond(
+                            Slot::Speaker,
+                            "education",
+                            Test::AtMostOrUnset(grade(500)),
+                        )],
+                    ),
+                    entry(
+                        3,
+                        vec![
+                            cond(
+                                Slot::Speaker,
+                                "education",
+                                Test::AtLeast(grade(600)),
+                            ),
+                            cond(Slot::Scene, "intimacy", Test::AtLeast(grade(200))),
+                            cond(Slot::Stance, "restraint", Test::AtLeast(grade(400))),
+                        ],
+                    ),
+                ],
+                &w.inventory,
+            )
+            .unwrap();
+        let ontology = store.ontology().unwrap();
+
+        let view_with_restraint = |r: u16| {
+            let mut p = proof_packet();
+            p.inventory_rev = 3;
+            p.discourse.addressee = Some(common::nd("n1"));
+            p.stance.features = vec![feat("restraint", FeatValue::Grade(grade(r)))];
+            let scratch = tempfile::tempdir().unwrap();
+            PacketStore::open(&scratch.path().join("p.cc"))
+                .unwrap()
+                .admit(p, &w.inventory, &w.corpus, &w.entities)
+                .unwrap()
+        };
+
+        // Unread speaker: entry 1 does NOT match; entry 2 (AtMostOrUnset) matches; entry 3 does NOT match.
+        let unread = view_with_restraint(500)
+            .with_scene(&inv(&w), &w.state, &w.corpus)
+            .unwrap();
+        assert_eq!(unread.speaker_read(), &SpeakerRead::Unread);
+        assert_eq!(
+            select(&ontology, "ja-JP", &unread)
+                .iter()
+                .map(|e| e.n)
+                .collect::<Vec<_>>(),
+            [2]
+        );
+
+        // NoSpeaker (brokkr has no speaker doc): entry 1 and 3 do NOT match; entry 2 (AtMostOrUnset) matches.
+        let empty_state = SpeakerStateStore::open(&w.dir.path().join("empty2.cc")).unwrap();
+        let no_speaker = view_with_restraint(500)
+            .with_scene(&inv(&w), &w.state, &w.corpus)
+            .unwrap()
+            .with_speaker(&inv(&w), &empty_state)
+            .unwrap();
+        assert_eq!(no_speaker.speaker_read(), &SpeakerRead::NoSpeaker);
+        assert_eq!(
+            select(&ontology, "ja-JP", &no_speaker)
+                .iter()
+                .map(|e| e.n)
+                .collect::<Vec<_>>(),
+            [2]
+        );
+
+        // Selected speaker + Scene + high Stance restraint: entries 1 and 3 match; entry 2 fails (700 > 500).
+        let all_match = view_with_restraint(500)
+            .with_scene(&inv(&w), &w.state, &w.corpus)
+            .unwrap()
+            .with_speaker(&inv(&w), &w.state)
+            .unwrap();
+        assert_eq!(
+            select(&ontology, "ja-JP", &all_match)
+                .iter()
+                .map(|e| e.n)
+                .collect::<Vec<_>>(),
+            [1, 3]
+        );
+
+        // Selected speaker + Scene + low Stance restraint: only entry 1 matches (entry 3 fails Stance).
+        let low_stance = view_with_restraint(100)
+            .with_scene(&inv(&w), &w.state, &w.corpus)
+            .unwrap()
+            .with_speaker(&inv(&w), &w.state)
+            .unwrap();
+        assert_eq!(
+            select(&ontology, "ja-JP", &low_stance)
+                .iter()
+                .map(|e| e.n)
+                .collect::<Vec<_>>(),
+            [1]
+        );
+    }
+}

@@ -2096,6 +2096,69 @@ fn scene_put_and_dump() {
 }
 
 #[test]
+fn speaker_put_and_dump() {
+    let d = tempfile::tempdir().unwrap();
+    cast_entities(d.path(), &["nibu", "brokkr"]);
+    for step in ["seed", "proof", "speaker-scene"] {
+        let o = weksa(d.path(), &["inventory", step]);
+        assert!(o.status.success(), "{}", out(&o));
+    }
+    let put = |entity: &str, feats: &[&str]| {
+        let mut args = vec![
+            "speaker",
+            "put",
+            "--entity",
+            entity,
+            "--inventory-rev",
+            "3",
+            "--model-family",
+            "anthropic",
+            "--generator",
+            "a speaker annotator",
+        ];
+        for f in feats {
+            args.extend(["--feature", f]);
+        }
+        weksa(d.path(), &args)
+    };
+    let feats = ["age_cohort=adult", "education=500"];
+    let o = put("entity:nibu", &feats);
+    assert!(o.status.success(), "{}", out(&o));
+    let dump = out(&weksa(d.path(), &["speaker", "dump"]));
+    for want in [
+        "speaker:nibu@1",
+        "rev:3",
+        "Anthropic",
+        "a speaker annotator",
+        "age_cohort=adult",
+        "education=500",
+    ] {
+        assert!(dump.contains(want), "{want}: {dump}");
+    }
+    // An identical replay is unchanged and writes nothing.
+    let o = put("entity:nibu", &feats);
+    assert!(out(&o).contains("unchanged"), "{}", out(&o));
+    assert_eq!(out(&weksa(d.path(), &["speaker", "dump"])), dump);
+    // A changed value appends the next revision.
+    let o = put("entity:nibu", &["age_cohort=elder", "education=500"]);
+    assert!(o.status.success(), "{}", out(&o));
+    assert!(out(&weksa(d.path(), &["speaker", "dump"])).contains("speaker:nibu@2"));
+    // Wrong-slot gloss, unknown gloss, invalid option, and unknown entity are refused without echoing canary tokens.
+    for (entity, feat) in [
+        ("entity:nibu", "intimacy=100"),
+        ("entity:nibu", "canarygloss=1"),
+        ("entity:nibu", "age_cohort=canaryopt"),
+        ("entity:canary", "education=100"),
+    ] {
+        let before = out(&weksa(d.path(), &["speaker", "dump"]));
+        let o = put(entity, &[feat]);
+        assert!(!o.status.success(), "{entity} {feat}");
+        assert!(!out(&o).contains("canary"), "{}", out(&o));
+        assert_eq!(out(&weksa(d.path(), &["speaker", "dump"])), before);
+    }
+}
+
+#[test]
 fn inventory_admit_numbers_a_draft_and_refuses_an_empty_one() {
     let d = tempfile::tempdir().unwrap();
     assert!(weksa(d.path(), &["inventory", "seed"]).status.success());

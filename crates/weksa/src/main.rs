@@ -19,8 +19,8 @@ use weksa::run::{
 };
 use weksa::score::ScoreInput;
 use weksa::{
-    Annotator, CorpusStore, EntityId, EntityStore, Family, InventoryStore, OllamaEmbedder, OntologyStore, OptionLabel,
-    PacketStore, PairRelation, Party, Scene, Slot, SpeakerStateStore, ValueKind, Scorer, Split, SplitScheme, StoreError, StoreRefusal, pronounce, validate,
+    Annotator, CorpusStore, EntityId, EntityStore, Family, Inventory, InventoryStore, OllamaEmbedder, OntologyStore, OptionLabel,
+    PacketStore, PairRelation, Party, Scene, Slot, Speaker, SpeakerStateStore, ValueKind, Scorer, Split, SplitScheme, StoreError, StoreRefusal, pronounce, validate,
 };
 
 #[derive(Parser)]
@@ -41,7 +41,7 @@ struct Cli {
     /// The language ontology store.
     #[arg(long, global = true, default_value = "data/ontology/ontology.cc")]
     ontology: PathBuf,
-    /// The speaker-state store (scenes).
+    /// The speaker-state store (speakers and scenes).
     #[arg(long, global = true, default_value = "data/corpus/speaker-state.cc")]
     speaker_state: PathBuf,
     #[command(subcommand)]
@@ -62,6 +62,8 @@ enum Command {
     Ontology(OntologyCommand),
     #[command(subcommand)]
     Scene(SceneCommand),
+    #[command(subcommand)]
+    Speaker(SpeakerCommand),
     #[command(subcommand)]
     Packet(PacketCommand),
     /// Print the ruled IPA of each entity a stored packet cites, one per line;
@@ -305,6 +307,32 @@ enum SceneCommand {
         operator: bool,
     },
     /// Text projection of the scenes for review; not a store.
+    Dump,
+}
+
+#[derive(Subcommand)]
+enum SpeakerCommand {
+    /// Append a speaker revision for one entity, as Speaker-slot feature values.
+    Put {
+        /// `entity:<slug>`.
+        #[arg(long)]
+        entity: EntityId,
+        /// The inventory revision the glosses resolve at.
+        #[arg(long)]
+        inventory_rev: u32,
+        /// `gloss=value`, repeated: a grade 0-1000, an option label or true/false.
+        #[arg(long = "feature", value_name = "GLOSS=VALUE")]
+        feature: Vec<String>,
+        #[arg(long, requires = "generator", conflicts_with = "operator")]
+        model_family: Option<ModelFamilyArg>,
+        /// The attestation string naming the annotating model.
+        #[arg(long, requires = "model_family")]
+        generator: Option<String>,
+        /// Annotated by the operator, not a model.
+        #[arg(long)]
+        operator: bool,
+    },
+    /// Text projection of the speakers for review; not a store.
     Dump,
 }
 
@@ -732,6 +760,59 @@ fn refused(e: StoreError) -> anyhow::Error {
     anyhow::anyhow!("{e}")
 }
 
+fn parse_slot_features(
+    inventory: &Inventory,
+    inventory_rev: u32,
+    slot: Slot,
+    pairs: &[String],
+    flag: &str,
+) -> Result<Vec<FeatureValue>> {
+    let mut features = Vec::new();
+    for pair in pairs {
+        let bad = || anyhow::anyhow!("a {flag} is gloss=value of a live {slot:?} feature");
+        let (gloss, value) = pair.split_once('=').ok_or_else(bad)?;
+        let entry = inventory
+            .entries()
+            .find(|e| {
+                e.family() == Family::Feature
+                    && e.gloss == gloss
+                    && e.live_at(inventory_rev)
+                    && e.applies_to.contains(&slot)
+            })
+            .ok_or_else(bad)?;
+        let value = match entry.value_kind.as_ref().ok_or_else(bad)? {
+            ValueKind::Grade => FeatValue::Grade(
+                Grade::new(value.parse().map_err(|_| bad())?).map_err(|_| bad())?,
+            ),
+            ValueKind::Options(_) => {
+                FeatValue::Option(OptionLabel::parse(value).map_err(|_| bad())?)
+            }
+            ValueKind::Flag => FeatValue::Flag(value.parse().map_err(|_| bad())?),
+        };
+        features.push(FeatureValue {
+            feature: entry.id,
+            value,
+        });
+    }
+    Ok(features)
+}
+
+fn format_annotator(annotator: &Annotator) -> String {
+    match annotator {
+        Annotator::Operator => "Operator".to_string(),
+        Annotator::Model { family, generator } => format!("Model {family:?} {generator}"),
+    }
+}
+
+fn format_feature(inventory: &Inventory, f: &FeatureValue) -> String {
+    let name = inventory.entry(&f.feature).map_or("?", |e| e.gloss.as_str());
+    match &f.value {
+        FeatValue::Grade(g) => format!("{name}={}", g.get()),
+        FeatValue::Option(l) => format!("{name}={l}"),
+        FeatValue::Flag(b) => format!("{name}={b}"),
+    }
+}
+
 fn main() -> Result<()> {
     let cli = parse_cli();
     match cli.command {
@@ -996,30 +1077,7 @@ fn main() -> Result<()> {
                     EntityId::parse(named).map_err(|_| anyhow::anyhow!("the addressee is unnamed or an entity id"))?,
                 ),
             };
-            let mut features = Vec::new();
-            for pair in &set {
-                let bad = || anyhow::anyhow!("a --set is gloss=value of a live Scene feature");
-                let (gloss, value) = pair.split_once('=').ok_or_else(bad)?;
-                let entry = inventory
-                    .entries()
-                    .find(|e| {
-                        e.family() == Family::Feature
-                            && e.gloss == gloss
-                            && e.live_at(inventory_rev)
-                            && e.applies_to.contains(&Slot::Scene)
-                    })
-                    .ok_or_else(bad)?;
-                let value = match entry.value_kind.as_ref().ok_or_else(bad)? {
-                    ValueKind::Grade => FeatValue::Grade(
-                        Grade::new(value.parse().map_err(|_| bad())?).map_err(|_| bad())?,
-                    ),
-                    ValueKind::Options(_) => {
-                        FeatValue::Option(OptionLabel::parse(value).map_err(|_| bad())?)
-                    }
-                    ValueKind::Flag => FeatValue::Flag(value.parse().map_err(|_| bad())?),
-                };
-                features.push(FeatureValue { feature: entry.id, value });
-            }
+            let features = parse_slot_features(&inventory, inventory_rev, Slot::Scene, &set, "--set")?;
             let mut participants = vec![from.clone()];
             if let Party::Named(a) = &to
                 && a != from
@@ -1052,19 +1110,8 @@ fn main() -> Result<()> {
         }
         Command::Scene(SceneCommand::Dump) => {
             let inventory = InventoryStore::open(&cli.inventory)?.inventory()?;
-            let gloss = |f: &FeatureValue| {
-                let name = inventory.entry(&f.feature).map_or("?", |e| e.gloss.as_str());
-                match &f.value {
-                    FeatValue::Grade(g) => format!("{name}={}", g.get()),
-                    FeatValue::Option(l) => format!("{name}={l}"),
-                    FeatValue::Flag(b) => format!("{name}={b}"),
-                }
-            };
             for s in SpeakerStateStore::open(&cli.speaker_state)?.all_scenes()? {
-                let who = match &s.annotator {
-                    Annotator::Operator => "Operator".to_string(),
-                    Annotator::Model { family, generator } => format!("Model {family:?} {generator}"),
-                };
+                let who = format_annotator(&s.annotator);
                 let people: Vec<&str> = s.participants.iter().map(|p| p.as_str()).collect();
                 println!(
                     "scene:{}@{} rev:{} {who} [{}]",
@@ -1078,8 +1125,69 @@ fn main() -> Result<()> {
                         Party::Named(e) => e.as_str().to_string(),
                         Party::Unnamed => "unnamed".to_string(),
                     };
-                    let feats: Vec<String> = r.features.iter().map(&gloss).collect();
+                    let feats: Vec<String> = r
+                        .features
+                        .iter()
+                        .map(|f| format_feature(&inventory, f))
+                        .collect();
                     println!("  {}->{to} {}", r.from, feats.join(" "));
+                }
+            }
+        }
+        Command::Speaker(SpeakerCommand::Put {
+            entity,
+            inventory_rev,
+            feature,
+            model_family,
+            generator,
+            operator,
+        }) => {
+            let annotator = annotator(model_family, generator, operator)?;
+            let inventory_store = InventoryStore::open(&cli.inventory)?;
+            let inventory = inventory_store.inventory()?;
+            let features = parse_slot_features(
+                &inventory,
+                inventory_rev,
+                Slot::Speaker,
+                &feature,
+                "--feature",
+            )?;
+            let mut state = SpeakerStateStore::open(&cli.speaker_state)?;
+            let latest = state.speaker(&entity)?;
+            let speaker = Speaker {
+                entity,
+                n: latest.as_ref().map_or(1, |l| l.n + 1),
+                inventory_rev,
+                features,
+                annotator,
+            };
+            if let Some(l) = &latest {
+                let same = Speaker { n: l.n, ..speaker.clone() };
+                if &same == l {
+                    println!("unchanged");
+                    return Ok(());
+                }
+            }
+            let key = weksa::speaker::speaker_key(&speaker.entity, speaker.n);
+            let outcome = state
+                .put_speaker(speaker, &inventory_store, &EntityStore::open(&cli.entities)?)
+                .map_err(refused)?;
+            println!("{outcome:?} {key}");
+        }
+        Command::Speaker(SpeakerCommand::Dump) => {
+            let inventory = InventoryStore::open(&cli.inventory)?.inventory()?;
+            for sp in SpeakerStateStore::open(&cli.speaker_state)?.all_speakers()? {
+                let who = format_annotator(&sp.annotator);
+                let feats: Vec<String> = sp
+                    .features
+                    .iter()
+                    .map(|f| format_feature(&inventory, f))
+                    .collect();
+                let key = weksa::speaker::speaker_key(&sp.entity, sp.n);
+                if feats.is_empty() {
+                    println!("{key} rev:{} {who}", sp.inventory_rev);
+                } else {
+                    println!("{key} rev:{} {who} {}", sp.inventory_rev, feats.join(" "));
                 }
             }
         }

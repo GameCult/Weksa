@@ -89,7 +89,7 @@
       ]
     },
     "Condition": {
-      "description": "One feature of one slot of the view, tested. `Stance`, `Discourse` and\n`Scene` reach a lowering view; `Speaker` does not yet.",
+      "description": "One feature of one slot of the view, tested. `Stance`, `Discourse`,\n`Scene` and `Speaker` reach a lowering view.",
       "type": "object",
       "properties": {
         "feature": {

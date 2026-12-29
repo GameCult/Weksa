@@ -1187,7 +1187,7 @@ impl OntologyStore {
 
 /// The rules of one ontology entry against an inventory: the annotator, the
 /// bounded and normalized text of the choice and examples, the condition count
-/// and each condition's feature (slot `Stance`, `Discourse` or `Scene`, a grade
+/// and each condition's feature (slot `Stance`, `Discourse`, `Scene` or `Speaker`, a grade
 /// feature for `AtLeast`, `AtMost` and `AtMostOrUnset`, an option or flag value for `Is`) read at
 /// `rev`. The store passes the entry's own `inventory_rev` on admission; a run
 /// passes its inventory's head, because beds number revisions independently.
@@ -1222,10 +1222,13 @@ pub(crate) fn check_ontology_entry(
     }
     let mut out = Vec::new();
     for c in &e.when {
-        if !matches!(c.slot, Slot::Stance | Slot::Discourse | Slot::Scene) {
+        if !matches!(
+            c.slot,
+            Slot::Stance | Slot::Discourse | Slot::Scene | Slot::Speaker
+        ) {
             return Err(malformed(
                 &key,
-                "a condition reads slot Stance, Discourse or Scene",
+                "a condition reads slot Stance, Discourse, Scene or Speaker",
             ));
         }
         if matches!(c.test, Test::Is(FeatValue::Grade(_))) {
