@@ -38,8 +38,8 @@ reader, and gives Weksa's Persona a working body when her mind
   `weksa.ontology_entry.schema.json`, `weksa.scene.schema.json`, and
   `weksa.speaker.schema.json`), CultCache stores under `data/`, and a live
   validator and CLI in `crates/weksa` (`weksa validate`, `corpus`, `inventory`,
-  `entity`, `ontology`, `scene`, `packet`, `pronounce`, `score`, `split`,
-  `loop`, `schema`).
+  `entity`, `ontology`, `scene`, `speaker`, `packet`, `pronounce`, `score`,
+  `split`, `loop`, `schema`).
 - Prompt-driven staged-distill lowering (`weksa loop open|round|cycle`) and
   scoring (`weksa score`: chrF, meaning cosine, leak diagnostics) are live in
   `crates/weksa` alongside `data/ontology/ontology.cc` (en-US and ja-JP). The

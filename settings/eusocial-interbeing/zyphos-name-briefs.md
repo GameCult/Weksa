@@ -12,8 +12,10 @@ from the Zyphos vault (`Species/Airawa`, `Species/Matriarch Trees`,
 `Species/Sa'ueia`, `Civilizations/*`, `Ecology/Breeding Grounds`,
 `Ecology/Nation Scale Interbeings`); the vault was not edited.
 
-Both brief sets wait on Meta's answers to `vq-first-language` and
-`vq-name-scope`. Where a brief's scope depends on them it says so.
+Both brief sets wait on Meta's answer to `vq-first-language`; `vq-name-scope`
+was answered by Deru on 2026-11-06 (see line 43 below: Airawa names are per
+tribe, each linked to a matriarch tree). Where a brief's scope depends on these
+questions it says so.
 
 ## Deru's answers, 2026-11-06 (settled by Deru, relayed; not a recorded ruling)
 
@@ -115,7 +117,7 @@ Rule labels used below (quoted or paraphrased from `language-design.md`):
 | R-A3 | Airawa: `r` may be trilled in some registers. |
 | R-A4 | SUPERSEDED (Deru, 2026-11-06): no two consonants meet, so only a word-final consonant closes a syllable. |
 | R-A5 | Native Airawa names must not read like smooth Sa'ueia route names unless explicitly loan, exonym or cross-continental register. |
-| R-A6 | Room consensus: hard edges, clipped/closed syllables, heavy stress on socially important forms, so claims land with weight. |
+| R-A6 | Room consensus: hard edges, heavy stress on socially important forms so claims land with weight (word-internal closed syllables superseded by R-A4, Deru 2026-11-06; only a word-final consonant closes a syllable). |
 | R-S1 | Sa'ueia is softer than Airawa. |
 | R-S2 | Sa'ueia forms flow longer and wetter than Airawa. |
 | R-S3 | Sa'ueia route names read smooth. |
