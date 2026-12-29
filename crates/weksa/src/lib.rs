@@ -46,4 +46,4 @@ pub use store::{
     AddOutcome, CorpusStore, EntityBound, EntityStore, InventoryStore, OntologyStore, PacketStore,
     SpeakerStateStore, StoreError, StoreRefusal,
 };
-pub use validate::{LoweringInput, Refusal, SceneRead, validate};
+pub use validate::{LoweringInput, Refusal, SceneRead, SpeakerRead, validate};

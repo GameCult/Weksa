@@ -743,7 +743,7 @@ impl RunStores {
             let mut run = Self::with(root, cache, record)?;
             run.check_panel()?;
             run.check_ontology()?;
-            run.check_scenes()?;
+            run.check_speaker_state()?;
             run.cache
                 .put(format!("run:{label}"), &run.record)
                 .map_err(|_| RunError::Store)?;
@@ -807,13 +807,15 @@ impl RunStores {
             })
     }
 
-    /// Every scene's relation features read against the run's head inventory
-    /// in slot `Scene`, as [`check_ontology`](Self::check_ontology) reads
-    /// entries: the scene's `inventory_rev` is admission provenance a run never reads.
-    fn check_scenes(&self) -> Result<(), RunError> {
+    /// Every scene's relation features and every speaker document's features
+    /// read against the run's head inventory in slot `Scene` and slot
+    /// `Speaker`, as [`check_ontology`](Self::check_ontology) reads entries: the
+    /// document's `inventory_rev` is admission provenance a run never reads.
+    fn check_speaker_state(&self) -> Result<(), RunError> {
         let inventory = self.inventory.inventory().map_err(|_| RunError::Store)?;
         let scenes = self.speaker_state.all_scenes().map_err(|_| RunError::Store)?;
-        if scenes.is_empty() {
+        let speakers = self.speaker_state.all_speakers().map_err(|_| RunError::Store)?;
+        if scenes.is_empty() && speakers.is_empty() {
             return Ok(());
         }
         let head = inventory.latest().map(|r| r.n).ok_or(RunError::SpeakerState)?;
@@ -822,17 +824,25 @@ impl RunStores {
                 return Err(RunError::SpeakerState);
             }
         }
+        for sp in &speakers {
+            if !feature_refusals(&inventory, head, &sp.features, Slot::Speaker).is_empty() {
+                return Err(RunError::SpeakerState);
+            }
+        }
         Ok(())
     }
 
-    /// The one door by which a loop view gets its scene: `with_scene` over the
-    /// run's pinned speaker-state and corpus stores.
+    /// The one door by which a loop view gets its scene and speaker state:
+    /// `with_scene` and `with_speaker` over the run's pinned speaker-state
+    /// and corpus stores.
     fn assembled(
         &self,
         view: LoweringInput,
         inventory: &InventoryStore,
     ) -> Result<LoweringInput, StoreError> {
-        view.with_scene(&inventory.inventory()?, &self.speaker_state, &self.corpus)
+        let inv = inventory.inventory()?;
+        view.with_scene(&inv, &self.speaker_state, &self.corpus)?
+            .with_speaker(&inv, &self.speaker_state)
     }
 
     /// Every panel language holds a live Train and a live Validation item.

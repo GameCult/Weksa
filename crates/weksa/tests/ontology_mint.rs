@@ -57,6 +57,7 @@ const PRED_ONLY: &str = "feature:63";
 const STANCE_RETIRED: &str = "feature:64";
 const SCENE_G: &str = "feature:65";
 const SCENE_OPT: &str = "feature:66";
+const SPEAKER_G: &str = "feature:67";
 
 /// A fixture: items in en-US and ja-JP across every split and a withdrawal, an
 /// inventory with condition-readable and unreadable features, an ontology with
@@ -96,6 +97,7 @@ fn fixture(dir: &Path, panel: &[&str]) -> RunStores {
         f(STANCE_RETIRED, ValueKind::Grade, &[Slot::Stance]),
         f(SCENE_G, ValueKind::Grade, &[Slot::Scene]),
         f(SCENE_OPT, ValueKind::Options(weksa::OptionSet::new(vec![weksa::OptionLabel::parse("below").unwrap(), weksa::OptionLabel::parse("above").unwrap()]).unwrap()), &[Slot::Scene]),
+        f(SPEAKER_G, ValueKind::Grade, &[Slot::Speaker]),
     ];
     let changes = features.iter().map(|e| Change::Add(e.id)).collect();
     let mut features = features;
@@ -196,7 +198,7 @@ fn mint_ontology_prompt_lists_only_condition_readable_features() {
     run.mint_ontology(&mut m, "en-US").unwrap();
     let text = &m.prompts[0].0;
     let listed = |id: &str| text.contains(&format!("\n{id}: "));
-    for id in [STANCE_G, DISC_FLAG, SCENE_G] {
+    for id in [STANCE_G, DISC_FLAG, SCENE_G, SPEAKER_G] {
         assert!(listed(id), "{id} is readable by a condition");
     }
     for id in [REF_ONLY, PRED_ONLY, STANCE_RETIRED] {

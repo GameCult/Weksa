@@ -562,7 +562,8 @@ mod lowering {
             .unwrap()
     }
 
-    /// The admitted view with its scene read over an empty speaker-state store.
+    /// The admitted view with its scene and speaker state read over an empty
+    /// speaker-state store.
     fn admitted(
         packet: Packet,
         inv: &InventoryStore,
@@ -573,11 +574,15 @@ mod lowering {
         let dir = tempfile::tempdir().unwrap();
         let state = weksa::SpeakerStateStore::open(&dir.path().join("s.cc")).unwrap();
         let corpus = CorpusStore::open(&data(corpus)).unwrap();
-        view.with_scene(&inv.inventory().unwrap(), &state, &corpus).unwrap()
+        let inventory = inv.inventory().unwrap();
+        view.with_scene(&inventory, &state, &corpus)
+            .unwrap()
+            .with_speaker(&inventory, &state)
+            .unwrap()
     }
 
     #[test]
-    fn lowering_prompt_refuses_an_unread_scene() {
+    fn lowering_prompt_refuses_an_unread_scene_or_speaker() {
         let cast = InventoryStore::open(&data("interlingua/inventory.cc")).unwrap();
         let entities = EntityStore::open(&data("entity/entity.cc")).unwrap();
         let inv = cast.inventory().unwrap();
@@ -587,6 +592,19 @@ mod lowering {
         let empty = weksa::Ontology::empty();
         assert_eq!(
             Prompt::lower(&unread, &item, &away(), "en-US", &inv, &held, &empty).err(),
+            Some(LowerError::SceneUnread)
+        );
+        let dir = tempfile::tempdir().unwrap();
+        let state = weksa::SpeakerStateStore::open(&dir.path().join("s.cc")).unwrap();
+        let corpus = CorpusStore::open(&data("corpus/corpus.cc")).unwrap();
+        let scene_only = unread.clone().with_scene(&inv, &state, &corpus).unwrap();
+        assert_eq!(
+            Prompt::lower(&scene_only, &item, &away(), "en-US", &inv, &held, &empty).err(),
+            Some(LowerError::SpeakerUnread)
+        );
+        let speaker_only = unread.with_speaker(&inv, &state).unwrap();
+        assert_eq!(
+            Prompt::lower(&speaker_only, &item, &away(), "en-US", &inv, &held, &empty).err(),
             Some(LowerError::SceneUnread)
         );
         let read = admitted(proof_packet(), &cast, "corpus/corpus.cc", &entities);
@@ -882,7 +900,12 @@ mod lowering {
         corpus.add(item, &entities).unwrap();
         let view = PacketStore::open(&dir.path().join("p.cc")).unwrap().admit(packet, &cast, &corpus, &entities).unwrap();
         let state = weksa::SpeakerStateStore::open(&dir.path().join("s.cc")).unwrap();
-        let view = view.with_scene(&cast.inventory().unwrap(), &state, &corpus).unwrap();
+        let inv = cast.inventory().unwrap();
+        let view = view
+            .with_scene(&inv, &state, &corpus)
+            .unwrap()
+            .with_speaker(&inv, &state)
+            .unwrap();
         let item = CorpusItemId::parse("item:nibu:1").unwrap();
         let held = Held(vec![super::common::ent("speaker", "en-US", &["Spk"]), nibu(&[("en-US", &["Nibu"])])]);
         for speaker in ["entity:nibu", "entity:speaker"] {
@@ -967,14 +990,19 @@ mod lowering {
             .admit(packet, &cast, &corpus, &entities)
             .unwrap();
         let state = weksa::SpeakerStateStore::open(&dir.path().join("s.cc")).unwrap();
-        let view = view.with_scene(&cast.inventory().unwrap(), &state, &corpus).unwrap();
+        let inv = cast.inventory().unwrap();
+        let view = view
+            .with_scene(&inv, &state, &corpus)
+            .unwrap()
+            .with_speaker(&inv, &state)
+            .unwrap();
         let item = CorpusItemId::parse("item:nibu:1").unwrap();
         Prompt::lower(
             &view,
             &item,
             &super::common::eid(speaker),
             "en-US",
-            &cast.inventory().unwrap(),
+            &inv,
             &Held(held.to_vec()),
             &weksa::Ontology::empty(),
         )

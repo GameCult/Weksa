@@ -64,6 +64,8 @@ pub enum LowerError {
     EntityRead { entity: EntityId, why: String },
     /// A lowering prompt was asked of a view whose scene was never read.
     SceneUnread,
+    /// A lowering prompt was asked of a view whose speaker state was never read.
+    SpeakerUnread,
     /// A referent cites the entity whose id is the lowering prompt's speaker
     /// token ([`crate::context::SPEAKER_TOKEN`]), which would read as the speaker.
     SpeakerTokenTaken,
@@ -82,6 +84,7 @@ impl fmt::Display for LowerError {
             LowerError::DanglingStress { .. } => "stress mark with no vowel after it",
             LowerError::EntityRead { .. } => "entity port failed to read",
             LowerError::SceneUnread => "the view's scene was never read",
+            LowerError::SpeakerUnread => "the view's speaker state was never read",
             LowerError::SpeakerTokenTaken => {
                 "a referent cites the entity id the speaker token uses"
             }

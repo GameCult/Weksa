@@ -15,7 +15,7 @@
 //! entries.
 //!
 //! An ontology mint prompt is a second Train-only prompt: the [`TrainItems`] of
-//! one language, the inventory's Stance, Discourse and Scene features (the only
+//! one language, the inventory's Stance, Discourse, Scene and Speaker features (the only
 //! ones a condition can read) and that language's existing entry lines. It reads
 //! no packet, no score and no held-out text.
 //!
@@ -42,7 +42,7 @@ use crate::packet::{
 use crate::run::LADDER_STEP;
 use crate::split::{Split, SplitScheme, fnv1a64, hex16};
 use crate::store::{CorpusStore, normalized};
-use crate::validate::{LoweringInput, SceneRead};
+use crate::validate::{LoweringInput, SceneRead, SpeakerRead};
 
 /// The instructions a mint prompt starts with: the editor's whole brief. Fixed
 /// per run by `PROMPT_SOURCE_DIGEST`.
@@ -92,7 +92,7 @@ Answer with one JSON object and nothing else: {\"text\": \"...\"}, the continuat
 pub const MINT_ONTOLOGY_INSTRUCTIONS: &str = "\
 Below are lines written in one language (the language line), the features an ontology condition may test, and the entries that language's ontology already has. Draft new entries: choices this language's culture makes, for a speaker in a stance and scene, about word, grammar, discourse, sound or script, that the lines show.
 Answer with one JSON object and nothing else: {\"entries\": [{\"layer\": \"...\", \"when\": [...], \"choice\": \"...\", \"examples\": [...]}]}. No code fence, no commentary.
-Give only entries the lines show, as many as they support (a language holds at most 64 in all). layer is exactly one of Lexicon, Grammar, Discourse, Phonology, Orthography. when holds at most 4 conditions, each {\"slot\": \"Stance\" | \"Discourse\" | \"Scene\", \"feature\": \"<id>\", \"test\": ...}, where <id> is the id printed before the colon of a listed feature (\"feature:10\", never its name) and its slot is one that feature lists. test is {\"AtLeast\": <permille>}, {\"AtMost\": <permille>} or {\"AtMostOrUnset\": <permille>} on a grade feature, or {\"Is\": {\"Option\": \"<label>\"}} on an options feature with one of its labels, or {\"Is\": {\"Flag\": true}} on a flag feature. The example line shows each form on listed features; its choice and examples are placeholders, not content to copy. when may be empty when a choice holds for every line of the language. choice states a pattern the lines show, in at most 200 bytes, without quoting a line. examples are original short phrases of the language, never copied from the lines below, at most 3, each at most 120 bytes.";
+Give only entries the lines show, as many as they support (a language holds at most 64 in all). layer is exactly one of Lexicon, Grammar, Discourse, Phonology, Orthography. when holds at most 4 conditions, each {\"slot\": \"Stance\" | \"Discourse\" | \"Scene\" | \"Speaker\", \"feature\": \"<id>\", \"test\": ...}, where <id> is the id printed before the colon of a listed feature (\"feature:10\", never its name) and its slot is one that feature lists. test is {\"AtLeast\": <permille>}, {\"AtMost\": <permille>} or {\"AtMostOrUnset\": <permille>} on a grade feature, or {\"Is\": {\"Option\": \"<label>\"}} on an options feature with one of its labels, or {\"Is\": {\"Flag\": true}} on a flag feature. The example line shows each form on listed features; its choice and examples are placeholders, not content to copy. when may be empty when a choice holds for every line of the language. choice states a pattern the lines show, in at most 200 bytes, without quoting a line. examples are original short phrases of the language, never copied from the lines below, at most 3, each at most 120 bytes.";
 
 /// The live Train items of a corpus, in key order. The only input minting
 /// reads; it cannot be built from a slice, and no accessor returns text or an
@@ -428,7 +428,7 @@ fn condition_slot(entry: &InventoryEntry) -> Option<Slot> {
         .applies_to
         .iter()
         .copied()
-        .find(|s| matches!(s, Slot::Stance | Slot::Discourse | Slot::Scene))
+        .find(|s| matches!(s, Slot::Stance | Slot::Discourse | Slot::Scene | Slot::Speaker))
 }
 
 /// One entry in the form the admit door reads, serialized from its own draft
@@ -524,7 +524,7 @@ impl Prompt {
     }
 
     /// [`MINT_ONTOLOGY_INSTRUCTIONS`], the `language` line, the Stance,
-    /// Discourse and Scene features of `inventory` live at `rev` (grade, flag or
+    /// Discourse, Scene and Speaker features of `inventory` live at `rev` (grade, flag or
     /// options: all a condition can read), the entries `ontology` already holds
     /// for `language` as `<key> <choice>`, then the Train items of exactly
     /// `language` in key order without prior turns. `None` when there is none.
@@ -595,9 +595,9 @@ impl Prompt {
     /// `language` of every entity its referents cite, the `ontology:` section
     /// and the entries of `inventory` live at the view's revision. The section
     /// holds the entries `ontology::select` chooses from the view's stance,
-    /// discourse and the scene relation `with_scene` read, and `language`,
-    /// never the caller; the scene's values are never printed, only the entries
-    /// they select. `item` goes only to [`Prompt::item_keys`], never into the
+    /// discourse, the scene relation `with_scene` read and the speaker features
+    /// `with_speaker` read, and `language`, never the caller; the scene and
+    /// speaker feature values are never printed, only the entries they select. `item` goes only to [`Prompt::item_keys`], never into the
     /// text. `speaker` is the item's speaker: its id is never printed. The
     /// promise guards the id that names an entity of this item, not the
     /// speaker's forms, which every item of the language shares. A referent
@@ -621,6 +621,9 @@ impl Prompt {
     ) -> Result<Prompt, LowerError> {
         if input.scene_read() == &SceneRead::Unread {
             return Err(LowerError::SceneUnread);
+        }
+        if input.speaker_read() == &SpeakerRead::Unread {
+            return Err(LowerError::SpeakerUnread);
         }
         let token = EntityId::parse(SPEAKER_TOKEN).expect("the token is an entity id");
         let mut referents = input.referents().to_vec();
