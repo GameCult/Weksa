@@ -199,30 +199,30 @@ Keeping the 14-root boundary strict in utterances #1–#13 above, this section p
 
 | Slot | Draft compound | Literal gloss / rationale | Broadcast lines |
 |---|---|---|---|
-| `clear/adjust` | `nēra-kāl` | take up / re-align to the limit | 4 |
-| `mount` (chassis) | `nēra-sēn` | take on a new frame / finish | 5 |
-| `heat-limit` | `kāl-hēsa` | thermal ceiling / heat constraint | 7 |
-| `mend/restore` | `rūn` (`rūn-kēla` for field patch) | quiet living maintenance pulled into public view | 11 |
-| `cooling-flush` | `tāl-hēsa` | stillness against heat (nanokit comfort flush) | 11 |
+| `clear/adjust` | `nēʔu-kāl` | take up / re-align to the limit | 4 |
+| `mount` (chassis) | `nēʔu-sēn` | take on a new frame / finish | 5 |
+| `heat-limit` | `kāl-hēsu` | thermal ceiling / heat constraint | 7 |
+| `mend/restore` | `rūn` (`rūn-kīʔ` for field patch) | quiet living maintenance pulled into public view | 11 |
+| `cooling-flush` | `tāl-hēsu` | stillness against heat (nanokit comfort flush) | 11 |
 | `drop/wave` (noun) | `lūra-mēla` | falling ingress into the spectacle | 13 |
 
-### B. Minimal draft new-root placeholders (12 stems covering remaining 13 / 26 slots — HTR `CV.CV` checked)
+### B. Minimal draft new-root placeholders (`draft_v2`, 12 stems covering remaining 13 / 26 slots — strict HTR & de-crowded)
 
-All 12 obey HTR inventory (`t k ʔ`, `s ʃ x h z ʒ`, `n m l r`, `a i u e` + long `ā ī ū ē`), open `CV.CV` syllables (zero clusters, zero codas), and have zero collision with the 14 foundational roots or `Senhara` / `Senhara sūri` / `Talseri`. Native twin-syrinx profiles below are `[I]` sketches pending AquaSynth verification:
+De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisions and omitted `ʔ`/`ʃ`/`ʒ`/`m`). All 12 `draft_v2` stems strictly obey HTR `(C)V(C)` (`t k ʔ`, `s ʃ x h z ʒ`, `n m l r`, `a i u e` + long `ā ī ū ē`, codas `s n l ʔ` only — keeping `ʒūmi` and `kīʔ` so no `-m` coda exception is needed), cover `13/13` HTR consonants across the 26-stem set with `CVC` + `-i/-u/-a` diversity, and have **zero** length-stripped edit-distance ≤ 1 collisions against the 14 foundational roots, each other, or `Senhara` / `Senhara sūri` / `Talseri`. Native twin-syrinx profiles below are `[I]` sketches pending AquaSynth verification:
 
 | HTR `[I]` | Slot(s) | Draft gloss | Sketch twin-syrinx gesture |
 |---|---|---|---|
 | **`zāla`** | `ring/arena` | curved ring / arena floor | symmetrical resonant chamber sweep, open→closed→open |
-| **`zūsa`** | `dust` | dry grit / loose ash | low breathy grit rising into thin dry hiss |
-| **`tēra`** | `open/begin` | open / unseal / initiate | crisp labial gate onset launching bright sustained aperture |
-| **`nēra`** | `accept/answer` *(also stem for A2 `clear/adjust`, `mount`)* | receive / take up / meet | resonant low reception locking onto incoming pitch |
-| **`kūsa`** | `remove/evict` | cast out / sever / evict | sharp `k` cut followed by rapid downward sweep |
+| **`ʒūmi`** | `dust` | dry grit / loose ash | low breathy grit rising into warm muted hum |
+| **`tēʃi`** | `open/begin` | open / unseal / initiate | crisp labial gate onset launching bright sustained aperture |
+| **`nēʔu`** | `accept/answer` *(also stem for A2 `clear/adjust`, `mount`)* | receive / take up / meet | resonant low reception locking onto incoming pitch |
+| **`kūʃa`** | `remove/evict` | cast out / sever / evict | sharp `k` cut followed by rapid downward sweep |
 | **`lūra`** | `drop/bestow`, `shed` *(also stem for A2 `drop/wave`)* | release downward / let fall | smooth unforced falling contour (`l`→`r` glide) |
 | **`rēna`** | `outlast/remain` | endure under wear *(vs. frictionless `tāl`)* | steady slightly rough low hold refusing to drop |
-| **`tāsa`** | `strike/fire` | strike / fire / loose a blow | percussive onset spike with crisp breathy tail |
-| **`xāla`** | `cross/breach` | cross over / breach a line | gliding aperture shift crossing the resting midpoint |
-| **`zēra`** | `ruin` | spent husk / fractured frame | buzzing uneven tone dropping to slack low-Q decay |
-| **`kēla`** | `fasten` *(also stem for A2 `rūn-kēla`)* | lock / fasten / bolt together | hard onset snapping cleanly into pure harmonic lock |
-| **`hēsa`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
+| **`tāʔi`** | `strike/fire` | strike / fire / loose a blow | percussive onset spike with crisp glottal check |
+| **`xīl`** | `cross/breach` | cross over / breach a line | gliding turbulent shift crossing the resting midpoint |
+| **`ʒēru`** | `ruin` | spent husk / fractured frame | buzzing uneven tone dropping to slack low-Q decay |
+| **`kīʔ`** | `fasten` *(also stem for A2 `rūn-kīʔ`)* | lock / fasten / bolt together | hard onset snapping cleanly into sharp glottal lock |
+| **`hēsu`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
 
-*Verification note:* None of these 12 roots are promoted to `language-design.md` yet. They stay quarantined here as working placeholders until Meta rules on the two-channel + interval split and biological species name.
+*Verification note:* None of these 12 `draft_v2` roots are promoted to `language-design.md` yet. They stay quarantined here as working placeholders until Meta rules on the two-channel + interval split and biological species name.

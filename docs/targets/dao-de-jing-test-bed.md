@@ -108,12 +108,26 @@ ceiling of an author who saw the reference:
   with no mask, as the leak ruling says. Nothing here enforces that the
   author did not use the reference; only the labels above say so.
 
-## What the run showed the interlingua needs
+## Historical findings from the deleted table lowerer (interlingua needs preserved)
 
-- Negation and question force: `polarity` is refused by the lowerer ("features")
-  and `ask` has no punctuation row, so two of Laozi's habitual moves, the negated
-  claim and the rhetorical question, cannot be lowered at all.
-- A frame per sentence shape is the lowerer's cost model today: each new shape
-  is one more table row and one more inventory frame. The Dao's aphorisms are
-  mostly copular and paradoxical, which suggests the next frames to mint
-  (attribution, contrast, negated identity) before more chapters are added.
+The specific failure modes below were observed on the **deleted** table lowerer
+(line 84). On `main`, lowering runs through `Prompt::lower`
+(`crates/weksa/src/context.rs:67-71, 611+`), which passes `discourse.speech_act`
+and `predications[].features` directly to the model rather than refusing
+`polarity` or requiring per-shape table rows. Two underlying interlingua and
+wiring points remain live:
+
+- Negation and question force (historical table finding: `polarity` was refused
+  by the table lowerer as `"features"` and `ask` had no punctuation row, so
+  Laozi's negated claims and rhetorical questions could not be lowered by the
+  table): any future deterministic GF renderer must still cover negation and
+  rhetorical-question force explicitly rather than dropping them.
+- Aphoristic frames (historical table finding: a frame per sentence shape meant
+  each new shape cost another table row and another inventory frame): the Dao's
+  aphorisms are mostly copular and paradoxical, which still guides the next
+  inventory frames to mint (`attribution`, `contrast`, `negated identity`)
+  before more chapters are added.
+- Note on `Slot::Speaker` wiring: `crates/weksa/src/context.rs` (`lines 18, 95`)
+  also historically restricted ontology selection documentation/guards to
+  `Stance | Discourse | Scene` (tracked and wired under
+  `weksa-lowering:follow_up:wire-slot-speaker-lowering`).
