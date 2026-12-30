@@ -1,0 +1,150 @@
+# Senhara sūri (`rtd-imperial`): Panel Show & Pub Ending Corpus Slice (DRAFT r0)
+
+Status: **DRAFT r0.** Companion to [../story.md](../story.md), [language-design.md](language-design.md), [dao-ontology.md](dao-ontology.md), and [ontology-draft.md](ontology-draft.md).
+Nothing here is canon until ruled. This slice covers **only** roots already defined on `origin/main` (the 14 foundational seeds in `language-design.md` §5); uncoined concepts are left explicitly marked `[UNCOINED: ...]` rather than minted prematurely.
+
+## Why This Slice Exists
+
+Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`kāl`), and grit (`sīra` / `kēn`) at low-to-moderate affect. It does **not** exercise the three sharpest tests in `../story.md`:
+
+1. **Mixed restrained affect (`affection + contempt + restraint`):** the mandatory `rtd-imperial-inverted-restraint` panel-host case (`language-design.md` §3, `dao-ontology.md` §5).
+2. **`mēla` vs. `rūn` without contempt:** the pub ending beat (*"Someone turns the TV down because another person is about to sing."*), where choosing living practice (`rūn`) is **not** a rejection or insult toward the broadcast (`mēla`).
+3. **Rule co-selection collisions in `ontology-draft.md` (`:1`–`:10`):** testing concrete packet grades from `story.md` against the draft selector rules to expose real gaps and contradictions before `conlang-start-answer` unlocks Rust admission.
+
+## Foundational Roots Used (14-root seed, `language-design.md` §5)
+
+`hāra`, `tāl`, `kēn`, `kāl`, `sēn`, `sūri`, `sēri`, `nūl`, `xūs`, `sīra`, `mēla`, `rūn`, `lāʃa` (ASCII `lasha`), `tūru`.
+
+---
+
+## Beat A — The Panel Show ("Celebrity Trap", `story.md` lines 34–44)
+
+> *"He is invited to speak on a panel show. He rants at the audience and hosts, rejecting their imperialism, values, and culture. They love it. His rejection becomes an admired performance."*
+
+### `#P1` Host opening welcome (before the rant)
+- **Speaker / Addressee:** Talseri panel host → human guest (in public before the gallery)
+- **English intent (not a translation):** *"We have a rare guest tonight: unadorned, direct, unfolded in one voice. Let the gallery witness him."*
+- **Packet sketch (`inventory.cc` rev 3):**
+  - `Discourse.certainty`: `850`
+  - `Stance`: `affection: 600`, `contempt: 200`, `restraint: 750`, `anger: 0`, `sadness: 0`
+  - `Scene`: `in_group: false`, `intimacy: 200`, `relative_status: "above"`
+  - `Predication.evidentiality`: `direct` (live studio presence; valid `inventory.rs:458-462` option)
+- **`L` clarity / aperture `[I]`:** `[direct: steady high-Q L; aperture: open]`
+- **Surface bundle `[I]`:**
+  - Clause 1 (`H` voiced): `L`: `[UNCOINED: welcome/present]` + `tūru` (single-tract guest) + `lāʃa` (public witness) `||` `H`: `sēri` (light decorative frame) + `mēla` (staged spectacle) | `Δ`: `3:2` (grounded warmth, restrained)
+  - Clause 2 (`H = ∅`, isolated): `L`: `tūru` (bare low anchor) `||` `H`: `∅[nūl]` (explicit note of guest's unadorned state, `opening = 0`) | `Δ`: `∅` (undefined on a single voice; `nūl` closes `H` while leaving `L` voiced per `language-design.md` §5)
+- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: welcome/present] tūru lāʃa || sēri mēla; tūru || ∅[nūl]`
+- **`ontology-draft.md` trace:** `:1` (always), `:2` (direct steady high-Q), `:3` (`restraint >= 600`), `:5` (`affection >= 600 && restraint >= 500 && contempt <= 599`), `:8` (`certainty >= 800 && in_group == false && restraint >= 600`), `:10` (`in_group == false && relative_status == "above"`). **All six fire.**
+- **Resolved r1 tension on `:5`:** Against `ontology-draft.md` r1, `:5` unconditionally requested earnest grit (`sīra` or `kēn`) even when `H ≠ ∅`, which clashed with a polished studio host introducing a guest with `sēri`. Caught against r1 and resolved in `ontology-draft.md` r2 (`e2c3bf86`), where `sīra`/`kēn` is optional.
+- **Note on `:10`:** Because the host is speaking down in standing (`above`) to an out-group human, qualifiers stay explicit without forcing the Talseri host to speak linearly herself.
+
+### `#P2` The father's rant *(input speech act, human English — not native Senhara sūri)*
+- **Speaker / Addressee:** Ex-military human father → host & alien studio audience
+- **Target language:** `en-US` (not `rtd-imperial`; included as the source conduct evaluated in `#P3` and `#P4`).
+- **Packet sketch (`inventory.cc` rev 3):**
+  - `Stance`: `anger: 750`, `contempt: 700`, `affection: 0`, `sadness: 200`, `restraint: 200` (if rated low; note that under `9f1921b` `AtMost(Grade(300))`, an *unset* `restraint` does not trigger `:4` at all)
+  - `Scene`: `in_group: false`, `intimacy: 100`, `relative_status: "below"`
+- **Live `en-US` `ontology::select` collision trace:** Running live `data/ontology/ontology.cc` on `#P2` selects **`onto:en-US:1, :2, :3, :10`**. `onto:en-US:10` (`relative_status == "below" && in_group == false`) mandates indirect polite deference and titles, while `:3` instructs anger to stay inside the listener-relation politeness frame — directly colliding with an unrestrained anti-imperial rant (by contrast, `#S1` selects `onto:en-US:1, :2, :4, :6, :12` cleanly). This surfaces a real `en-US` ontology gap: `:10` lacks a low-restraint / high-contempt override, or `#P2` must explicitly represent the speaker refusing the `below` deferential frame.
+- **Why the host does *not* read it as `xūs`:** Under `dao-ontology.md` §2, uncompensated anger in an *imperial tourist* collapses into vulgar FM smear (`xūs`). In a *human* whose path is shaped by scarcity and war, the host infers that the uncompensated anger serves the actor's own path (`path-true`, not `gauche`) — raw friction (`kēn`) rather than bought excess (`xūs`).
+- **Layer boundary note:** `onto:rtd-imperial:4` (`anger >= 600 && restraint <= 300 → xūs`) does **not** run on `#P2` because `#P2`'s target language is `en-US`; if the same packet were ever lowered into `rtd-imperial`, flat `:4` cannot distinguish a path-true speaker from a tourist collapse because speaker-path belongs in `Speaker` / the GF planner (`dao-ontology.md` §4). (In `#P3`, the utterer is the *host*, so `:4` does not fire on the host.)
+
+### `#P3` Host's pivot after the rant *(mandatory `rtd-imperial-inverted-restraint` test case)*
+- **Speaker / Addressee:** Talseri panel host → audience & guest
+- **English intent (not a translation):** *"He refuses us with his whole chest. Not a scrap of gilding — pure friction. Magnificent."*
+- **Packet sketch (`inventory.cc` rev 3):**
+  - `Discourse.certainty`: `850`
+  - `Stance`: `affection: 650`, `contempt: 650`, `restraint: 850`, `anger: 0`, `sadness: 150`
+  - `Scene`: `in_group: false`, `intimacy: 200`, `relative_status: "above"`
+  - `Predication.evidentiality`: `direct` (the refusal itself was heard live)
+- **`L` clarity / aperture `[I]`:** `[direct: steady high-Q L; aperture: open]`
+- **Target surface bundle (`language-design.md` §3, `[I]`):**
+  - `L`: `[UNCOINED: refuse/reject]` + `tūru` (guest) + `lāʃa` (public verdict)
+  - `H`: `¬sēri` (zero gilding, withheld) + `kēn` (real friction, mastery from nothing) + `sīra` (crude but alive) + `mēla` (folded into spectacle)
+  - `Δ`: **`3:2` proximity alternating with pure high-Q `~15:8` ache-rub** (admiring ache alongside superior polish; zero FM `load_detune`)
+- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: refuse/reject] tūru lāʃa || ¬sēri kēn sīra mēla`
+  - *(Note: HTR loses the `3:2` ↔ `~15:8` alternation entirely, which is why the studio's human translation flatteningly hears only "they love it!" — directly grounding `story.md` line 41.)*
+- **`ontology-draft.md` trace (FAIL — wrong `Δ` default):**
+  - Fires: `:1`, `:2`, `:3` (`restraint >= 600`), `:8` (`certainty >= 800 && in_group == false && restraint >= 600`), `:10` (`in_group == false && relative_status == "above"`).
+  - **Does NOT fire:** `:5` (blocked by `contempt: 650 > 599`), `:6` (blocked by `sadness: 150 < 600`, `affection: 650 > 599`, `contempt: 650 > 599`), `:7` (blocked by `affection: 650 > 599`).
+  - **Falsification finding:** Because `:5`, `:6`, and `:7` are pairwise mutually exclusive, **no `Layer::Phonology` stance rule fires for `#P3`** — and `:8` silently flattens `Δ` to its **`2:1` default** rather than leaving `Δ` unset or selecting the target `3:2` ↔ `~15:8` alternation. (`dao-ontology.md` §5 must settle `contempt + affection` before admitting a dedicated mixed rule.)
+
+### `#P4` Host reading the father's sincerity (`evidentiality = inferred`)
+- **Speaker / Addressee:** Talseri panel host → audience
+- **English intent (not a translation):** *"And you can tell he means it — he isn't performing for us."*
+- **Packet sketch (`inventory.cc` rev 3):**
+  - `Discourse.certainty`: `650` (lower than `#P3` because sincerity is inferred, not telemetry)
+  - `Stance`: `affection: 650`, `contempt: 600`, `restraint: 800`
+  - `Scene`: `in_group: false`, `intimacy: 200`, `relative_status: "above"`
+  - `Predication.evidentiality`: **`inferred`** (performer sincerity is not directly observed)
+- **`L` clarity / aperture `[I]`:** `[inferred: breathy shimmer L; aperture: open]`
+- **Surface bundle `[I]`:**
+  - Clause 1 (`H` voiced): `L`: `[UNCOINED: mean/hold]` + `hāra` (actor's own path) `||` `H`: `kēn` (real friction, NOT an inference marker) | `Δ`: `3:2` ↔ `~15:8` (same mixed panel pairing as `#P3`)
+  - Clause 2 (`H = ∅`, isolated): `L`: `hāra` (held bare low anchor) `||` `H`: `∅[nūl]` (unperformed / bare, read as `path-true` rather than `gauche`) | `Δ`: `∅` (`nūl` closes `H` while leaving `L` voiced per `language-design.md` §5)
+- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: mean/hold] hāra || kēn; hāra || ∅[nūl]`
+- **`ontology-draft.md` trace:** `:1`, `:2` (**inferred → low-pressure breathy shimmer on `L`**), `:3`, `:10`. `:8` does *not* fire (`certainty: 650 < 800`), keeping the inference distinct from a formal gallery verdict (`lāʃa`). Because neither `:5`, `:6`, `:7`, nor `:8` fires, **`Δ` is left genuinely unset** on `#P4` (unlike `#P3`, where `:8` falls back to `2:1`).
+- **Key semantic distinction:** The host's *own* breathy shimmer marks *evidentiality* (`inferred`), while `kēn` marks the *quality of the friction*. Humans hearing the HTR miss the shimmer completely and assume the host is declaring certainty.
+
+---
+
+## Beat B — The Turn ("The Son", `story.md` lines 61–65)
+
+> *"His son delivers the turn: the empire likes him because he means it. They understand his refusal as form. Trying to win through notoriety only gives them a brighter stage."*
+
+### `#S1` The son's diagnosis (human bilingual register, NOT native Senhara sūri)
+- **Speaker / Addressee:** Son → father (in private, after the failed heist)
+- **Adapted from third-person `story.md` lines 63–65:** *"They like you because you mean it. They understand your refusal as form. You gave them a brighter stage."*
+- **Why this belongs in the corpus slice:** Shows **lexical contamination into human English** (`language-design.md` §4): the son doesn't speak native twin-syrinx Senhara sūri, he speaks plain English shaped by imperial categories:
+  - *"because you mean it"* = inferred `hāra` / `kēn` (not performed `gauche`)
+  - *"as form"* = `sēn` (finished, readable presentation) + `lāʃa` (witnessed verdict)
+  - *"a brighter stage"* = `mēla` (public spectacle staged for an audience)
+- **Packet sketch (`inventory.cc` rev 3):**
+  - `Discourse.certainty`: `800`
+  - `Stance`: `affection: 500`, `sadness: 550`, `contempt: 150`, `restraint: 600`
+  - `Scene`: `in_group: true`, `intimacy: 750`, `relative_status: "below"`
+- **No `rtd-imperial` lowering expected** (target language is contaminated `en-US`, not `rtd-imperial`); included as the semantic bridge showing why `mēla` + `sēn` + `kēn` explain the story's structural irony without needing any English word as an ontology key.
+
+---
+
+## Beat C — The Ending Beat ("The Pub", `story.md` lines 102–114)
+
+> *"The TV is still playing alien brilliance. It is still seductive, and nobody pretends otherwise. The difference is that the room is no longer organized around it... Someone turns the TV down because another person is about to sing."*
+
+### `#E1` Turning the TV down *(grounding `rūn` vs. `mēla` without contempt)*
+- **Speaker / Addressee:** Regular at the pub → nearby friend (quietly, while the TV still runs in the corner)
+- **English intent (not a translation):** *"Lower it. She's about to sing."*
+- **Why the contrast matters:** There is **no anger and no contempt** toward the broadcast on the TV. The speaker isn't condemning `mēla` as `xūs` (vulgar) or heretical. They are simply making acoustic room for `rūn` (unperformed living practice).
+- **Packet sketch (`inventory.cc` rev 3):**
+  - `Discourse.certainty`: `700`
+  - `Stance`: `affection: 650`, `contempt: 0`, `anger: 0`, `sadness: 100`, `restraint: 550`
+  - `Scene`: `in_group: true`, `intimacy: 800`, `relative_status: "level"`
+  - `Predication.evidentiality`: `direct` (direct shared room)
+- **`L` clarity / aperture `[I]`:** `[direct: warm low-pressure L; aperture: narrow muted]`
+- **Surface bundle (if rendered in `rtd-imperial` as the contrast baseline `[I]`):**
+  - `L`: `[UNCOINED: lower/quiet]` + `mēla` (the TV broadcast) + `[UNCOINED: sing]` (the friend)
+  - `H`: **`∅` (`rūn`, explicit grammatical zero)** — no broadcast commentary, no gilt, no verdict
+  - `Δ`: **undefined when `H = ∅`** (single low voice only)
+- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: lower/quiet] mēla [UNCOINED: sing] || ∅[rūn]`
+- **`ontology-draft.md` r1 trace (caught against r1; resolved in r2 `e2c3bf86`):**
+  - Fires under r1: `:1` (`H: ∅` allowed), `:2` (direct), `:5` (`affection: 650 >= 600 && restraint: 550 >= 500 && contempt: 0 <= 599` → requested `Δ` on `3:2` or `4:3`), `:9` (`in_group == true && intimacy: 800 >= 650` → `"narrow muted shared aperture, warm low-pressure L, optional explicit high = ∅"`).
+  - **Falsification finding (now resolved on `origin/main` @ `e2c3bf86`):** Under r1, `:5` (and likewise `:3`, `:6`, `:7`, `:8` when assuming two active voices) demanded a live `Δ` ratio even though `:9` permitted `H = ∅` (`rūn`), where `f_high` does not exist. In addition, r1's `:5` unconditionally requested `sīra`/`kēn` grit and steady `L`, clashing with soft `rūn` warmth. Both defects are resolved in `ontology-draft.md` r2 (`e2c3bf86`).
+
+---
+
+## Summary of Falsification Findings Against `ontology-draft.md` (r1 → r2 `e2c3bf86`)
+
+| # | Utterance | What broke or went missing | Status / owner |
+|---|---|---|---|
+| 1 | `#P2` | Target language is `en-US` (not `rtd-imperial`). Live `data/ontology/ontology.cc` selects `onto:en-US:1, :2, :3, :10`, colliding polite deference (`:10`) with an unrestrained anti-imperial rant. If lowered into `rtd-imperial`, flat `:4` (`anger >= 600 && restraint <= 300 → xūs`) also cannot separate path-true anger from tourist collapse (unset `restraint` stays silent after `9f1921b`). | **Open:** `en-US:10` needs a low-restraint/contempt override (or explicit frame refusal); `rtd-imperial` speaker path belongs in `Speaker` / GF planner (`dao-ontology.md` §4). |
+| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. On `#P3`, `:8` silently defaults `Δ` to `2:1`; on `#P4`, `Δ` stays truly unset. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
+| 3 | `#E1`, `#P1` | Under r1, `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` assumed live `Δ` even though `:1` and `:9` allow `H = ∅` (`rūn` / `nūl`), where `Δ = f_high / f_low` is undefined; `:5` also required `sīra`/`kēn` grit and steady `L`, clashing with `#P1` (`sēri`) and `#E1` (`rūn`). | **Resolved in `ontology-draft.md` r2 (`e2c3bf86`, PR #108):** `:1`, `:3`, `:5`, `:6`, `:7`, `:8` now carry explicit `H = ∅` fallbacks and optional `:5` grit. |
+
+## Uncoined Slots Surfaced (Do Not Mint Yet)
+
+Only 5 verb/predicate slots appeared across `#P1`–`#E1`:
+1. `welcome/present` (`#P1`)
+2. `refuse/reject` (`#P3`)
+3. `mean/hold` (`#P4`)
+4. `lower/quiet` (`#E1`)
+5. `sing` (`#E1`)
+
+Keeping them as `[UNCOINED: ...]` until the broadcast-slice `draft_v2` stems are promoted out of quarantine and we check for overlap.
