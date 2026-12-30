@@ -63,7 +63,7 @@ rule prose below, never in `when:`.)*
 - **choice** (`175 B`): `Inverted restraint: compensate tension to hold Δ (or steady L if H=∅) clean against speaker load_detune. Do not flatten affect into understatement; held lock is discipline.`
 - **examples:**
   - `"(L: crisp gate | Δ: locked target | speaker FM: none)"` (`54 B`)
-- **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or `~15:8`) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement). Uncompensated `load_detune` marks speaker loss of control (`:4`), not a deliberate brief mimetic/quoted `FM` flick on `H` citing a *referent's* vulgarity (`#2 TouristPull`, `#5 ChassisSwap` in `broadcast-corpus-slice-draft.md`). Note that Non-admitted notes are stripped at runtime, so `Prompt::lower` sees only the `speaker load_detune` / `speaker FM: none` phrasing and cannot yet express quoted `H` FM explicitly.
+- **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or the `tāl` ache interval — audition open between `±17–27 ct` slow shimmer and `~15:8`/`17:8` semitone-off-octave rub per `language-design.md` §3) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement). Uncompensated `load_detune` marks speaker loss of control (`:4`), not a deliberate brief mimetic/quoted `FM` flick on `H` citing a *referent's* vulgarity (`#2 TouristPull`, `#5 ChassisSwap` in `broadcast-corpus-slice-draft.md`). Note that Non-admitted notes are stripped at runtime, so `Prompt::lower` sees only the `speaker load_detune` / `speaker FM: none` phrasing and cannot yet express quoted `H` FM explicitly.
 
 ### `onto:rtd-imperial:4` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:9, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtMost(Grade(300)) }]`
@@ -81,10 +81,10 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:6` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
-- **choice** (`131 B`): `Restrained sorrow holds steady high-Q, zero aperture sweep, no FM roughness: the ache (tāl), Δ ~15:8/17:8 (or steady L if H=∅).`
+- **choice** (`138 B`): `Restrained sorrow holds steady high-Q, zero aperture sweep, no FM load_detune: the ache (tāl), Δ off-2:1 (audition open; or L if H=∅).`
 - **examples:**
-  - `"(L: steady high-Q | H: tāl | Δ: ~15:8)"` (`40 B`)
-- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Excludes `affection >= 600` and `contempt >= 600` (`AtMostOrUnset(599)`, 4 conditions total) so `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology`. Ratio values `[I]`.
+  - `"(L: steady high-Q | H: tāl | Δ: off-2:1)"` (`42 B`)
+- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Excludes `affection >= 600` and `contempt >= 600` (`AtMostOrUnset(599)`, 4 conditions total) so `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology`. Off-`2:1` ache ratio `[I]` stays open for audition per `language-design.md` §3 (`±17–27 ct` `3.6–6.9 Hz` slow shimmer, e.g. `1.98`/`2.02` or `63:32`/`65:32`, vs. `~15:8`/`17:8` `22.5–27.5 Hz` semitone-off-octave rub — which lands in roughness territory at `f_low = 180–220 Hz`, so this rule forbids FM `load_detune` rather than claiming zero beat roughness).
 
 ### `onto:rtd-imperial:7` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:15, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }]`
@@ -118,7 +118,7 @@ rule prose below, never in `when:`.)*
 
 ## Deliberately Omitted & Open Gaps
 
-- **Mixed restrained affects (`affection + contempt`, `sadness + affection`, `sadness + contempt`):** `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology` (`:5`/`:7` take precedence over `:6` on `sadness + affection` or `sadness + contempt`, and neither `:5` nor `:7` fires on `affection + contempt`). The dedicated panel-host mixed rule (`3:2` proximity alternating with pure high-Q `~15:8` ache-rub, `rtd-imperial-inverted-restraint`) waits on `dao-ontology.md` §5 settling `contempt + affection` semantics.
+- **Mixed restrained affects (`affection + contempt`, `sadness + affection`, `sadness + contempt`):** `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology` (`:5`/`:7` take precedence over `:6` on `sadness + affection` or `sadness + contempt`, and neither `:5` nor `:7` fires on `affection + contempt`). The dedicated panel-host mixed rule (`3:2` proximity alternating with pure high-Q off-`2:1` ache-rub, audition open in `language-design.md` §3, `rtd-imperial-inverted-restraint`) waits on `dao-ontology.md` §5 settling `contempt + affection` semantics.
 - **`shame` (`feature:17`):** Omitted because `dao-ontology.md` §§1 and 5 leave open whether imperial `shame` denotes *waste of a gift / breach of the Way* or felt inner-state guilt.
 - **Addressee vocal morphology (`tūru` vs. twin-syrinx):** Not present in `Scene` (`inventory.cc` rev 3). A dedicated addressee-morphology or adapter feature is needed before conditioning linear unfolding vs. simultaneous `Δ` lock.
 - **Unmodeled imperial affects (`longing_ache[I]`, `awe[I]`):** Absent from `inventory.cc` rev 3; `:6` and `:8` approximate them until inventory expansion is ruled.

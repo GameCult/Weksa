@@ -60,9 +60,9 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 - **Target surface bundle (`language-design.md` §3, `[I]`):**
   - `L`: `[UNCOINED: refuse/reject]` + `tūru` (guest) + `lāʃa` (public verdict)
   - `H`: `¬sēri` (zero gilding, withheld) + `kēn` (real friction, mastery from nothing) + `sīra` (crude but alive) + `mēla` (folded into spectacle)
-  - `Δ`: **`3:2` proximity alternating with pure high-Q `~15:8` ache-rub** (admiring ache alongside superior polish; zero FM `load_detune`)
+  - `Δ`: **`3:2` proximity alternating with pure high-Q off-`2:1` ache-rub** *(audition open in `language-design.md` §3: `±17–27 ct` slow shimmer vs. `~15:8`/`17:8` semitone-off-octave rub)* (admiring ache alongside superior polish; zero FM `load_detune`)
 - **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: refuse/reject] tūru lāʃa || ¬sēri kēn sīra mēla`
-  - *(Note: HTR loses the `3:2` ↔ `~15:8` alternation entirely, which is why the studio's human translation flatteningly hears only "they love it!" — directly grounding `story.md` line 41.)*
+  - *(Note: HTR loses the `3:2` ↔ off-`2:1` ache alternation entirely, which is why the studio's human translation flatteningly hears only "they love it!" — directly grounding `story.md` line 41.)*
 - **`ontology-draft.md` trace (`Δ` left unset rather than flattened):**
   - Fires: `:1`, `:2`, `:3` (`restraint >= 600`), `:8` (`certainty >= 800 && in_group == false && restraint >= 600`), `:10` (`in_group == false && relative_status == "above"`).
   - **Does NOT fire:** `:5` (blocked by `contempt: 650 > 599`), `:6` (blocked by `sadness: 150 < 600`, `affection: 650 > 599`, `contempt: 650 > 599`), `:7` (blocked by `affection: 650 > 599`).
@@ -78,7 +78,7 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
   - `Predication.evidentiality`: **`inferred`** (performer sincerity is not directly observed)
 - **`L` clarity / aperture `[I]`:** `[inferred: breathy shimmer L; aperture: open]`
 - **Surface bundle `[I]`:**
-  - Clause 1 (`H` voiced): `L`: `[UNCOINED: mean/hold]` + `hāra` (actor's own path) `||` `H`: `kēn` (real friction, NOT an inference marker) | `Δ`: `3:2` ↔ `~15:8` (same mixed panel pairing as `#P3`)
+  - Clause 1 (`H` voiced): `L`: `[UNCOINED: mean/hold]` + `hāra` (actor's own path) `||` `H`: `kēn` (real friction, NOT an inference marker) | `Δ`: `3:2` ↔ off-`2:1` ache (same mixed panel pairing as `#P3`; audition open in `language-design.md` §3)
   - Clause 2 (`H = ∅`, isolated): `L`: `hāra` (held bare low anchor) `||` `H`: `∅[nūl]` (unperformed / bare, read as `path-true` rather than `gauche`) | `Δ`: `∅` (`nūl` closes `H` while leaving `L` voiced per `language-design.md` §5)
 - **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: mean/hold] hāra || kēn; hāra || ∅[nūl]`
 - **`ontology-draft.md` trace:** `:1`, `:2` (**inferred → low-pressure breathy shimmer on `L`**), `:3`, `:10`. `:8` does *not* fire (`certainty: 650 < 800`), keeping the inference distinct from a formal gallery verdict (`lāʃa`). Because neither `:5`, `:6`, nor `:7` fires (and `:8` no longer carries a `2:1` default in r3), **`Δ` is left genuinely unset** on `#P4` (matching `#P3`).
@@ -164,6 +164,6 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems from [broadcast-cor
 | ID | Target | `L` clarity / aperture `[I]` | Assembled HTR bundle `[I]` | `Δ` note |
 |---|---|---|---|---|
 | `#P1` | `rtd-imperial` | `direct: steady high-Q L; open` | `nēʔu-lāʃa tūru \|\| sēri mēla; tūru \|\| ∅[nūl]` | `3:2` → `∅` (Clause 2 single-voice) |
-| `#P3` | `rtd-imperial` | `direct: steady high-Q L; open` | `¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ `~15:8` *(HTR drops alternation; `Δ` left unset until mixed rule)* |
-| `#P4` | `rtd-imperial` | `inferred: breathy shimmer L; open` | `rēna-hāra \|\| kēn; hāra \|\| ∅[nūl]` | Target `3:2` ↔ `~15:8` *(currently unset)* → `∅` (Clause 2) |
+| `#P3` | `rtd-imperial` | `direct: steady high-Q L; open` | `¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ off-`2:1` ache *(audition open; HTR drops alternation; `Δ` left unset until mixed rule)* |
+| `#P4` | `rtd-imperial` | `inferred: breathy shimmer L; open` | `rēna-hāra \|\| kēn; hāra \|\| ∅[nūl]` | Target `3:2` ↔ off-`2:1` ache *(audition open; currently unset)* → `∅` (Clause 2) |
 | `#E1` | `rtd-imperial` baseline | `direct: warm low-pressure L; narrow muted` | `tāl-mēla [UNCOINED: sing] \|\| ∅[rūn]` | `∅` (single low voice; zero contempt toward `mēla`) |
