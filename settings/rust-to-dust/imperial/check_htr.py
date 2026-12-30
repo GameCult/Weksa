@@ -159,19 +159,39 @@ def parse_surface_rows(slice_md: str) -> list[tuple[str, str]]:
     return rows
 
 
-def extract_htr_spans(row_id: str, surface: str) -> tuple[list[list[str]], list[str]]:
+def extract_htr_spans(
+    row_id: str, surface: str, known: set[str] | None = None
+) -> tuple[list[list[str]], list[str]]:
     """Split a surface line into contiguous fluent HTR spans and validate markers."""
     errs: list[str] = []
     if surface != unicodedata.normalize("NFC", surface):
         errs.append(f"row #{row_id}: surface is not NFC normalized")
 
-    # Inspect {...} loans (reject empty/whitespace loans or stray braces).
+    known_cf = {k.casefold() for k in known} if known else set()
+    htr_non_ascii = set("āīūēʃʒʔ")
+
+    # Inspect {...} loans (reject empty/nested braces, known HTR lemmas, or native HTR glyphs).
     for m in LOAN_RE.finditer(surface):
         loan = m.group(1).strip()
         if not loan:
             errs.append(f"row #{row_id}: empty loan frame {{}}")
+            continue
         if "{" in loan or "}" in loan:
             errs.append(f"row #{row_id}: nested/malformed loan frame {{{m.group(1)}}}")
+        bad_glyphs = sorted(ch for ch in loan if ch in htr_non_ascii)
+        if bad_glyphs:
+            errs.append(
+                f"row #{row_id}: loan frame {{{loan}}} contains native HTR glyph(s) {bad_glyphs}"
+            )
+        if known_cf:
+            if loan.casefold() in known_cf:
+                errs.append(f"row #{row_id}: loan frame {{{loan}}} hides known HTR token")
+            else:
+                for tok in loan.split():
+                    if tok.casefold() in known_cf:
+                        errs.append(
+                            f"row #{row_id}: loan frame {{{loan}}} contains known HTR token {tok!r}"
+                        )
 
     # Parse ∅[<stem>] generically into <stem> before checking for unknown [...] brackets.
     def _replace_zero(m: re.Match[str]) -> str:
@@ -284,7 +304,7 @@ def main() -> int:
     used_compounds: set[str] = set()
     interword_gems: list[tuple[str, str, str, str]] = []
     for row_id, surf in rows:
-        spans, span_errs = extract_htr_spans(row_id, surf)
+        spans, span_errs = extract_htr_spans(row_id, surf, known)
         errors.extend(span_errs)
         for toks in spans:
             for t in toks:
