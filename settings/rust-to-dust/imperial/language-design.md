@@ -480,10 +480,16 @@ abstract/multichannel form and deterministic lossy projections to:
 Packet needs (reconciled against `docs/interlingua-standard.md` and
 `crates/weksa` on `main`):
 - `stance` (felt affect + `restraint`) — landed on `main`
-- `Speaker` / `Scene` slots (`SpeakerStateStore`, `LoweringInput::with_scene`,
-  `docs/interlingua-standard.md:232-250`) — runtime slots landed on `main`; the
-  `rtd-imperial` community/standing/decoration value inventory is the remaining
-  ontology gap
+- `Speaker` / `Scene` slots (`SpeakerStateStore`, `LoweringInput::with_speaker`,
+  `LoweringInput::with_scene`, `weksa speaker put|dump`, `weksa scene put|dump`,
+  `docs/interlingua-standard.md:232-257`) — runtime slots landed on `main`
+  (`3d5b6a4` / `1bf732b`); `ontology::select` stays scoped to utterance-level
+  singleton slots (`Stance | Discourse | Scene | Speaker`), while node-level
+  `Predication`/`Referent` features (`evidentiality`, `rtd.decoration_state`)
+  and third-party actor `weksa.speaker` joins stay split between `Prompt::lower`'s
+  `packet:` JSON and the ruled GF planner (see [dao-ontology.md](dao-ontology.md)
+  §2 & §4; `weksa-lowering:follow_up:gf-planner-actor-speaker-state`). The
+  `rtd-imperial` community/standing/decoration value inventory remains open
 - `instrument` role per party + ontology-side means ordering — seed / ontology
 - `rtd.volition` (chosen / compelled / unknown constraint) — gap (`rtd.` ext)
 - `rtd.decoration_state` (`decorated` / `unpainted` / `bare_by_claim` / `n_a` —

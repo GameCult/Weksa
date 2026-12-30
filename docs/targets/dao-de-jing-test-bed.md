@@ -127,7 +127,11 @@ wiring points remain live:
   aphorisms are mostly copular and paradoxical, which still guides the next
   inventory frames to mint (`attribution`, `contrast`, `negated identity`)
   before more chapters are added.
-- Note on `Slot::Speaker` wiring: `crates/weksa/src/context.rs` (`lines 18, 95`)
-  also historically restricted ontology selection documentation/guards to
-  `Stance | Discourse | Scene` (tracked and wired under
-  `weksa-lowering:follow_up:wire-slot-speaker-lowering`).
+- Note on `Slot::Speaker` wiring: `crates/weksa/src/context.rs` (`lines 18, 95, 431`
+  — module doc, `MINT_ONTOLOGY_INSTRUCTIONS`, and `condition_slot`) also
+  historically restricted ontology selection documentation/guards to
+  `Stance | Discourse | Scene`; `Slot::Speaker` is now wired on `main`
+  (`3d5b6a4` / `1bf732b`, `weksa-lowering:follow_up:wire-slot-speaker-lowering`),
+  and `ontology::select` remains intentionally scoped to those four
+  utterance-level singleton slots (see
+  `settings/rust-to-dust/imperial/dao-ontology.md` §4).

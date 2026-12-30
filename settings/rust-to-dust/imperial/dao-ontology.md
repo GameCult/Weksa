@@ -63,8 +63,8 @@ by **fit between the act and the actor's path**:
 
 | Input (all typed facts) | Slot it comes from |
 |---|---|
-| the norm broken (decoration absent, obscenity, ...) | packet predication, or referent decoration state (a gap: `rtd.` extension first, see `language-design.md` section 6) |
-| the actor's **path**: field and what the actor's gift and practice are | `Speaker` slot (`SpeakerStateStore`, `LoweringInput::with_speaker`, `ontology::select`, and `weksa speaker put\|dump` landed on `main` at `3d5b6a4`; `rtd-imperial` value inventory remains open) |
+| the norm broken (decoration absent, obscenity, ...) | packet predication (including seed `evidentiality` on `Slot::Predication`, `inventory.rs:459`), referent feature (`rtd.decoration_state` on `Slot::Referent`, `language-design.md:495`), or packet `extensions` (`Family::Extension`, no `Slot`) — carried in `Prompt::lower`'s `packet:` JSON (`Meaning`), never matched by `ontology::select` |
+| the actor's **path**: field and what the actor's gift and practice are | `Speaker` slot (`weksa.speaker` in `SpeakerStateStore`). `LoweringInput::with_speaker`, `ontology::select`, and `weksa speaker put\|dump` (`3d5b6a4`) load **the utterer/commentator's** (`item.speaker`'s) document only; reading a **third-party actor referent's** `weksa.speaker` document (distinct from the commentator, per item 2 below) is not in `LoweringInput` today and belongs to the ruled GF planner (`weksa-lowering:follow_up:gf-planner-actor-speaker-state`); `rtd-imperial` value inventory remains open |
 | whether the act **serves the actor's own point** (the aim it emphasises) | not a packet fact; read by the ontology from the act and the path, never put in by the client |
 | scene: who watches, and whether the act is staged *for* them | `Scene` slot (`LoweringInput::with_scene` landed on `main`; `rtd-imperial` value inventory remains open) |
 
@@ -135,14 +135,17 @@ translations, each choosing a gloss for one native term. Recording the choice
 beside, not inside, the term is what lets that translation test bed (queued,
 not started) compare lowerings of one term.
 
-## 4. What This Gives The Lowerer
+## 4. What This Gives The Lowerer (Selector And Reader Contract)
 
-[I] Nothing new in the packet. The reading is selected from `stance`, `Speaker`
-and `Scene` features (loaded via `LoweringInput::with_speaker` and
-`LoweringInput::with_scene` and evaluated by live `ontology::select`; the
-`rtd-imperial` value inventory remains open); the packet carries facts, not
-*heretical* or *gauche*. This keeps the lowerer from English-to-alien
-substitution: no English word is a key.
+[I] Nothing new in the packet (`rtd-imperial-aesthetic-reading-to-ontology`): the packet carries neutral facts plus `stance`, never *devout*, *heretical*, *path-true*, or *gauche*. This keeps the lowerer from English-to-alien substitution: no English word is a key.
+
+**Selector boundary (mapped 2026-12-30, `weksa-lowering:follow_up:esc-1798589536068-3527`):** `ontology::select` (`crates/weksa/src/ontology.rs:173-179`), `check_ontology_entry` (`crates/weksa/src/store.rs:1225-1232`), and `condition_slot` (`crates/weksa/src/context.rs:426-432`) stay strictly scoped to the four utterance-level singleton slots (`Stance | Discourse | Scene | Speaker`) and are **not** widened to graph-level slots or multi-entity lookups. Each of those four slots has cardinality 0..1 per `LoweringInput`, so flat `Condition { slot, feature, test }` is unambiguous; `Slot::Predication` and `Slot::Referent` sit on 0..64 packet nodes (`Packet::MAX_NODES`) and `Family::Extension` has no `Slot` at all, so flat conditions cannot bind an actor referent to a norm-breaking predication in multi-party packets. Adding a graph-query DSL onto the prompted-bed selector would add liability to plumbing that `weksa-lowering:ruling:deterministic-conlang-pivot` and `gf-adopted` already plan to retire before `conlang-start-answer` unlocks `rtd-imperial` Rust work.
+
+Path-fit therefore splits cleanly by layer:
+
+- **Current prompted bed (`crates/weksa` `main`):** `rtd-imperial` `OntologyEntry` rows admitted through `OntologyStore::admit` condition only on `Stance | Discourse | Scene | Speaker` (or `when: []`), so no minted entry is rejected at admission. Node-level packet facts (`Slot::Predication` `evidentiality`, `Slot::Referent` `rtd.decoration_state`, and packet `extensions`) already reach the model verbatim in `Prompt::lower`'s `packet:` JSON (`Meaning`, `crates/weksa/src/context.rs:485-493, 657-665`). First-person utterances (actor == `item.speaker`) have the actor's `Speaker` axes via `LoweringInput::with_speaker`; third-party commentary (§2 item 2) does not hydrate referent entities' `weksa.speaker` documents in `LoweringInput`.
+- **Ruled deterministic GF renderer (`weksa-lowering/gf-target:docs/targets/weksa-render.md`, `gf-adopted`):** Full third-party path-fit belongs to the graph-aware Rust planner, which joins the norm-breaking predication (`evidentiality`) → its actor referent (`rtd.decoration_state`, `EntityId`) → **that actor entity's** `weksa.speaker` document from `SpeakerStateStore` (distinct from `item.speaker`, tracked by `weksa-lowering:follow_up:gf-planner-actor-speaker-state`) plus `Scene` and `Stance`, emitting the path-fit choice as an abstract-tree node (`abstract-level-choices`).
+- **What this gives up:** The prompted bed cannot gate an `OntologyStore` row on a per-referent/per-predication feature or a third-party actor's `weksa.speaker` document.
 
 ## 5. Placeholders
 

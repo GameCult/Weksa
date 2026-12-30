@@ -250,7 +250,11 @@ group (V16; `Scene::uncovered`, the rule `put_scene` applies too, so a scene a
 later corpus item outgrew is refused at the read), and the relation
 selected is the speaker's to the entity of the addressee referent (to
 `Unnamed` when that referent has no entity, to nothing when the packet has no
-addressee or the scene holds no such relation). V13 is retired.
+addressee or the scene holds no such relation). `LoweringInput::with_speaker`
+takes the inventory and `SpeakerStateStore` and reads the latest `weksa.speaker`
+document for the corpus item's speaker into `SpeakerRead`, checking its features
+in slot `Speaker` at the view's inventory revision (third-party referent entities'
+`weksa.speaker` documents are not loaded by `with_speaker`). V13 is retired.
 
 ### `referents`
 
