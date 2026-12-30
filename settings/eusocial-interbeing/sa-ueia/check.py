@@ -41,11 +41,18 @@ def letters(form: str) -> str:
 
 
 def join(morphemes: list[str]) -> str:
-    """Concatenate, merging one identical letter at each join."""
+    """Concatenate, keeping apostrophes and merging one identical letter across a join.
+
+    An apostrophe does not hide adjacent letters across a boundary, and letter
+    matching is case-insensitive.
+    """
     out = ""
     for m in morphemes:
-        if out and m and out[-1] == m[0]:
-            m = m[1:]
+        if out and m:
+            prev = next((ch for ch in reversed(out) if ch != "'"), "")
+            idx = next((i for i, ch in enumerate(m) if ch != "'"), None)
+            if prev and idx is not None and prev.lower() == m[idx].lower():
+                m = m[:idx] + m[idx + 1 :]
         out += m
     return out
 
@@ -113,7 +120,7 @@ def check_table(table: dict) -> list[Finding]:
             if m not in forms and not any(m == f2 for f2 in (c["expected"] for c in table["compositions"])):
                 found.append(Finding("error", where, f"morpheme {m!r} is in no table row or earlier composition"))
         got = join(comp["morphemes"])
-        if got != comp["expected"]:
+        if got.lower() != comp["expected"].lower():
             found.append(Finding("error", where, f"joins to {got!r}, table says {comp['expected']!r}"))
         found += check_form(comp["expected"], rules, where)
     return found
@@ -151,7 +158,7 @@ def check_names(table: dict, doc: dict) -> list[Finding]:
             if m not in known[lang]:
                 found.append(Finding("error", where, f"morpheme {m!r} is in no {lang} row"))
         got = join(name["morphemes"])
-        if got != letters(name["form"]):
+        if got.lower() != name["form"].lower():
             found.append(Finding("error", where, f"joins to {got!r}, name says {name['form']!r}"))
         found += check_form(name["form"], rules, where, language=lang)
     return found

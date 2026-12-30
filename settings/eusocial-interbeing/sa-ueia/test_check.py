@@ -30,6 +30,11 @@ class JoinTests(unittest.TestCase):
         # a doubled letter inside a morpheme is not collapsed by join
         self.assertEqual(check.join(["aa", "b"]), "aab")
 
+    def test_merge_across_boundary_apostrophe_preserves_apostrophe(self):
+        self.assertEqual(check.join(["sa'", "ala"]), "sa'la")
+        self.assertEqual(check.join(["sa", "'ala"]), "sa'la")
+        self.assertEqual(check.join(["sa'ueia", "muna"]), "sa'ueiamuna")
+
 
 class TableTests(unittest.TestCase):
     def test_shipped_table_is_clean(self):
@@ -184,6 +189,35 @@ class NameTests(unittest.TestCase):
         self.assertEqual(name_errors(doc), [])  # open join, final consonant ok
         doc["names"].append({"form": "Gordak", "language": "airawa", "morphemes": ["gor", "dak"]})
         self.assertTrue(any("adjacent consonants 'rd'" in str(f) for f in name_errors(doc)))
+
+    def test_apostrophe_morpheme_joins_cleanly(self):
+        doc = names()
+        doc["names"].append({"form": "Sa'ueiamuna", "language": "saueia", "morphemes": ["sa'ueia", "muna"]})
+        self.assertEqual(name_errors(doc), [])
+
+        for bad_form in ("Saueiamuna", "S'a'u'e'i'a'm'u'n'a"):
+            bad = names()
+            bad["names"].append({"form": bad_form, "language": "saueia", "morphemes": ["sa'ueia", "muna"]})
+            self.assertTrue(
+                any("joins to \"sa'ueiamuna\"" in str(f) for f in name_errors(bad)),
+                bad_form,
+            )
+
+        t = table()
+        t["roots"].append({"form": "muna", "gloss": "memory", "provenance": "weksa-placeholder"})
+        t["compositions"].append({"morphemes": ["sa'ueia", "muna"], "expected": "Sa'ueiamuna", "provenance": "weksa-placeholder"})
+        self.assertEqual(errors(t), [])
+
+        t_bad = table()
+        t_bad["roots"].append({"form": "muna", "gloss": "memory", "provenance": "weksa-placeholder"})
+        t_bad["compositions"].append({"morphemes": ["sa'ueia", "muna"], "expected": "Saueiamuna", "provenance": "weksa-placeholder"})
+        self.assertTrue(any("joins to \"sa'ueiamuna\"" in str(f) for f in errors(t_bad)))
+
+        t_boundary = table()
+        t_boundary["roots"].append({"form": "sa'", "gloss": "x", "provenance": "weksa-placeholder"})
+        t_boundary["roots"].append({"form": "ala", "gloss": "x", "provenance": "weksa-placeholder"})
+        t_boundary["compositions"].append({"morphemes": ["sa'", "ala"], "expected": "sa'la", "provenance": "weksa-placeholder"})
+        self.assertEqual(errors(t_boundary), [])
 
     def test_unknown_language_flagged(self):
         doc = names()
