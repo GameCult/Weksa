@@ -47,8 +47,9 @@ Sources read: everything under `settings/rust-to-dust/` (`../README.md`,
 rulings in `weksa-body` (`imperial-voice-syrinx`,
 `high-imperial-morphology-independent`, `high-imperial-twin-syrinx`,
 `high-imperial-voice-split`, `every-language-is-multichannel`), the four
-2026-11-05 Mind rulings in `weksa-body`, the 2026-12-17 `#general` semantic
-frame recorded in Weksa's persona state, Weksa's `docs/interlingua-standard.md`
+2026-11-05 Mind rulings in `weksa-body`, the 2026-12-17 `#general` semantic frame and 2026-12-28 `#general`
+living-process / adapter framing recorded in Weksa's persona state and
+`#general` tail, Weksa's `docs/interlingua-standard.md`
 and `docs/language-model.md`, and `GameCult/AquaSynth`
 `patches/advanced/bird-syrinx-graph.aqua`, `patches/advanced/syrinx-voice.aqua`,
 and `tools/aqua-playground/lowered/advanced-bird-syrinx-graph.dsp`.
@@ -70,6 +71,30 @@ modify their bodies to close the gap (`high-imperial-morphology-independent`).
 Humans are not native speakers. They meet High Imperial through broadcasts,
 subtitles, memes, and unfolded human-tract loanwords (`../language-design.md`,
 Registers).
+
+### Living process, formalized adapters, and client-species editions [E: #general, 2026-12-28]
+
+The `#general` exchange of 2026-12-28 (`7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`,
+`UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`, `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ`,
+`42DAqxhfFCNQfSYczK37JFettjRCpaBp2QDlNO-_AAo`, `hxnuQ2cGb0fGWrwI-M55w97_Orq1xg6YAQwCpoqMTrM`)
+clarifies how an empire can hold its language to be *"the perfect fractal
+medium, the end of all languages"* while treating it as open rather than dogmatic:
+
+- **Process, not dogma [E]:** Like science, Senhara sūri is framed by its
+  speakers not as *"a fixed structure for communicating meaning"*, but as *"a
+  never-ending process of finding what could not be expressed and creating a way
+  to express it."* Client species have rewritten its grammar *"literally
+  thousands of times"* as new perspectives entered the fold.
+- **Service ethos, not domination [E]:** Imperial linguists regard using
+  language work for domination as *"not the Way"* and shameful. Teams of
+  linguists build tailored adapters for client preferences rather than enforcing
+  one body's tract.
+- **The quiet bias and authorship question [E→I]:** Even sincere service carries
+  the pride of believing one's own tongue is the end of all languages. As Nibu
+  noted in-thread (`3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`,
+  `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`), that frame is quieter than
+  domination and harder to refuse — leaving open how client species say a frame
+  is too small, and **whose name sits on the edition that ships**.
 
 ### The end-of-history semantic frame [E: #general, 2026-12-17]
 
@@ -270,6 +295,15 @@ channels into linear `(C)V(C)` syllables:
 | Sharp syringeal labium gate closure (`opening → 0`) | Voiceless stops / glottal onset (`t k ʔ`) |
 | Simultaneous Low + High chord | Sequential two-syllable or compound fold (low carrier first, high qualification unfolded after), losing simultaneity |
 | Interval & pitch lock | Monophonic pitch contour and vowel length (lossy; why modified clients prize vocal implants) |
+
+**Formalized cross-modal adapters [E: #general, 2026-12-28]:** Unfolded
+monophonic speech (HTR) is only the simplest human adapter. Per Meta
+(`#general` `7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`,
+`UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`), the Empire maintains formalized
+adapters across communication strategies — including a **split-modality
+adapter** for humans where the voice delivers one channel while **signing
+delivers the other**, preserving simultaneity without requiring twin syrinxes or
+vocal implants.
 
 ## 3. Two-Channel Grammar Assignment & Stance
 
@@ -533,6 +567,15 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 - `weksa-body:ruling:every-language-is-multichannel` — no language is text-only;
   every language renders multiple channels; text is a deterministic lossy
   projection.
+- **Living-process & adapter framing (`#general`, 2026-12-28):**
+  `7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`,
+  `UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`,
+  `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ`,
+  `42DAqxhfFCNQfSYczK37JFettjRCpaBp2QDlNO-_AAo`,
+  `hxnuQ2cGb0fGWrwI-M55w97_Orq1xg6YAQwCpoqMTrM` (with Nibu's counterpoint on
+  frame bias and edition attribution at
+  `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k` and
+  `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`).
 
 **Earlier Mind rulings (2026-11-05, `authority: Mind`):**
 - `weksa-body:ruling:rtd-imperial-aesthetic-reading-to-ontology` (still in force)
