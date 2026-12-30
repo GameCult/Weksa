@@ -258,6 +258,33 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
   - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
   - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
   - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
-  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`), `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`), and `xūs sīra` (`s.s`, `#5`, if unpaused across the `;` boundary) — note that linear word order is schematic only; if realized adjacently in fluent HTR, they follow the same held-continuant edge behavior.
+  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`) and `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`) are contiguous within a single fluent span; `xūs; sīra` (`s.s`, `#5`) is separated by a `;` clause boundary and would only contact if realized unpaused. Note that linear word order is schematic only; any adjacent `C₁.C₁` pair in fluent HTR follows the same held-continuant edge behavior.
 - **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
 - **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`[inferred: breathy L]`, `Δ = 3:2` steady fifth).
+
+---
+
+## Numeric Grade Calibration Against `ontology-draft.md` (r2)
+
+`docs/interlingua-standard.md` defines `Grade` as integer permille `0..=1000` with no named qualitative labels. In the existing `en-US` and `ja-JP` threshold tests (`crates/weksa/tests/original_corpus.rs`, shared grid at `L1192`: `[None, 0, 300, 500, 599, 600, 700, 799, 800, 1000]`; `ja_seed_pairs_never_co_select` at `L1218-1252`; `en_us_seed_pairs_never_co_select` at `L1264-1295`; `scene_entries_never_co_select_in_a_layer` at `L1304-1367`), `600`/`599` is the tested threshold for `en-US:3,:5,:8` and `ja-JP:5,:7,:8`, whereas `ja-JP:3` (anger) fires at `700`/`699` (`L1225`, `L1241`) and `ja-JP:12` (intimacy) requires `700` (`L1355`). Those tests check rule thresholds rather than qualitative labels, and neither `750` nor `900` appears in `original_corpus.rs`.
+
+Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r2, `:1–:10`):
+
+- **`low=300, moderate=500, high=700, maximum=900` (`[I]`):** `:1` and `:2` fire on `13/13`; `:3` fires on `9/13`; `:4`, `:5`, `:6`, and `:7` fire on **`0/13`**; `:8`, `:9`, and `:10` fire on `0/13` (Scene-gated).
+- **`low=300, moderate=600, high=750, maximum=900` (draft `[I]` calibration chosen to cross the `600` floor):**
+  - `:1`, `:2` (unconditional): `13/13`
+  - `:3` (inverted restraint): `13/13`
+  - `:4` (uncompensated anger smear): `0/13` (dry broadcast booth never loses its temper)
+  - `:5` (restrained warmth, `3:2`/`4:3`): `#3 ExemplarWakeup`, `#6 QuickBolt`, `#9 Elimination (contender)`, `#12 PatronSponsorship`
+  - `:6` (restrained sorrow, `~15:8` `tāl`): `#10 Victory`
+  - `:7` (restrained contempt, `2:1`): `#2 TouristPull`, `#4 PatronClearance`
+  - `:8` (public verdict `lāʃa`): `0/13` (see split runtime contract below)
+  - `:9`, `:10` (Scene-gated): `0/13` (no `Scene` document in qualitative packet sketches)
+- **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (4 unmodeled clashes):**
+  1. `#2 TouristPull`: `:3` + `:7` require a dry `2:1` lock, clashing with `FM → 3:2`.
+  2. `#3 ExemplarWakeup`: `:5` selects `3:2`/`4:3`, clashing with `9:4–5:2 → ~15:8` (driven by unmodeled `awe[I]`).
+  3. `#5 ChassisSwap`: `:3` enforces a clean `Δ` lock on `moderate=600` restraint, clashing with the `FM → 4:3` dip.
+  4. `#12 PatronSponsorship`: `:5` selects `3:2`/`4:3`, clashing with `~15:8 (+FM)` (driven by unmodeled `longing_ache[I]`).
+- **Runtime contract gap for `:8` (public verdict `lāʃa`), split by owner:** `Packet` JSON (`docs/interlingua-standard.md:119-131`, V8 `L154`) has **no `Scene` slot** — placing `Scene.in_group` (`feature:21`) inside `Packet` JSON fails V8. `Scene` features live strictly in `SpeakerStateStore` (`crates/weksa/src/speaker.rs:4`) and enter `LoweringInput` via `LoweringInput::with_scene` (`crates/weksa/src/validate.rs:750-799`), which returns `SceneRead::NoAddressee` (`validate.rs:773-776`) unless `discourse.addressee` matches a relation in the `Scene` document. When promoting these 13 sketches to typed artifacts:
+  - **(a) `Packet` JSON:** add `Discourse.certainty >= 800` (`feature:7`) and an explicit `discourse.addressee` referent (e.g. `ring_gallery`).
+  - **(b) `SpeakerStateStore`:** record a `Scene` document with `feature:21 = Flag(false)` on the broadcaster → gallery relation, read via `LoweringInput::with_scene`.
