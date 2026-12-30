@@ -4,9 +4,9 @@ Observed in the live two-seat competitive HAMR match `rtd-nibu-vs-weksa-1` (dese
 
 > Status: Raw English-feed field corpus `[E: observed live match]`. Both 2026-12-30 `#weksa` rulings are now admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit`, `weksa-body:ruling:rtd-imperial-species-name-talseri`); kept here as raw field evidence alongside `broadcast-corpus-slice-draft.md`.
 
-## Alignment With Queued `Broadcast.cs` Slice (r3, 13-utterance draft)
+## Alignment With Queued `Broadcast.cs` Slice (13-utterance draft)
 
-Cross-referenced against [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) (r3: 10 `Broadcast.cs` + 3 live-match lines).
+Cross-referenced against [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) (10 `Broadcast.cs` + 3 live-match lines).
 
 | Live family | Match in `Broadcast.cs` slice? | Live template observed |
 |---|---|---|

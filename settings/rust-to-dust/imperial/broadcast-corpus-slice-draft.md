@@ -38,7 +38,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 - **Packet (stance)**: `{ affect: { joy: low, sadness: low, longing_ache[I]: moderate }, restraint: high }`
 - **Downstream ontology projection**: Ceremonial opening frames unpainted (`nūl`) single-tract entrants (`tūru`) as unmarked potential entering public spectacle (`mēla`) under the gallery's gaze (`lāʃa`).
 - **Expected surface**:
-  - `L`: `[UNCOINED: open/begin]` + `[UNCOINED: ring/arena]` + `mēla` (spectacle) / `lāʃa` (witnessed, live broadcast)
+  - `L`: `[UNCOINED: open/begin]` + `{Sion}` + `[UNCOINED: ring/arena]` + `mēla` (spectacle) / `lāʃa` (witnessed, live broadcast)
   - `H`: `nūl` (`high=∅` on entrants) contrasted with `sēn` / `sēri` (gallery finish) and `tūru` (single-tract entrants)
   - `L:H`: `2:1` pure on the opening clause, drifting toward `~15:8` slow beat on the gallery's watching
 
@@ -108,7 +108,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 - **Packet (stance)**: `{ affect: { joy: low, contempt: low }, restraint: maximum }`
 - **Downstream ontology projection**: Formal verdict frames spectator kills as order preserved — polishing and restoring finish (`sēn`), not combat triumph.
 - **Expected surface**:
-  - `L`: `{killer}` + `[UNCOINED: restore/keep]` + `[UNCOINED: boundary/perimeter]`
+  - `L`: `{killer}` + `[UNCOINED: restore/keep]` + `[UNCOINED: boundary/perimeter]` + `{victim}`
   - `H`: `sēn` (finish/shine) + `sēri` (finished order)
   - `L:H`: locked `2:1` pure octave (unflinching alignment; zero beat)
 
@@ -231,30 +231,33 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 
 ## Assembled Draft HTR Surface Bundles (r4 `[I]` — 13/13 Utterances, Zero Uncoined Slots)
 
-Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadcast lines above so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order).
+Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadcast lines above so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order). Clause boundaries use `;`, explicit `high=∅` (`opening=0`) uses `∅[nūl]`, negation/withheld contrast uses `¬`, and `L` clarity/evidentiality is carried explicitly on the surface (`[direct: steady L]` default vs. `[inferred: breathy L]`).
 
-| # | Utterance | Draft HTR surface (`L carrier \|\| H qualification`) `[I]` | `Δ` target `[I]` | Morpheme gloss |
-|---|---|---|---|---|
-| 1 | `MatchStart` | `tēʃi {Sion} zāla mēla lāʃa \|\| nūl sēn sēri tūru` | `2:1 → ~15:8` | open {Sion} ring spectacle witness \|\| bare finish filigree single-tract |
-| 2 | `TouristPull` | `{who} tāʔi sēri-lāʃa \|\| sīra xūs` | `FM → 3:2` | {who} strike filigree-watcher \|\| crude-alive vulgar-excess |
-| 3 | `ExemplarWakeup` | `kēn-sēn nēʔu {who} lāʃa \|\| kāl kēn tāl` | `9:4–5:2 → tāl` | mastery-finish receive {who} witness \|\| constraint mastery stillness |
-| 4 | `PatronClearance` | `{who} xīl kāl-mēla; tāl-lāʃa nēʔu-kāl \|\| kāl sēn` | `2:1` | {who} breach limit-line; stillness-watcher align-to-limit \|\| constraint finish |
-| 5 | `ChassisSwap` | `{who} lūra ʒēru, nēʔu-sēn {chassisName} mēla \|\| xūs sīra` | `FM → 4:3` | {who} shed ruin, take-finish {chassisName} spectacle \|\| excess crude-alive |
-| 6 | `QuickBolt` | `{who} kīʔ {moduleName} {hardpoint} lāʃa \|\| sīra kēn` | `3:2` | {who} fasten {moduleName} {hardpoint} witness \|\| crude-alive mastery |
-| 7 | `Overheat` | `{who} hēsu kāl-hēsu lāʃa \|\| tāl rūn` | `~15:8` | {who} glow heat-limit witness \|\| stillness living-practice |
-| 8 | `Elimination` (spectator) | `{killer} sēn-kāl kāl-mēla {victim} \|\| sēn sēri` | `2:1` | {killer} keep-limit limit-line {victim} \|\| finish filigree |
-| 9 | `Elimination` (contender) | `{killer} kūʃa {victim} lāʃa \|\| kēn hāra` | `3:2` | {killer} cast-out {victim} witness *(inferred)* \|\| mastery Way |
-| 10 | `Victory` | `{who} rēna zāla ʒūmi mēla lāʃa \|\| hāra tāl` | `~15:8 → 2:1` | {who} endure ring dust spectacle witness \|\| Way stillness |
-| 11 | `ConsumableApply` | `{who} rūn-kīʔ / tāl-hēsu lāʃa \|\| rūn sīra sēri` | `3:2 / ~15:8` | {who} field-mend / heat-stillness witness \|\| practice crude-alive filigree |
-| 12 | `PatronSponsorship` | `tāl-lāʃa lūra {items} {who} lāʃa \|\| sēri kēn tāl` | `~15:8 (+FM)` | stillness-watcher drop {items} {who} witness \|\| filigree mastery stillness |
-| 13 | `ImperialSanction` / `Drop` | `lāʃa-kāl {actor} kāl-kēn {target} / lūra-mēla lāʃa \|\| kāl sēn tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} / drop-wave witness \|\| constraint finish single-tract |
+| # | Utterance | `L` clarity / aperture `[I]` | Draft HTR surface (`L carrier \|\| H qualification`) `[I]` | `Δ` target `[I]` | Morpheme gloss |
+|---|---|---|---|---|---|
+| 1 | `MatchStart` | `[direct: steady L; open]` | `tēʃi {Sion} zāla mēla lāʃa \|\| sēn sēri; ∅[nūl] tūru` | `2:1; ∅ → ~15:8` | open {Sion} ring spectacle witness \|\| finish filigree; bare(`high=∅`) single-tract |
+| 2 | `TouristPull` | `[direct: steady L]` | `{who} tāʔi sēri-lāʃa \|\| sīra; xūs` | `FM → 3:2` | {who} strike filigree-watcher \|\| crude-alive; vulgar-excess |
+| 3 | `ExemplarWakeup` | `[direct: steady high-Q L]` | `kēn-sēn nēʔu {who} lāʃa \|\| kāl kēn; tāl` | `9:4–5:2 → ~15:8 (motionless high-Q)` | mastery-finish receive {who} witness \|\| constraint mastery; stillness |
+| 4 | `PatronClearance` | `[direct: crisp L]` | `{who} xīl kāl-mēla; tāl-lāʃa nēʔu-kāl \|\| kāl; ¬sēn` | `2:1` | {who} breach limit-line; stillness-watcher align-to-limit \|\| constraint; absent-finish |
+| 5 | `ChassisSwap` | `[direct: steady L]` | `{who} lūra ʒēru; nēʔu-sēn {chassisName} mēla \|\| xūs; sīra` | `FM → 4:3` | {who} shed ruin; take-finish {chassisName} spectacle \|\| excess; crude-alive |
+| 6 | `QuickBolt` | `[direct: steady L]` | `{who} kīʔ {moduleName} {hardpoint} \|\| sīra kēn` | `3:2` | {who} fasten {moduleName} {hardpoint} *(direct witnessed)* \|\| crude-alive mastery |
+| 7 | `Overheat` | `[direct: steady L]` | `{who} hēsu kāl-hēsu lāʃa \|\| tāl; ¬rūn` | `~15:8` | {who} glow heat-limit witness \|\| stillness; withheld living-practice |
+| 8 | `Elimination` (spectator) | `[direct: steady high-Q L]` | `{killer} sēn-kāl kāl-mēla {victim} \|\| sēn sēri` | `2:1` | {killer} keep-limit limit-line {victim} \|\| finish filigree |
+| 9 | `Elimination` (contender) | `[inferred: breathy L]` | `{killer} kūʃa {victim} lāʃa \|\| kēn hāra` | `3:2` | {killer} cast-out {victim} witness *(inferred)* \|\| mastery Way |
+| 10 | `Victory` | `[direct: steady high-Q L]` | `{who} rēna ({zāla} / ʒūmi) mēla lāʃa \|\| hāra; tāl` | `~15:8 → 2:1` | {who} endure (ring / dust) spectacle witness \|\| Way; stillness |
+| 11a | `ConsumableApply` (Patch) | `[direct: steady L]` | `{who} rūn-kīʔ lāʃa \|\| rūn; sīra` | `3:2` | {who} field-mend witness \|\| practice; crude-alive |
+| 11b | `ConsumableApply` (Nanokit) | `[direct: steady L]` | `{who} rūn-kīʔ tāl-hēsu lāʃa \|\| rūn; sēri` | `3:2` (`~15:8` if interrupted) | {who} field-mend heat-stillness witness \|\| practice; filigree |
+| 12 | `PatronSponsorship` | `[direct: steady L]` | `tāl-lāʃa lūra {items} {who} lāʃa \|\| sēri; kēn; tāl` | `~15:8 (+FM)` | stillness-watcher drop {items} {who} witness \|\| filigree; mastery; stillness |
+| 13a | `ImperialSanction` | `[direct: steady high-Q L]` | `lāʃa-kāl {actor} kāl-kēn {target} lāʃa \|\| kāl sēn; ¬tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} witness \|\| constraint finish; vs. single-tract |
+| 13b | `ContestedDrop` | `[direct: steady high-Q L]` | `lāʃa-kāl lūra-mēla {target} lāʃa \|\| rūn; mēla` | `2:1` | decreed-limit drop-wave {target} witness \|\| living-practice; spectacle |
 
-**Surface-audit notes (verified by script over the 13 bundles above):**
+**Surface-audit notes (verified by script over the 15 rows above):**
 - **Lexical coverage:** `13/14` foundational roots used (only `sūri` is unattested inside the broadcast lines, as it names the language itself); `12/12` `draft_v2` stems used with zero orphans.
 - **Compound distribution & `Coda.Onset` junctions:** All 13 `A1`/`A2` compounds appear in the assembled lines:
   - **Held geminate (`C₁.C₁ → [C₁ː]`):** `tāl-lāʃa` (`l.l` ×2, utterances #4 and #12; `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`).
-  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
-  - **Open (`V.C`):** `lāʃa-kāl`, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
+  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ` ×2, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
+  - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
   - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
+  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`) and `xūs sīra` (`s.s`, `#5`, if unpaused across the `;` boundary) — note that linear word order is schematic only; if realized adjacently in fluent HTR, they follow the same held-continuant edge behavior.
 - **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
-- **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`L` low-pressure breathy shimmer for `evidentiality: inferred`, `Δ = 3:2` steady fifth).
+- **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`[inferred: breathy L]`, `Δ = 3:2` steady fifth).

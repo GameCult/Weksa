@@ -26,5 +26,5 @@ empire.
 - [Imperial (`rtd-imperial`)](./imperial/language-design.md): **Senhara sūri**
   twin-syrinx draft, [Dao ontology](./imperial/dao-ontology.md),
   [ontology draft](./imperial/ontology-draft.md),
-  [broadcast corpus slice (DRAFT r3)](./imperial/broadcast-corpus-slice-draft.md),
+  [broadcast corpus slice](./imperial/broadcast-corpus-slice-draft.md),
   and [live-match broadcast corpus](./imperial/live-match-broadcast-corpus.md).
