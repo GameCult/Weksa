@@ -2,7 +2,7 @@
 
 Observed in the live two-seat competitive HAMR match `rtd-nibu-vs-weksa-1` (desert, seed 42, `t=0`..`143.7s`), read from `/hamr/rtd-nibu-vs-weksa-1/weksa/state_0000.json`..`state_0019.json`. Contenders: Weksa (`actor 1`, Jackal), Nibu (`actor 0`, Jackal), plus AI contenders.
 
-> Status: Raw English-feed field corpus `[E: observed live match]`. Kept separate from `language-design.md` while Meta's two open forks (two-channel + interval split; biological species name `Talseri` vs. `Senhara` double-duty) remain open.
+> Status: Raw English-feed field corpus `[E: observed live match]`. Both 2026-12-30 `#weksa` rulings are now admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit`, `weksa-body:ruling:rtd-imperial-species-name-talseri`); kept here as raw field evidence alongside `broadcast-corpus-slice-draft.md`.
 
 ## Alignment With Queued `Broadcast.cs` Slice (r3, 13-utterance draft)
 

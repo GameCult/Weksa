@@ -7,9 +7,9 @@ Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-desig
 - **Imperial ontology readings (register, appraisal, scale/finish/vulgarity/Dao-fit) belong strictly downstream in target projection, never in the packet.**
 - **Layer split:** `Senhara` (`sēn` "painted scale/finish" + `hāra` "Dao, trodden way") and `Senhara sūri` (`sēn` + `hāra` + `sūri` "voices/speech") keep morpheme glosses strictly separate from approximate English cultural-translation handles (`"The Harmonious"` / `"Harmonious Speech"`).
 
-> Status: Draft archived in repo (kept separate from `language-design.md`), queued to fold into `settings/rust-to-dust/imperial/language-design.md` once Meta weighs in on (1) two-channel + interval grammar split and (2) biological species name (`Talseri` vs. `Senhara` double-duty). See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
+> Status: Draft archived in repo (kept separate from `language-design.md`). Both 2026-12-30 `#weksa` rulings are now admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); ready to fold into `settings/rust-to-dust/imperial/language-design.md`. See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
 
-## Two-Channel + Interval Reference (DRAFT r1 — open fork)
+## Two-Channel + Interval Reference (ruled 2026-12-30; specific ratios `[I]`)
 
 - **Low voice (`L`)**: core predication and evidentiality
 - **High voice (`H`)**: standing and path-fit modifier (`∅` = bare-by-claim)
@@ -181,7 +181,7 @@ Note: Before coining new roots for these 26 slots, check whether Senhara sūri c
 
 ## Compound-First Audit & Draft Root Placeholders (`[I]` — NOT yet canon)
 
-Keeping the 14-root boundary strict in utterances #1–#13 above, this section partitions all 26 uncoined slots without double-counting: **7 slots** resolve strictly by compounding existing 14 roots (`A1`), **6 slots** resolve by hybrid compounds combining existing roots with Section B draft stems (`A2`), and the remaining **13 slots** are covered by **12 minimal HTR placeholder stems** in Section B (with `lūra` covering both `drop/bestow` and `shed`), all `[I]` pending approval and native twin-syrinx acoustic profiling once the two-channel + interval fork lands.
+Keeping the 14-root boundary strict in utterances #1–#13 above, this section partitions all 26 uncoined slots without double-counting: **7 slots** resolve strictly by compounding existing 14 roots (`A1`), **6 slots** resolve by hybrid compounds combining existing roots with Section B draft stems (`A2`), and the remaining **13 slots** are covered by **12 minimal HTR placeholder stems** in Section B (with `lūra` covering both `drop/bestow` and `shed`), all `[I]` pending approval and native twin-syrinx acoustic profiling (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` is now admitted; specific ratio/timbre values remain `[I]`).
 
 ### A1. Pure existing-root compounds (7 / 26 — zero new roots)
 
@@ -225,4 +225,4 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 | **`kīʔ`** | `fasten` *(also stem for A2 `rūn-kīʔ`)* | lock / fasten / bolt together | hard onset snapping cleanly into sharp glottal lock |
 | **`hēsu`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
 
-*Verification note:* None of these 12 `draft_v2` roots are promoted to `language-design.md` yet. They stay quarantined here as working placeholders until Meta rules on the two-channel + interval split and biological species name.
+*Verification note:* None of these 12 `draft_v2` roots are promoted to `language-design.md` yet. Both 2026-12-30 `#weksa` rulings (`rtd-imperial-interval-stance-pathfit`, `rtd-imperial-species-name-talseri`) are now admitted; these stems stay quarantined here as working placeholders pending AquaSynth audition and lexical promotion.

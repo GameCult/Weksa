@@ -12,8 +12,10 @@ scale / finish" + `hāra` "Dao, trodden way") and its language **Senhara sūri**
 phonology in [imperial/language-design.md](imperial/language-design.md).
 `"The Harmonious"` and `"Harmonious Speech"` are approximate English
 cultural-translation handles, not literal equivalents. The biological species
-name (`Talseri` candidate vs. `Senhara` double-duty) remains pending
-confirmation.
+name is **Talseri** (approved 2026-12-30,
+`weksa-body:ruling:rtd-imperial-species-name-talseri`), and the twin-syrinx
+interval carries stance and path-fit appraisal
+(`weksa-body:ruling:rtd-imperial-interval-stance-pathfit`).
 
 ## Engine Boundary
 

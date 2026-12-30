@@ -1,6 +1,6 @@
 # Rust to Dust Imperial Language: Design Spec
 
-Status: **DRAFT r1 (reconciled 2026-12-28).** First conlang project for Rust to
+Status: **DRAFT r2 (reconciled 2026-12-30).** First conlang project for Rust to
 Dust. Evidence and rulings carry explicit provenance tags below; everything
 tagged `[I]` or `[E→I]` remains a proposal until the operator rules on it.
 
@@ -23,7 +23,9 @@ recorded apart from the native terms, not literal equivalents. Working slug:
 `[E: high-imperial-morphology-independent]`). The biological species name is
 **Talseri** (`tāl` + `sēri`, human clip *Talser*) and the **interval (`Δ`)
 carries stance and path-fit appraisal** (low voice = predication, high voice =
-modifier), both approved by Meta on 2026-12-30 (`#weksa` event
+modifier), both approved by Meta on 2026-12-30
+(`weksa-body:ruling:rtd-imperial-species-name-talseri`,
+`weksa-body:ruling:rtd-imperial-interval-stance-pathfit`, `#weksa` event
 `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`: *"I like stance and path-fit
 appraisal and Talseri"*). Section 5 records the approved names alongside
 fourteen foundational roots.
@@ -55,9 +57,11 @@ rulings in `weksa-body` (`imperial-voice-syrinx`,
 `high-imperial-morphology-independent`, `high-imperial-twin-syrinx`,
 `high-imperial-voice-split`, `every-language-is-multichannel`), the four
 2026-11-05 Mind rulings in `weksa-body`, the 2026-12-17 and 2026-12-28
-`#general` exchanges (quoted verbatim per event below from the live
-`#general` tail; unindexed in Huginn chat search at review time), Weksa's
-`docs/interlingua-standard.md`
+`#general` exchanges, the 2026-12-30 `#weksa` exchange (quoted verbatim per
+event below from live room tails; unindexed in Huginn chat search at review
+time), the two 2026-12-30 Operator rulings in `weksa-body`
+(`rtd-imperial-species-name-talseri`, `rtd-imperial-interval-stance-pathfit`),
+Weksa's `docs/interlingua-standard.md`
 and `docs/language-model.md`, and `GameCult/AquaSynth`
 `patches/advanced/bird-syrinx-graph.aqua`, `patches/advanced/syrinx-voice.aqua`,
 and `tools/aqua-playground/lowered/advanced-bird-syrinx-graph.dsp`.
@@ -307,10 +311,10 @@ Speech-only unfolded HTR is only the simplest human adapter. In `#general`
 A **split-modality adapter** (voice on one channel, signing on the other)
 preserves **dual-channel simultaneity** without twin syrinxes or vocal implants,
 **but does not carry the acoustic pitch ratio `Δ` or FM `load_detune`** of
-two interacting syrinxes. That interacts directly with the open Section 3
-interval fork (whether `Δ` carries stance/appraisal) and explains why modified
-clients may still prize vocal implants even if a voice+signing adapter is
-available. Note also that under `every-language-is-multichannel`, signed/manual
+two interacting syrinxes. Under the ruled Section 3 assignment
+(`weksa-body:ruling:rtd-imperial-interval-stance-pathfit`, `Δ` carries stance
+and path-fit appraisal), that explains why modified clients may still prize
+vocal implants even if a voice+signing adapter is available. Note also that under `every-language-is-multichannel`, signed/manual
 channels remain outside the scope of a bodiless text/audio renderer (see
 Section 6).
 
@@ -342,16 +346,16 @@ marked value of the channel, never its omission), `interval` captures the
 relative pitch ratio between them, and `aperture` captures the shared oral/beak
 framing.
 
-### Channel assignment `[E: #weksa 2026-12-30; specific ratio/timbre mappings I]`
+### Channel assignment `[E: weksa-body:ruling:rtd-imperial-interval-stance-pathfit; specific ratio/timbre mappings I]`
 
-| Channel | Acoustic carrier (native syrinx) | Grammatical load [I] |
+| Channel | Acoustic carrier (native syrinx) | Grammatical load `[E: split; details I]` |
 |---|---|---|
 | **Low voice** | Left/heavy labium (resting `f0`), slower contour | **Core predication & concrete anchor:** the event/act, primary arguments, polarity, and aspect. Its **gate crispness and resonant purity** mark **evidentiality & finish** (witnessed steady tone vs. inferred breathy wash; clean gate vs. uncompensated drive). |
 | **High voice** | Right/light labium (resting `2·f0`), agile contour (supports 2:1 or 3:1 temporal subdivision over one low gesture) | **Subordinate qualification & standing:** field, standing-in-field (`claimant` vs. `master`), claim-vs-constraint flags, path-fit qualifiers, and poetic cross-references layered simultaneously over the low act. An explicit zero value (`∅`, high `opening = 0`) marks stark/bare reduction. |
 | **Interval (`Δ = f_high / f_low`)** | Relative pitch ratio between the two voices, anchored at resting `2:1` octave | **Stance, path-fit alignment, and relational attitude** (see table below). |
 | **Shared aperture** | Shared `beak/opening` + tracheal filter | **Breath-unit framing & discourse boundary:** binds a low+high bundle into one utterance/clause; wide smooth opening marks formal witness framing, narrow muted aperture marks intimate/unperformed speech. |
 
-**Interval grammar (`Δ`) [I — recommended assignment]:**
+**Interval grammar (`Δ`) `[E: Δ carries stance/appraisal; specific ratios I]`:**
 
 | Interval relative to resting `2:1` | Acoustic feel (within AquaSynth DSP bounds) | Grammatical / stance reading [I] |
 |---|---|---|
@@ -490,7 +494,7 @@ natural to clip in human slang):
    - *(Rejected-path note: `Kalsuri` = `kāl + sūri` is retired as a
      language-name candidate; the root `kāl` "chosen constraint" remains core in
      the grammar and lexicon below.)*
-3. **Talseri — approved biological species name `[E: #weksa 2026-12-30]`**
+3. **Talseri — approved biological species name `[E: weksa-body:ruling:rtd-imperial-species-name-talseri]`**
    (`#weksa` 2026-12-30T01:58:29Z `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`,
    verbatim: *"I like stance and path-fit appraisal and Talseri"*):
    - Native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip *Talser*:
@@ -499,7 +503,7 @@ natural to clip in human slang):
      filigree (`sēri`). Distinct from the pan-imperial cultural autonym
      `Senhara` and the language name `Senhara sūri`.
 
-### Core lexicon roots (14 foundational seeds) `[I; sēn, hāra & sūri anchored by Senhara sūri]`
+### Core lexicon roots (14 foundational seeds) `[I; sēn, hāra, sūri, tāl & sēri anchored by Senhara sūri / Talseri]`
 
 | HTR citation | Abstract twin-syrinx profile (low / high / aperture / Q) | Context-tagged senses (no single English gloss) |
 |---|---|---|
@@ -567,7 +571,17 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 
 ### In-force rulings reconciled here (`weksa-body` & `weksa-lowering`)
 
-**Operator rulings & sketches (2026-11-20 & 2026-12-28):**
+**Operator rulings & sketches (2026-11-20, 2026-12-28 & 2026-12-30):**
+- `weksa-body:ruling:rtd-imperial-species-name-talseri` (2026-12-30, `#weksa`
+  event `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`, verbatim: *"I like
+  stance and path-fit appraisal and Talseri"*) — **Talseri** (`tāl + sēri`,
+  human clip *Talser*) is approved as the biological species name, distinct from
+  **Senhara** (culture) and **Senhara sūri** (language).
+- `weksa-body:ruling:rtd-imperial-interval-stance-pathfit` (2026-12-30, `#weksa`
+  event `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`, same quote) — the
+  twin-syrinx **interval (`Δ`)** carries **stance and path-fit appraisal**
+  (low voice = predication, high voice = modifier); specific ratio/timbre
+  assignments remain `[I]` until auditioned.
 - `weksa-body:ruling:rtd-imperial-culture-name-senhara` (2026-12-28, `#general`
   event `-UG7_GZahO4N48Uj5SqCq5VMNLfxVH5U77-I`) — **Senhara** (`sēn` "painted
   scale/finish" + `hāra` "Dao") is approved as the Imperial culture's name for
@@ -637,24 +651,15 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   `tRGW0I9Y-rDxMxX-UjnXoWVa_MHDQ5ZabzcSXK2rXJg`,
   `i55euHLoBoXaOxqdor1jOhMHcA4-Z4Ac0b-bXmRGSRc`.
 
-### Ruled 2026-12-30 & queued slice
-1. **Two-channel + interval grammar split (`#weksa`, 2026-12-30T01:58:29Z,
-   `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`):** Ruled by Meta (*"I like
-   stance and path-fit appraisal and Talseri"*). The interval (`Δ`) carries
-   **stance & path-fit appraisal** (low voice = predication, high voice =
-   modifier); specific ratio/timbre assignments remain `[I]` until auditioned.
-2. **Biological species name (`#weksa`, 2026-12-30T01:58:29Z,
-   `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`):** Ruled by Meta (same quote).
-   **Talseri** (`tāl + sēri`, human clip *Talser*) is the biological species
-   name, distinct from **Senhara** (culture) and **Senhara sūri** (language).
-3. **13-utterance broadcast-booth corpus slice (queued, DRAFT r3):** Grounded in
+### Queued next steps (both 2026-12-30 forks ruled above)
+1. **13-utterance broadcast-booth corpus slice (DRAFT r3):** Grounded in
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
    plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged in
    [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) with a
    13-compound / 12-placeholder audit of the remaining uncoined slots, now
    unblocked to fold into this spec and seed the first `rtd-imperial` ontology
    entries.
-4. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
+2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
    from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *
    tension` sweep law if unison is ever desired) so Meta can *hear* pure octave

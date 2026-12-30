@@ -67,6 +67,7 @@ HTR `/seːn.haː.ra suː.ri/`, approved 2026-12-28,
 `weksa-body:ruling:rtd-imperial-language-name-senhara-suri`). In human cultural
 translation, `"The Harmonious"` and `"Harmonious Speech"` serve as approximate
 English handles rather than literal equivalents (`#general`
-`-_wWIfFCPDDwFilbz8_WTSmqwnPJfSpXNM_YF8V_Q`). The biological species name
-(`Talseri` candidate vs. `Senhara` double-duty) remains pending confirmation in
+`-_wWIfFCPDDwFilbz8_WTSmqwnPJfSpXNM_YF8V_Q`). The biological species name is
+**Talseri** (`tāl + sēri`, human clip *Talser*, approved 2026-12-30,
+`weksa-body:ruling:rtd-imperial-species-name-talseri`); see
 [imperial/language-design.md](imperial/language-design.md).

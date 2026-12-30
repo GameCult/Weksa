@@ -15,9 +15,9 @@ empire.
 ## Documentation
 
 - [Setting](./setting.md): premise, empire, cultural contamination.
-- [Aliens](./aliens.md): species and values. Culture endonym (**Senhara**) and
-  language name (**Senhara sūri**) are approved; biological species name
-  remains open.
+- [Aliens](./aliens.md): species and values. Culture endonym (**Senhara**),
+  language name (**Senhara sūri**), and biological species name (**Talseri**)
+  are approved.
 - [Story](./story.md): single-player father arc.
 - [Battle Royale](./battle-royale.md): controlled combat spectacle and broadcast
   surface.
