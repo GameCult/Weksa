@@ -252,6 +252,10 @@ fn a_phone_the_inventory_lacks_is_refused_with_where_and_never_guessed() {
         ("ˈniːbu", "ˈni".len(), "ːbu"),
         ("ˈnibu.", "ˈnibu".len(), "."),
         ("ˈni bu", "ˈni".len(), " bu"),
+        // en-US.phones.tsv holds ASCII 'g' (U+0067) and turned 'ɹ' (U+0279),
+        // not IPA 'ɡ' (U+0261) or ASCII 'r' (U+0072).
+        ("ˈniɡu", "ˈni".len(), "ɡu"),
+        ("ˈniru", "ˈni".len(), "ru"),
     ] {
         assert_eq!(
             phones_of(ipa),
@@ -259,6 +263,159 @@ fn a_phone_the_inventory_lacks_is_refused_with_where_and_never_guessed() {
             "{ipa}"
         );
     }
+}
+
+#[test]
+fn inventory_g_and_r_codepoints_and_degenerate_inputs_are_pinned() {
+    use Stress::{None as N, Primary as P};
+    let id = EntityId::parse("entity:nibu").unwrap();
+    assert_eq!(seg("ˈgɹu"), pairs(&[("g", N), ("ɹ", N), ("u", P)]));
+    assert_eq!(
+        phones_of("   "),
+        Err(LowerError::UnknownPhone {
+            entity: id.clone(),
+            at: 0,
+            text: "   ".into(),
+        })
+    );
+    for bare in ["ˈ", "ˌ"] {
+        assert_eq!(
+            phones_of(bare),
+            Err(LowerError::DanglingStress { entity: id.clone(), at: 0 }),
+            "{bare}"
+        );
+    }
+}
+
+#[test]
+fn phones_orders_multiple_entities_and_refuses_all_if_one_fails() {
+    use Stress::{None as N, Primary as P};
+    let nibu_id = EntityId::parse("entity:nibu").unwrap();
+    let brokkr_id = EntityId::parse("entity:brokkr").unwrap();
+    let mut packet = proof_packet();
+    // Renumber nibu (referents[2] and predications[1].roles[0].filler) from n3 to n99,
+    // then push brokkr after it as n3. Referent order [nibu(n99), brokkr(n3)] disagrees with:
+    // - EntityId order (entity:brokkr < entity:nibu)
+    // - NodeId order (n3 < n99)
+    // - Entities.held order ([brokkr, nibu])
+    // - source IPA order ("ˈbɹɑkɚ" < "ˈnibu")
+    let n99 = weksa::packet::NodeId::parse("n99").unwrap();
+    let n3 = weksa::packet::NodeId::parse("n3").unwrap();
+    packet.referents[2].id = n99.clone();
+    packet.predications[1].roles[0].filler = n99;
+    let mut second = packet.referents[2].clone();
+    second.id = n3;
+    second.entity = Some(brokkr_id.clone());
+    packet.referents.push(second);
+
+    let mut n = nibu(&[("en-US", &["Nibu"])]);
+    n.forms[0].pronunciation = Some(ruled("ˈnibu", &[]));
+    let b = Entity {
+        id: brokkr_id.clone(),
+        forms: vec![LanguageForms {
+            language: "en-US".into(),
+            forms: vec!["Brokkr".into()],
+            pronunciation: Some(ruled("ˈbɹɑkɚ", &[])),
+        }],
+        origin: EntityOrigin::Cast {
+            persona: "brokkr".into(),
+            fixture: "f.yaml".into(),
+        },
+    };
+    let mut e = Entities::default();
+    // Hold brokkr before nibu so referent order also disagrees with Entities.held order.
+    e.held.push(b.clone());
+    e.held.push(n.clone());
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let inventory_store = InventoryStore::open(&root.join("data/interlingua/inventory.cc")).unwrap();
+    let entity_store = EntityStore::open(&root.join("data/entity/entity.cc")).unwrap();
+    let tmp = tempfile::tempdir().unwrap();
+    let mut corpus = CorpusStore::open(&tmp.path().join("c.cc")).unwrap();
+    let mut item = common::item_in(
+        "item:pair:1",
+        "Nibu and Brokkr meet.",
+        &common::group_in_bucket(10),
+        common::cast(),
+    );
+    item.names = vec![
+        weksa::corpus::NameSpan {
+            entity: nibu_id.clone(),
+            start: 0,
+            end: 4,
+        },
+        weksa::corpus::NameSpan {
+            entity: brokkr_id.clone(),
+            start: 9,
+            end: 15,
+        },
+    ];
+    corpus.add(item, &entity_store).unwrap();
+    packet.provenance.corpus_item = weksa::corpus::CorpusItemId::parse("item:pair:1").unwrap();
+    let admitted = PacketStore::open(&tmp.path().join("p.cc"))
+        .unwrap()
+        .admit(packet, &inventory_store, &corpus, &entity_store)
+        .unwrap();
+
+    let lines = weksa::phones(&admitted, &e).unwrap();
+    assert_eq!(lines.len(), 2);
+    assert_eq!(lines[0].source, "ˈnibu");
+    assert_eq!(
+        lines[0]
+            .phones
+            .iter()
+            .map(|p| (p.ipa.clone(), p.stress))
+            .collect::<Vec<_>>(),
+        pairs(&[("n", N), ("i", P), ("b", N), ("u", N)])
+    );
+    assert_eq!(lines[1].source, "ˈbɹɑkɚ");
+    assert_eq!(
+        lines[1]
+            .phones
+            .iter()
+            .map(|p| (p.ipa.clone(), p.stress))
+            .collect::<Vec<_>>(),
+        pairs(&[("b", N), ("ɹ", N), ("ɑ", P), ("k", N), ("ɚ", N)])
+    );
+
+    // If the second referent (brokkr) fails in any way, refuse the whole call.
+    let mut bad_unknown = b.clone();
+    bad_unknown.forms[0].pronunciation = Some(ruled("ˈbɹɑru", &[]));
+    let mut e_unknown = Entities::default();
+    e_unknown.held.push(bad_unknown);
+    e_unknown.held.push(n.clone());
+    assert_eq!(
+        weksa::phones(&admitted, &e_unknown),
+        Err(LowerError::UnknownPhone {
+            entity: brokkr_id.clone(),
+            at: "ˈbɹɑ".len(),
+            text: "ru".into(),
+        })
+    );
+
+    let mut bad_missing = b.clone();
+    bad_missing.forms[0].pronunciation = None;
+    let mut e_missing = Entities::default();
+    e_missing.held.push(bad_missing);
+    e_missing.held.push(n.clone());
+    assert_eq!(
+        weksa::phones(&admitted, &e_missing),
+        Err(LowerError::NoPronunciation {
+            entity: brokkr_id.clone(),
+        })
+    );
+
+    let mut bad_stress = b;
+    bad_stress.forms[0].pronunciation = Some(ruled("bɹɑkɚˈ", &[]));
+    let mut e_stress = Entities::default();
+    e_stress.held.push(bad_stress);
+    e_stress.held.push(n);
+    assert_eq!(
+        weksa::phones(&admitted, &e_stress),
+        Err(LowerError::DanglingStress {
+            entity: brokkr_id,
+            at: "bɹɑkɚ".len(),
+        })
+    );
 }
 
 #[test]
