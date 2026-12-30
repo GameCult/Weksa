@@ -267,7 +267,7 @@ channels into linear `(C)V(C)` syllables:
 |---|---|
 | High-Q ringing harmonic hold | Long vowels (`ā ī ū ē`) and sonorants (`l r m n`) |
 | Wide-aperture low-tension breathy turbulence | Fricatives (`s ʃ x h`, voiced `z ʒ`), short or held |
-| Sharp labial gate closure (`opening → 0`) | Voiceless stops / glottal onset (`t k ʔ`) |
+| Sharp syringeal labium gate closure (`opening → 0`) | Voiceless stops / glottal onset (`t k ʔ`) |
 | Simultaneous Low + High chord | Sequential two-syllable or compound fold (low carrier first, high qualification unfolded after), losing simultaneity |
 | Interval & pitch lock | Monophonic pitch contour and vowel length (lossy; why modified clients prize vocal implants) |
 

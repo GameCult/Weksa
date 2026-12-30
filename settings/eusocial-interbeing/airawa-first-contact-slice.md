@@ -136,3 +136,15 @@ table above stays verbatim; nothing here is canon):
 
 12 of 15 pass; only `kazhar`, `sherek`, and `vezhar` wait on Deru's ruling for
 whether `sh` and `zh` count as single consonants.
+
+**Post-`q`→`k` near-collision check (open question for Deru, no seed forms
+changed):** Edit-distance-1 check across the 15 respelled seed forms surfaces
+two clusters worth confirming:
+
+- A `d/k/t` minimal triple on `-aruk`: `daruk` (hearth-origin), `karuk`
+  (border-right / approach-right), and `taruk` (right / authority).
+- `atar` (I am / I stand as) vs. `katar` (formal name), adjacent in
+  `Atar katar Serak.`
+
+Both could be intentional root families or accidental diplomatic
+near-collisions; left untouched pending Deru.

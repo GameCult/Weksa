@@ -15,9 +15,15 @@ empire.
 ## Documentation
 
 - [Setting](./setting.md): premise, empire, cultural contamination.
-- [Aliens](./aliens.md): species and values. Names remain unresolved.
+- [Aliens](./aliens.md): species and values. Culture endonym (**Senhara**) and
+  language name (**Senhara sūri**) are approved; biological species name
+  remains open.
 - [Story](./story.md): single-player father arc.
 - [Battle Royale](./battle-royale.md): controlled combat spectacle and broadcast
   surface.
 - [Language Design](./language-design.md): ontology, register, and renderer
   pressure for the first language project.
+- [Imperial (`rtd-imperial`)](./imperial/language-design.md): **Senhara sūri**
+  twin-syrinx draft, [Dao ontology](./imperial/dao-ontology.md),
+  [broadcast corpus slice (DRAFT r3)](./imperial/broadcast-corpus-slice-draft.md),
+  and [live-match broadcast corpus](./imperial/live-match-broadcast-corpus.md).

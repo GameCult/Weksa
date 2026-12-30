@@ -21,7 +21,7 @@ Cross-referenced against [`broadcast-corpus-slice-draft.md`](broadcast-corpus-sl
 ## Exact Live Instances & Slots Observed
 
 - **Overheat:** note em-dash in live game template (`rtd-site` lore avoids em-dashes).
-- **Chassis swap bug:** `mounts a Ironclad` observed verbatim in `state_0016.json` (missing `an` article before vowel-initial chassis name).
+- **Chassis swap bug:** `mounts a Ironclad` observed verbatim in `state_0016.json` (missing `an` article before vowel-initial chassis name; fixed on `RustToDust` `main` `0220ce6e`).
 - **Fieldcraft slots seen:** `bed mount`, `rear radiator bay`, `right radiator bay`, `right arm`.
 - **Elimination (contender):**
   - `state_0005.json`: `Nibu performs a decisive eviction on Anvil Kors. The gallery notes the sincerity.`

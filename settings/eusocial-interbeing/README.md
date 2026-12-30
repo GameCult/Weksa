@@ -90,3 +90,7 @@ See [Airawa First-Contact Slice](./airawa-first-contact-slice.md) for the
 current room consensus on strong Airawa sound, introduction vocabulary,
 permission-bound dialogue, and why the first chieftain/visitor scene should not
 be translated as direct English substitution.
+
+See [Zyphos Name Briefs](./zyphos-name-briefs.md) for the open naming briefs
+and Deru's 2026-11-06 rulings, and [`./sa-ueia/`](./sa-ueia/) for the
+Sa'ueia/Airawa phonotactics table, draft names, and checker (`check.py`).
