@@ -715,7 +715,7 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    slice from `story.md` is staged in
    [`panel-and-pub-corpus-slice-draft.md`](panel-and-pub-corpus-slice-draft.md).
    The remaining gate before lexical promotion is AquaSynth audition. The first
-   10 target-projection ontology seed entries (r2, pending live store admission
+   10 target-projection ontology seed entries (r3, pending live store admission
    behind `weksa-lowering:ruling:conlang-start-answer`) are staged in
    [`ontology-draft.md`](ontology-draft.md).
 2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
