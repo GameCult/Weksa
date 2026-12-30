@@ -167,6 +167,14 @@ class ParserAndMainMutationTests(unittest.TestCase):
             self.assertEqual(rc, 1, out)
             self.assertIn(expected, out)
 
+    def test_main_marks_unknown_template_char_with_question_mark(self) -> None:
+        orig_slice = (HERE / "broadcast-corpus-slice-draft.md").read_text(encoding="utf-8")
+        mut = orig_slice.replace("| **`zāla`**", "| **`qāla`**", 1)
+        self.assertNotEqual(mut, orig_slice)
+        rc, out = _run_main_in_copy(slice_text=mut)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("?V̄CV", out)
+
     def test_main_catches_nfd_input_file(self) -> None:
         orig_slice = (HERE / "broadcast-corpus-slice-draft.md").read_text(encoding="utf-8")
         nfd_slice = unicodedata.normalize("NFD", orig_slice)
@@ -178,8 +186,10 @@ class ParserAndMainMutationTests(unittest.TestCase):
 
 class LiveCorpusTests(unittest.TestCase):
     def test_live_check_htr_passes(self) -> None:
-        with contextlib.redirect_stdout(io.StringIO()):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
             self.assertEqual(check_htr.main(), 0)
+        self.assertIn("stem-final codas:", buf.getvalue())
 
 
 if __name__ == "__main__":

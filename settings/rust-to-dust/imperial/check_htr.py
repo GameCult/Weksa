@@ -336,7 +336,10 @@ def main() -> int:
     short_v: dict[str, int] = {}
     coda_counts: dict[str, int] = {}
     for s in all_stems:
-        sh = "".join("C" if ch in CONSONANTS else ("V̄" if ch in LONG_MAP else "V") for ch in s)
+        sh = "".join(
+            "C" if ch in CONSONANTS else ("V̄" if ch in LONG_MAP else ("V" if ch in SHORT_V else "?"))
+            for ch in s
+        )
         shapes[sh] = shapes.get(sh, 0) + 1
         for ch in s:
             if ch in LONG_MAP:
@@ -352,7 +355,7 @@ def main() -> int:
         f"short={dict(sorted(short_v.items(), key=lambda x: -x[1]))}"
     )
     print(
-        f"codas: {dict(sorted(coda_counts.items(), key=lambda x: -x[1]))} | "
+        f"stem-final codas: {dict(sorted(coda_counts.items(), key=lambda x: -x[1]))} | "
         f"unattested initial onsets: {missing_onsets}"
     )
     print(f"d<=1 pairs: {d1_pairs}")
