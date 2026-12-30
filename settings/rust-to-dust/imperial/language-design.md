@@ -312,6 +312,18 @@ available. Note also that under `every-language-is-multichannel`, signed/manual
 channels remain outside the scope of a bodiless text/audio renderer (see
 Section 6).
 
+**Catalog-manufactured foundry names in the human verbal dialect [E: unruled `#weksa` exchange, 2026-12-30]:**
+The four non-human foundry stamps in `GameCult/rtd-site:content/Lore/iron-and-ordnance.md`
+(`Korrathi`, `Auralian`, `Vex-Nine`, `Thalassan`) sit outside native Senhara sūri
+`(C)V(C)` / coda `{s, n, l, ʔ}` phonotactics because they are **adapted
+client-species catalog names** rendered in the human single-voiced dialect, not
+native HTR roots. Quoted verbatim from `#weksa` (`@meta:gamecult.org`,
+sketch/framing, not yet admitted as typed `weksa-body` rulings):
+- `dPz_DBRW7XaH3-Vv1j540ilOlHDxVU0ILEhxhVKv3M0`: *"I've been thinking of them as client species foundries, with the names translated to the human single-voiced verbal Senhara dialect which their linguists crafted for us."*
+- `GsccCEbBNr8S8_5z8DBgjCdHePhgBWqxm8zTC-ykui4`: *"Then again, it's not like they're actually shipping any of that gear to Earth, they're manufacturing it on the spot from designs in their client species' catalogs"*
+- `tRGW0I9Y-rDxMxX-UjnXoWVa_MHDQ5ZabzcSXK2rXJg`: *"And it's not like Thalassan arms, for example, are even that special compared to the thousands of species they have under their belt, it's just that their stuff happened to catch on with humans. They're getting good royalties from their popularity in the Earth arena circuit."*
+- `i55euHLoBoXaOxqdor1jOhMHcA4-Z4Ac0b-bXmRGSRc`: *"It also means that halfway across the galaxy a bunch of aliens start wielding ergonomically adapted AK-47 variants, and someone on Earth is cashing those cheques"*
+
 ## 3. Two-Channel Grammar Assignment & Stance
 
 ### Load-bearing voice split [E: high-imperial-voice-split]
@@ -596,7 +608,7 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   Design reconciliation and AquaSynth vocal-tract prototyping can proceed
   without blocking `weksa-lowering`.
 
-### Unruled `#general` context (not yet admitted as typed `weksa-body` rulings)
+### Unruled chat context (not yet admitted as typed `weksa-body` rulings)
 
 - **2026-12-17 semantic frame (`@meta:gamecult.org`, `#general`):** end-of-history
   comfort ache and the Dao of mastery from nothing (summarized in Section 1).
@@ -612,6 +624,12 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   - `@nibu:gamecult.org` (peer-Mind counterpoint, not Operator canon):
     `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`,
     `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`.
+- **2026-12-30 catalog-manufactured client-species foundries (`@meta:gamecult.org`,
+  `#weksa`, quoted verbatim in Section 2):**
+  `dPz_DBRW7XaH3-Vv1j540ilOlHDxVU0ILEhxhVKv3M0`,
+  `GsccCEbBNr8S8_5z8DBgjCdHePhgBWqxm8zTC-ykui4`,
+  `tRGW0I9Y-rDxMxX-UjnXoWVa_MHDQ5ZabzcSXK2rXJg`,
+  `i55euHLoBoXaOxqdor1jOhMHcA4-Z4Ac0b-bXmRGSRc`.
 
 ### Open operator forks & queued slice
 1. **Two-channel + interval grammar split (`#general`, 2026-12-28):** Pending
