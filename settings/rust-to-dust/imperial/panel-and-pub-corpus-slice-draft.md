@@ -63,10 +63,10 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
   - `Δ`: **`3:2` proximity alternating with pure high-Q `~15:8` ache-rub** (admiring ache alongside superior polish; zero FM `load_detune`)
 - **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: refuse/reject] tūru lāʃa || ¬sēri kēn sīra mēla`
   - *(Note: HTR loses the `3:2` ↔ `~15:8` alternation entirely, which is why the studio's human translation flatteningly hears only "they love it!" — directly grounding `story.md` line 41.)*
-- **`ontology-draft.md` trace (FAIL — wrong `Δ` default):**
+- **`ontology-draft.md` trace (`Δ` left unset rather than flattened):**
   - Fires: `:1`, `:2`, `:3` (`restraint >= 600`), `:8` (`certainty >= 800 && in_group == false && restraint >= 600`), `:10` (`in_group == false && relative_status == "above"`).
   - **Does NOT fire:** `:5` (blocked by `contempt: 650 > 599`), `:6` (blocked by `sadness: 150 < 600`, `affection: 650 > 599`, `contempt: 650 > 599`), `:7` (blocked by `affection: 650 > 599`).
-  - **Falsification finding:** Because `:5`, `:6`, and `:7` are pairwise mutually exclusive, **no `Layer::Phonology` stance rule fires for `#P3`** — and `:8` silently flattens `Δ` to its **`2:1` default** rather than leaving `Δ` unset or selecting the target `3:2` ↔ `~15:8` alternation. (`dao-ontology.md` §5 must settle `contempt + affection` before admitting a dedicated mixed rule.)
+  - **Status:** Because `:5`, `:6`, and `:7` are pairwise mutually exclusive, **no `Layer::Phonology` stance rule fires for `#P3`**. Removing `:8`'s `2:1 default` leaves `Δ` cleanly unset instead of silently flattening `#P3` to `2:1` (`dao-ontology.md` §5 must settle `contempt + affection` before admitting a dedicated mixed rule).
 
 ### `#P4` Host reading the father's sincerity (`evidentiality = inferred`)
 - **Speaker / Addressee:** Talseri panel host → audience
@@ -135,7 +135,7 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 | # | Utterance | What broke or went missing | Status / owner |
 |---|---|---|---|
 | 1 | `#P2` | Target language is `en-US` (not `rtd-imperial`). Live `data/ontology/ontology.cc` selects `onto:en-US:1, :2, :3, :10`, colliding polite deference (`:10`) with an unrestrained anti-imperial rant. If lowered into `rtd-imperial`, flat `:4` (`anger >= 600 && restraint <= 300 → xūs`) also cannot separate path-true anger from tourist collapse (unset `restraint` stays silent after `9f1921b`). | **Open:** `en-US:10` needs a low-restraint/contempt override (or explicit frame refusal); `rtd-imperial` speaker path belongs in `Speaker` / GF planner (`dao-ontology.md` §4). |
-| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. On `#P3`, `:8` silently defaults `Δ` to `2:1`; on `#P4`, `Δ` stays truly unset. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
+| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. Removing `:8`'s `2:1 default` now leaves `Δ` cleanly unset on both `#P3` and `#P4` instead of flattening `#P3` to `2:1`. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
 | 3 | `#E1`, `#P1` | Under r1, `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` assumed live `Δ` even though `:1` and `:9` allow `H = ∅` (`rūn` / `nūl`), where `Δ = f_high / f_low` is undefined; `:5` also required `sīra`/`kēn` grit and steady `L`, clashing with `#P1` (`sēri`) and `#E1` (`rūn`). | **Resolved in `ontology-draft.md` r2 (`e2c3bf86`, PR #108):** `:1`, `:3`, `:5`, `:6`, `:7`, `:8` now carry explicit `H = ∅` fallbacks and optional `:5` grit. |
 
 ## Uncoined Slots Surfaced (Compound-First Audit r1, Zero New Roots Minted)
@@ -164,6 +164,6 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems from [broadcast-cor
 | ID | Target | `L` clarity / aperture `[I]` | Assembled HTR bundle `[I]` | `Δ` note |
 |---|---|---|---|---|
 | `#P1` | `rtd-imperial` | `direct: steady high-Q L; open` | `nēʔu-lāʃa tūru \|\| sēri mēla; tūru \|\| ∅[nūl]` | `3:2` → `∅` (Clause 2 single-voice) |
-| `#P3` | `rtd-imperial` | `direct: steady high-Q L; open` | `¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ `~15:8` *(HTR drops alternation; `:8` currently flattens to `2:1`)* |
+| `#P3` | `rtd-imperial` | `direct: steady high-Q L; open` | `¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ `~15:8` *(HTR drops alternation; `Δ` left unset until mixed rule)* |
 | `#P4` | `rtd-imperial` | `inferred: breathy shimmer L; open` | `rēna-hāra \|\| kēn; hāra \|\| ∅[nūl]` | Target `3:2` ↔ `~15:8` *(currently unset)* → `∅` (Clause 2) |
 | `#E1` | `rtd-imperial` baseline | `direct: warm low-pressure L; narrow muted` | `tāl-mēla [UNCOINED: sing] \|\| ∅[rūn]` | `∅` (single low voice; zero contempt toward `mēla`) |

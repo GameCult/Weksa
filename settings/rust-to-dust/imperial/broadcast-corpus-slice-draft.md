@@ -280,11 +280,9 @@ Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r2
   - `:7` (restrained contempt, `2:1`): `#2 TouristPull`, `#4 PatronClearance`
   - `:8` (public verdict `lāʃa`): `0/13` (see split runtime contract below)
   - `:9`, `:10` (Scene-gated): `0/13` (no `Scene` document in qualitative packet sketches)
-- **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (4 unmodeled clashes):**
-  1. `#2 TouristPull`: `:3` + `:7` require a dry `2:1` lock, clashing with `FM → 3:2`.
-  2. `#3 ExemplarWakeup`: `:5` selects `3:2`/`4:3`, clashing with `9:4–5:2 → ~15:8` (driven by unmodeled `awe[I]`).
-  3. `#5 ChassisSwap`: `:3` enforces a clean `Δ` lock on `moderate=600` restraint, clashing with the `FM → 4:3` dip.
-  4. `#12 PatronSponsorship`: `:5` selects `3:2`/`4:3`, clashing with `~15:8 (+FM)` (driven by unmodeled `longing_ache[I]`).
+- **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (4 clashes split by owner):**
+  1. **Quoted/mimetic `FM` on `H` (not speaker loss of control):** `#2 TouristPull` (`:3` + `:7` dry `2:1` lock vs. `FM → 3:2`) and `#5 ChassisSwap` (`:3` clean `Δ` lock vs. `FM → 4:3`). In both lines the broadcaster's *own* `L` stays `[direct: steady L]`; the brief `FM` flick quotes the *referent's* `xūs` vulgarity rather than violating `:3` speaker restraint. Flat utterance-level `Stance` rules cannot separate quoted referent texture from speaker loss of control (`:4`).
+  2. **Unmodeled imperial affects (`awe[I]`, `longing_ache[I]`):** `#3 ExemplarWakeup` (`:5` `3:2`/`4:3` vs. `9:4–5:2 → ~15:8`) and `#12 PatronSponsorship` (`:5` `3:2`/`4:3` vs. `~15:8 (+FM)`). Neither `awe` nor `longing_ache` exists in `inventory.cc` rev 3.
 - **Runtime contract gap for `:8` (public verdict `lāʃa`), split by owner:** `Packet` JSON (`docs/interlingua-standard.md:119-131`, V8 `L154`) has **no `Scene` slot** — placing `Scene.in_group` (`feature:21`) inside `Packet` JSON fails V8. `Scene` features live strictly in `SpeakerStateStore` (`crates/weksa/src/speaker.rs:4`) and enter `LoweringInput` via `LoweringInput::with_scene` (`crates/weksa/src/validate.rs:750-799`), which returns `SceneRead::NoAddressee` (`validate.rs:773-776`) unless `discourse.addressee` matches a relation in the `Scene` document. When promoting these 13 sketches to typed artifacts:
   - **(a) `Packet` JSON:** add `Discourse.certainty >= 800` (`feature:7`) and an explicit `discourse.addressee` referent (e.g. `ring_gallery`).
   - **(b) `SpeakerStateStore`:** record a `Scene` document with `feature:21 = Flag(false)` on the broadcaster → gallery relation, read via `LoweringInput::with_scene`.

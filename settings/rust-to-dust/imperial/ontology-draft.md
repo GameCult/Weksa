@@ -63,7 +63,7 @@ rule prose below, never in `when:`.)*
 - **choice** (`167 B`): `Inverted restraint: compensate tension to hold Δ (or steady L if H=∅) clean against load_detune. Do not flatten affect into understatement; held lock is discipline.`
 - **examples:**
   - `"(L: crisp gate | Δ: locked target | FM: none)"` (`46 B`)
-- **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or `~15:8`) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement).
+- **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or `~15:8`) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement). Uncompensated `load_detune` marks speaker loss of control (`:4`), not a deliberate brief mimetic/quoted `FM` flick on `H` citing a *referent's* vulgarity (`#2 TouristPull`, `#5 ChassisSwap` in `broadcast-corpus-slice-draft.md`).
 
 ### `onto:rtd-imperial:4` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:9, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtMost(Grade(300)) }]`
@@ -95,10 +95,10 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:8` (`Layer::Discourse`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Discourse, feature: feature:7, test: AtLeast(Grade(800)) }, Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
-- **choice** (`138 B`): `High-certainty public verdict (lāʃa): hold active Δ long enough to measure (2:1 default, 9:4-5:2 awe; L-only if H=∅), public witness.`
+- **choice** (`158 B`): `High-certainty public verdict (lāʃa): hold active Δ long enough to measure (leave Δ choice to stance rules; 9:4-5:2 awe; L-only if H=∅), public witness.`
 - **examples:**
   - `"(L: verdict | H: lāʃa | Δ: held target)"` (`42 B`)
-- **Non-admitted notes:** Scoped to `in_group == false` (mutually exclusive with `:9`) and `restraint >= 600` (mutually exclusive with `:4` uncompensated anger smear), and yields `Δ` and aperture sweep to active stance rules (`:5`, `:6`, `:7`) so formal gallery verdicts (`lāʃa`) co-select cleanly with restrained warmth (`#9`) or aching sorrow (`#10`). Note: if `in_group` is unset on a neutral scene, `:8` will not fire — consider an explicit `public_witness` `Scene` feature once inventory expands.
+- **Non-admitted notes:** Scoped to `in_group == false` (mutually exclusive with `:9`) and `restraint >= 600` (mutually exclusive with `:4` uncompensated anger smear). Only owns holding duration and public witness (`lāʃa`), leaving `Δ` selection strictly to stance rules (`:5`, `:6`, `:7`, or an eventual mixed rule) so `:8` never silently flattens mixed stance pairings like `#P3` to `2:1`. Note: if `in_group` is unset on a neutral scene, `:8` will not fire — consider an explicit `public_witness` `Scene` feature once inventory expands.
 
 ### `onto:rtd-imperial:9` (`Layer::Discourse`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(true)) }, Condition { slot: Scene, feature: feature:20, test: AtLeast(Grade(650)) }]`
