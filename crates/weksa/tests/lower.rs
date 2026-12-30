@@ -293,12 +293,20 @@ fn phones_orders_multiple_entities_and_refuses_all_if_one_fails() {
     let nibu_id = EntityId::parse("entity:nibu").unwrap();
     let brokkr_id = EntityId::parse("entity:brokkr").unwrap();
     let mut packet = proof_packet();
-    let first = packet.referents[0].clone();
-    let mut second = first.clone();
-    second.id = weksa::packet::NodeId::parse("n99").unwrap();
+    // Renumber nibu (referents[2] and predications[1].roles[0].filler) from n3 to n99,
+    // then push brokkr after it as n3. Referent order [nibu(n99), brokkr(n3)] disagrees with:
+    // - EntityId order (entity:brokkr < entity:nibu)
+    // - NodeId order (n3 < n99)
+    // - Entities.held order ([brokkr, nibu])
+    // - source IPA order ("ˈbɹɑkɚ" < "ˈnibu")
+    let n99 = weksa::packet::NodeId::parse("n99").unwrap();
+    let n3 = weksa::packet::NodeId::parse("n3").unwrap();
+    packet.referents[2].id = n99.clone();
+    packet.predications[1].roles[0].filler = n99;
+    let mut second = packet.referents[2].clone();
+    second.id = n3;
     second.entity = Some(brokkr_id.clone());
-    // Put brokkr (n99) ahead of nibu (smaller NodeId) so referent order disagrees with NodeId order.
-    packet.referents.insert(0, second);
+    packet.referents.push(second);
 
     let mut n = nibu(&[("en-US", &["Nibu"])]);
     n.forms[0].pronunciation = Some(ruled("ˈnibu", &[]));
@@ -315,9 +323,9 @@ fn phones_orders_multiple_entities_and_refuses_all_if_one_fails() {
         },
     };
     let mut e = Entities::default();
-    // Hold nibu before brokkr so referent order also disagrees with Entities.held order.
-    e.held.push(n.clone());
+    // Hold brokkr before nibu so referent order also disagrees with Entities.held order.
     e.held.push(b.clone());
+    e.held.push(n.clone());
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     let inventory_store = InventoryStore::open(&root.join("data/interlingua/inventory.cc")).unwrap();
     let entity_store = EntityStore::open(&root.join("data/entity/entity.cc")).unwrap();
@@ -350,62 +358,62 @@ fn phones_orders_multiple_entities_and_refuses_all_if_one_fails() {
 
     let lines = weksa::phones(&admitted, &e).unwrap();
     assert_eq!(lines.len(), 2);
-    assert_eq!(lines[0].source, "ˈbɹɑkɚ");
+    assert_eq!(lines[0].source, "ˈnibu");
     assert_eq!(
         lines[0]
             .phones
             .iter()
             .map(|p| (p.ipa.clone(), p.stress))
             .collect::<Vec<_>>(),
-        pairs(&[("b", N), ("ɹ", N), ("ɑ", P), ("k", N), ("ɚ", N)])
+        pairs(&[("n", N), ("i", P), ("b", N), ("u", N)])
     );
-    assert_eq!(lines[1].source, "ˈnibu");
+    assert_eq!(lines[1].source, "ˈbɹɑkɚ");
     assert_eq!(
         lines[1]
             .phones
             .iter()
             .map(|p| (p.ipa.clone(), p.stress))
             .collect::<Vec<_>>(),
-        pairs(&[("n", N), ("i", P), ("b", N), ("u", N)])
+        pairs(&[("b", N), ("ɹ", N), ("ɑ", P), ("k", N), ("ɚ", N)])
     );
 
-    // If the second referent (nibu) fails in any way, refuse the whole call.
-    let mut bad_unknown = n.clone();
-    bad_unknown.forms[0].pronunciation = Some(ruled("ˈniru", &[]));
+    // If the second referent (brokkr) fails in any way, refuse the whole call.
+    let mut bad_unknown = b.clone();
+    bad_unknown.forms[0].pronunciation = Some(ruled("ˈbɹɑru", &[]));
     let mut e_unknown = Entities::default();
-    e_unknown.held.push(b.clone());
     e_unknown.held.push(bad_unknown);
+    e_unknown.held.push(n.clone());
     assert_eq!(
         weksa::phones(&admitted, &e_unknown),
         Err(LowerError::UnknownPhone {
-            entity: nibu_id.clone(),
-            at: "ˈni".len(),
+            entity: brokkr_id.clone(),
+            at: "ˈbɹɑ".len(),
             text: "ru".into(),
         })
     );
 
-    let mut bad_missing = n.clone();
+    let mut bad_missing = b.clone();
     bad_missing.forms[0].pronunciation = None;
     let mut e_missing = Entities::default();
-    e_missing.held.push(b.clone());
     e_missing.held.push(bad_missing);
+    e_missing.held.push(n.clone());
     assert_eq!(
         weksa::phones(&admitted, &e_missing),
         Err(LowerError::NoPronunciation {
-            entity: nibu_id.clone(),
+            entity: brokkr_id.clone(),
         })
     );
 
-    let mut bad_stress = n;
-    bad_stress.forms[0].pronunciation = Some(ruled("nibuˈ", &[]));
+    let mut bad_stress = b;
+    bad_stress.forms[0].pronunciation = Some(ruled("bɹɑkɚˈ", &[]));
     let mut e_stress = Entities::default();
-    e_stress.held.push(b);
     e_stress.held.push(bad_stress);
+    e_stress.held.push(n);
     assert_eq!(
         weksa::phones(&admitted, &e_stress),
         Err(LowerError::DanglingStress {
-            entity: nibu_id,
-            at: "nibu".len(),
+            entity: brokkr_id,
+            at: "bɹɑkɚ".len(),
         })
     );
 }
