@@ -385,16 +385,20 @@ channels remain outside the scope of a bodiless text/audio renderer (see
 Section 6).
 
 **Piecemeal bimodal signing among fluent human speakers [E: unruled `#weksa` sketch, 2026-12-30]:**
-Quoted verbatim from `#weksa` (`@meta:gamecult.org`, confirmed with `fLv0YNPD8k-G5ryee0qAmXm1yYvUfGPA9WfTLlL9lw0`):
+Quoted verbatim from `#weksa` (`@meta:gamecult.org`, sketch/framing, not yet admitted as a typed `weksa-body` ruling; `fLv0YNPD8k-G5ryee0qAmXm1yYvUfGPA9WfTLlL9lw0` confirmed *"Oh, yes"* to adding this note):
 - `lAfATyY61d0Tp95E6o6R68RN8lXQH16bJvIUBP2dszI`: *"If you somehow grow up speaking single-voiced Senhara sūri but never heard a Talseri speak it, your mind would be blown and you'd be compelled to find ways to layer the voices properly, perhaps by learning the signed version, which is designed such that it can be incorporated into single voiced speech piecemeal, so I think most fluent people would learn some signs to simplify their grammar and improve the elegance of their pronunciation. It would be like being intimately familiar with Java, but only through JVM bytecode; as soon as you see the language written out, you'd immediately understand why you always felt like something was missing."*
 
-In sociolinguistic terms, this gives fluent humans a **piecemeal bimodal register**:
-the mouth holds the `L` core while the hands pick up simultaneous `H`-channel
-qualifiers or frame markers as needed, rather than requiring an all-or-nothing
-switch to full signing. Lifting an `H` stem such as `lāʃa` into gesture also
-removes awkward linear `Coda.Onset` junctions (such as `xūs-lāʃa`, rising `s.l`),
-making manual accompaniment a legible fluency cue distinguishing speakers who
-know the dual-channel shape from learners who only read flattened HTR.
+**[E→I design reading]:** In sociolinguistic terms, this gives fluent humans a
+**piecemeal bimodal register**: the mouth holds the `L` core while the hands
+pick up simultaneous `H`-channel qualifiers or witness markers as needed,
+avoiding linear `L || H` unfolding rather than requiring an all-or-nothing
+switch to full signing. (By contrast, `xūs-lāʃa` — rising `s.l` — is an
+intra-`L` A1 lexical noun compound meaning "excess-watcher" in
+`broadcast-corpus-slice-draft.md` `#2 TouristPull`, not `L` `xūs` meeting an
+`H` qualifier `lāʃa`; only lifting its `xūs` modifier out into gesture would
+dissolve that specific `s.l` junction.) Manual accompaniment becomes a legible
+fluency cue distinguishing speakers who know the dual-channel shape from
+learners who only read flattened HTR.
 
 **Catalog-manufactured foundry names in the human verbal dialect [E: unruled `#weksa` exchange, 2026-12-30]:**
 The four non-human foundry stamps in `GameCult/rtd-site:content/Lore/iron-and-ordnance.md`
@@ -722,6 +726,10 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   - `@nibu:gamecult.org` (peer-Mind counterpoint, not Operator canon):
     `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`,
     `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`.
+- **2026-12-30 piecemeal bimodal signing among fluent human speakers
+  (`@meta:gamecult.org`, `#weksa`, quoted verbatim in Section 2):**
+  `lAfATyY61d0Tp95E6o6R68RN8lXQH16bJvIUBP2dszI`,
+  `fLv0YNPD8k-G5ryee0qAmXm1yYvUfGPA9WfTLlL9lw0` (*"Oh, yes"*).
 - **2026-12-30 catalog-manufactured client-species foundries (`@meta:gamecult.org`,
   `#weksa`, quoted verbatim in Section 2):**
   `dPz_DBRW7XaH3-Vv1j540ilOlHDxVU0ILEhxhVKv3M0`,
