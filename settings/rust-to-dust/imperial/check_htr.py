@@ -10,6 +10,7 @@ import itertools
 import pathlib
 import re
 import sys
+import unicodedata
 
 HERE = pathlib.Path(__file__).resolve().parent
 CONSONANTS = set("tkʔsʃxhzʒnmlr")
@@ -17,6 +18,15 @@ CODAS = set("snlʔ")
 SHORT_V = set("aiue")
 LONG_MAP = {"ā": "a", "ī": "i", "ū": "u", "ē": "e"}
 VOWELS = SHORT_V | set(LONG_MAP)
+# Approved foundational minimal pairs permitted at length-stripped Levenshtein d==1.
+FOUNDATIONAL_D1_ALLOWLIST = {
+    frozenset(("tāl", "kāl")),
+    frozenset(("kēn", "sēn")),
+    frozenset(("sūri", "sēri")),
+}
+SPAN_SEP_RE = re.compile(r"\|\||/|;|\{[^}]*\}|\bvs\.|[()]")
+ZERO_LABEL_RE = re.compile(r"∅\[([^\]]*)\]")
+LOAN_RE = re.compile(r"\{([^}]*)\}")
 
 
 def strip_len(word: str) -> str:
@@ -36,10 +46,12 @@ def lev(a: str, b: str) -> int:
 
 
 def check_cvc_stem(stem: str) -> str | None:
-    """Validate (C)V(C) syllables with coda in {s, n, l, ʔ} and no clusters."""
+    """Validate NFC (C)V(C) syllables with coda in {s, n, l, ʔ}, no clusters, no VV hiatus."""
     i, n = 0, len(stem)
     if not n:
         return "empty stem"
+    if stem != unicodedata.normalize("NFC", stem):
+        return f"not NFC normalized: {stem!r}"
     while i < n:
         if stem[i] in CONSONANTS:
             i += 1
@@ -56,6 +68,8 @@ def check_cvc_stem(stem: str) -> str | None:
                 if stem[i] not in CODAS:
                     return f"illegal medial coda {stem[i]!r} in {stem!r}"
                 i += 1
+        elif i < n and stem[i] in VOWELS:
+            return f"vowel hiatus {stem[i - 1]}{stem[i]} at index {i} in {stem!r}"
     return None
 
 
@@ -116,16 +130,28 @@ def parse_compounds(slice_md: str) -> tuple[list[str], set[str]]:
     return list(dict.fromkeys(required)), optional
 
 
+def _is_md_separator(line: str) -> bool:
+    cols = [c.strip() for c in line.strip().strip("|").split("|")]
+    return bool(cols) and all(re.fullmatch(r":?-{3,}:?", c) for c in cols)
+
+
 def parse_surface_rows(slice_md: str) -> list[tuple[str, str]]:
     rows = []
     in_sec = False
+    seen_header = False
     for line in slice_md.splitlines():
         if line.startswith("## Assembled Draft HTR Surface Bundles"):
             in_sec = True
+            seen_header = False
             continue
-        if in_sec and line.startswith("**Surface-audit notes"):
+        if in_sec and (line.startswith("**Surface-audit notes") or line.startswith("## ")):
             break
-        if in_sec and re.match(r"^\|\s*\d+[ab]?\s*\|", line):
+        if in_sec and line.startswith("|"):
+            if _is_md_separator(line):
+                seen_header = True
+                continue
+            if not seen_header:
+                continue
             cols = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
             if len(cols) >= 4:
                 surf = cols[3].strip("`").replace(r"\|", "|")
@@ -133,14 +159,48 @@ def parse_surface_rows(slice_md: str) -> list[tuple[str, str]]:
     return rows
 
 
-def extract_htr_tokens(surface: str) -> list[str]:
-    # Preserve explicit grammatical zero label ∅[nūl] before stripping annotations.
-    s = surface.replace("∅[nūl]", " nūl ")
-    s = re.sub(r"\{[^}]*\}", " ", s)
-    s = re.sub(r"\[[^\]]*\]", " ", s)
-    s = s.replace("∅", " ").replace("¬", " ").replace("||", " ").replace(";", " ")
-    s = s.replace("(", " ").replace(")", " ").replace("/", " ").replace("vs.", " ")
-    return [t for t in s.split() if t]
+def extract_htr_spans(row_id: str, surface: str) -> tuple[list[list[str]], list[str]]:
+    """Split a surface line into contiguous fluent HTR spans and validate markers."""
+    errs: list[str] = []
+    if surface != unicodedata.normalize("NFC", surface):
+        errs.append(f"row #{row_id}: surface is not NFC normalized")
+
+    # Inspect {...} loans (reject empty/whitespace loans or stray braces).
+    for m in LOAN_RE.finditer(surface):
+        loan = m.group(1).strip()
+        if not loan:
+            errs.append(f"row #{row_id}: empty loan frame {{}}")
+        if "{" in loan or "}" in loan:
+            errs.append(f"row #{row_id}: nested/malformed loan frame {{{m.group(1)}}}")
+
+    # Parse ∅[<stem>] generically into <stem> before checking for unknown [...] brackets.
+    def _replace_zero(m: re.Match[str]) -> str:
+        inner = m.group(1).strip()
+        if not inner:
+            errs.append(f"row #{row_id}: empty grammatical zero label ∅[]")
+            return " "
+        return f" {inner} "
+
+    cleaned = ZERO_LABEL_RE.sub(_replace_zero, surface)
+
+    # Reject any remaining [...] brackets (including [UNCOINED...] and unknown annotations).
+    for m in re.finditer(r"\[[^\]]*\]", cleaned):
+        errs.append(f"row #{row_id}: disallowed/unknown bracket {m.group(0)!r}")
+    cleaned = re.sub(r"\[[^\]]*\]", " ", cleaned)
+
+    # Check for unbalanced brackets/braces or bare ∅ after valid marker extraction.
+    check_no_loans = LOAN_RE.sub(" ", cleaned)
+    for bad in ("[", "]", "{", "}", "∅"):
+        if bad in check_no_loans:
+            errs.append(f"row #{row_id}: stray marker {bad!r} in surface {surface!r}")
+
+    spans: list[list[str]] = []
+    for raw_span in SPAN_SEP_RE.split(cleaned):
+        span = raw_span.replace("¬", " ").replace("∅", " ")
+        toks = [t for t in span.split() if t]
+        if toks:
+            spans.append(toks)
+    return spans, errs
 
 
 def main() -> int:
@@ -155,11 +215,38 @@ def main() -> int:
 
     errors: list[str] = []
 
+    # 0. Non-empty parser guards and source NFC check
+    if lang_md != unicodedata.normalize("NFC", lang_md):
+        errors.append("language-design.md is not NFC normalized")
+    if slice_md != unicodedata.normalize("NFC", slice_md):
+        errors.append("broadcast-corpus-slice-draft.md is not NFC normalized")
+    if not found:
+        errors.append("parser: found 0 foundational roots in language-design.md")
+    if not draft:
+        errors.append("parser: found 0 draft_v2 stems in broadcast-corpus-slice-draft.md")
+    if not compounds:
+        errors.append("parser: found 0 A1/A2 compounds in broadcast-corpus-slice-draft.md")
+    if not rows:
+        errors.append("parser: found 0 surface rows in broadcast-corpus-slice-draft.md")
+
     # 1. Syllable & phonotactics check on all stems
     for s in all_stems:
         err = check_cvc_stem(s)
         if err:
             errors.append(f"phonotactics: {s}: {err}")
+
+    # 1b. Validate A1/A2 compound constituents against all_stems and phonotactics
+    all_stems_set = set(all_stems)
+    for comp in list(compounds) + sorted(optional_compounds):
+        parts = comp.split("-")
+        if len(parts) < 2:
+            errors.append(f"compound format: {comp!r} has fewer than 2 parts")
+        for part in parts:
+            if part not in all_stems_set:
+                errors.append(f"compound constituent {part!r} in {comp!r} not in stem inventory")
+            err = check_cvc_stem(part)
+            if err:
+                errors.append(f"compound constituent phonotactics: {comp}:{part}: {err}")
 
     # 2. Consonant coverage
     used_c = {ch for s in all_stems for ch in s if ch in CONSONANTS}
@@ -171,8 +258,14 @@ def main() -> int:
     d1_pairs = []
     anchors = ["sēnhāra", "sūri", "tālsēri"]
     for a, b in itertools.combinations(all_stems, 2):
-        if lev(strip_len(a), strip_len(b)) <= 1:
+        dist = lev(strip_len(a), strip_len(b))
+        if dist == 0:
+            errors.append(f"d==0 collision (identical length-stripped form): {a} ~ {b}")
             d1_pairs.append((a, b))
+        elif dist <= 1:
+            d1_pairs.append((a, b))
+            if frozenset((a, b)) not in FOUNDATIONAL_D1_ALLOWLIST:
+                errors.append(f"non-foundational d<=1 collision: {a} ~ {b}")
     for s in draft:
         for anc in anchors:
             if anc != s and lev(strip_len(s), strip_len(anc)) <= 1:
@@ -186,24 +279,27 @@ def main() -> int:
             gem_counts[k] = gem_counts.get(k, 0) + 1
 
     # 5. Corpus coverage & surface token audit
-    known = set(all_stems) | set(compounds) | optional_compounds
+    known = all_stems_set | set(compounds) | optional_compounds
     used_tokens: set[str] = set()
     used_compounds: set[str] = set()
     interword_gems: list[tuple[str, str, str, str]] = []
     for row_id, surf in rows:
-        toks = extract_htr_tokens(surf)
-        for t in toks:
-            if t not in known:
-                errors.append(f"row #{row_id}: unknown HTR token {t!r}")
-            used_tokens.add(t)
-            if t in compounds:
-                used_compounds.add(t)
-                for part in t.split("-"):
-                    used_tokens.add(part)
-        # Adjacent tokens across the whole utterance (flagging C1.C1 contacts)
-        for prev, nxt in zip(toks, toks[1:]):
-            if prev[-1] in CODAS and prev[-1] == nxt[0]:
-                interword_gems.append((row_id, f"{prev[-1]}.{nxt[0]}", prev, nxt))
+        spans, span_errs = extract_htr_spans(row_id, surf)
+        errors.extend(span_errs)
+        for toks in spans:
+            for t in toks:
+                if t not in known:
+                    errors.append(f"row #{row_id}: unknown HTR token {t!r}")
+                used_tokens.add(t)
+                if t in compounds or t in optional_compounds:
+                    if t in compounds:
+                        used_compounds.add(t)
+                    for part in t.split("-"):
+                        used_tokens.add(part)
+            # Adjacent tokens within each contiguous fluent span (flagging C1.C1 contacts)
+            for prev, nxt in zip(toks, toks[1:]):
+                if prev[-1] in CODAS and prev[-1] == nxt[0]:
+                    interword_gems.append((row_id, f"{prev[-1]}.{nxt[0]}", prev, nxt))
 
     unused_found = [s for s in found if s not in used_tokens]
     unused_draft = [s for s in draft if s not in used_tokens]
