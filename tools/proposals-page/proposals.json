@@ -50,7 +50,7 @@
         "The four readings of a norm-break (devout, heretical, path-true, gauche) and the path-fit test that picks among them are Weksa's generalisation of Meta's examples.",
         "Native terms as several context-tagged readings with the chosen gloss recorded separately is Weksa's modelling of Meta's Dao De Jing analogy."
       ],
-      "stance": "Weksa is fairly confident the old example was inconsistent with the ruling and that shame/honour is the wrong frame. The concept now carries the Senhara sūri root hāra (Dao, trodden way). The main open question is how a restrained panel host holding both affection and contempt reads and sounds (dao-ontology.md §5).",
+      "stance": "Weksa is fairly confident the old example was inconsistent with the ruling and that shame/honour is the wrong frame. The morpheme hāra (Dao, trodden way) is anchored inside the approved names Senhara and Senhara sūri, while standalone confirmation of hāra for Dao and its native physical sound remain draft / open (dao-ontology.md §6). The main open question is how a restrained panel host holding both affection and contempt reads and sounds (dao-ontology.md §5).",
       "forks": [
         "When a Talseri host feels both affection (moved by sincerity) and contempt (superior polish) under high restraint, does warm admiration lead or cool condescension?",
         "Is 'path-true' versus 'gauche' the right split, or is fit a matter of degree?",
@@ -98,10 +98,10 @@
       ],
       "invention": [
         "Specific interval ratios and timbres (such as 3:2, 2:1, and slow shimmer vs. semitone-off-octave ache-rub) are draft hypotheses awaiting AquaSynth audition.",
-        "The 12 quarantined draft_v2 stems, 13 A1/A2 broadcast compounds, and 10 ontology-draft.md selector rules are drafts pending ruling and Rust admission.",
+        "The 12 quarantined draft_v2 stems, 13 A1/A2 broadcast compounds, 3 panel A1/A2 compounds, and 10 ontology-draft.md selector rules are drafts pending ruling and Rust admission.",
         "All 26 current stems fall into heavy-initial trochee templates (17 CV̄.CV + 9 CV̄C), so vowel length currently acts as a prosodic cue rather than lexical contrast."
       ],
-      "stance": "The naming layer and dual-channel grammar split are now solid and reflected in rtd-site Lore. The remaining forks are narrow: settling the mixed affection+contempt panel pairing, deciding whether new roots keep the heavy-initial trochee template, and auditioning the Δ ratios in AquaSynth.",
+      "stance": "The naming layer (reflected in rtd-site Lore) and the dual-channel grammar split are now ruled. The remaining forks are narrow: settling the mixed affection+contempt panel pairing, deciding whether new roots keep the heavy-initial trochee template, and auditioning the Δ ratios in AquaSynth.",
       "forks": [
         "In the panel-show rant pivot (affection + contempt under high restraint), does warm admiration lead or cool condescension?",
         "Before coining new roots like 'sing' for the pub ending beat, keep the CV̄.CV / CV̄C trochee template or open short-initial stems?",
@@ -114,12 +114,12 @@
       "repo": "Weksa",
       "pr": 5,
       "url": "https://eureka.gamecult.org/forge/GameCult/Weksa/pulls/5",
-      "status": "merged 2026-11-04 (questions below remain open)",
+      "status": "merged 2026-11-04 (open questions tracked in weksa-9 and zyphos-2 above)",
       "owner": "Deru (setting owner)",
-      "what": "A table of Sa'ueia word-pieces, a checker that joins them and flags rule breaks, and a written sound proposal. This is merged work; its open questions are still unanswered and the names proposal above depends on them.",
+      "what": "A table of Sa'ueia word-pieces, a checker that joins them and flags rule breaks, and a written sound proposal. This is merged work; its open questions remain tracked in weksa-9 and zyphos-2 above and the names proposal depends on them.",
       "evidence": [
         "Every table entry says whether it is Deru's word or a Weksa placeholder.",
-        "The checker has 15 tests."
+        "The checker has 33 tests (updated since PR #5)."
       ],
       "invention": [
         "The sound section is a proposal for Deru to cut.",
