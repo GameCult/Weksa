@@ -150,6 +150,20 @@ imperial media misreads as noise), and `tūru` (unfolded/single-tract speaker,
 client species, or human contender — read respectfully with `kēn`/`sīra` or
 patronizingly with `mēla`).
 
+**Worked gloss-choice split (from current draft slices, `[I]`):** until
+`data/daodejing/` adds an item containing *Dao* (see `docs/targets/dao-de-jing-test-bed.md`,
+"What the scorer cannot see"), these three pairs show how one term keeps distinct
+`chosen_gloss` rows without collapsing its native readings:
+
+| Term | Reading context (source line) | `en-US` `chosen_gloss` | Why it is a choice, not the meaning |
+|---|---|---|---|
+| `kāl` | voluntarily chosen asymmetry on `H` ([broadcast #13a](broadcast-corpus-slice-draft.md), `kāl-kēn`) | "constrained-duel" | Pairs constraint with `kēn` (mastery from nothing); keeps discipline separate from mere rulebook. |
+| `kāl` | externally imposed ring limit ([broadcast #13a](broadcast-corpus-slice-draft.md), `lāʃa-kāl`) | "decreed-limit" | Same root under `lāʃa` (public decree); English splits "chosen handicap" vs. "decree", while Senhara sūri holds both in one stem. |
+| `mēla` | broadcast absorbed into studio admiration ([panel #P3](panel-and-pub-corpus-slice-draft.md)) | "spectacle" | Carries mixed admiration and contempt (`3:2` ↔ off-`2:1` ache); HTR drops the alternation. |
+| `mēla` | live broadcast muted without judgment ([pub #E1](panel-and-pub-corpus-slice-draft.md), `tāl-mēla`) | "still-spectacle" (context: turning down the TV) | Zero contempt toward `mēla`; lowering the volume only makes room for `rūn`. |
+| `tūru` | guest introduced live ([panel #P1](panel-and-pub-corpus-slice-draft.md)) | "single-tract guest" | Names vocal morphology (`tūru` vs. twin-syrinx `sūri`), not outsider rank. |
+| `tūru` | outmatched duel target ([broadcast #13a](broadcast-corpus-slice-draft.md)) | "single-tract" (contrasted with `kāl sēn`) | Same morphology contrast, tilted by arena framing against an imperial sanction. |
+
 ## 4. What This Gives The Lowerer (Selector And Reader Contract)
 
 [I] Nothing new in the packet (`rtd-imperial-aesthetic-reading-to-ontology`): the packet carries neutral facts plus `stance`, never *devout*, *heretical*, *path-true*, or *gauche*. This keeps the lowerer from English-to-alien substitution: no English word is a key.
