@@ -46,7 +46,8 @@ rule prose below, never in `when:`.)*
 - **when:** `[]`
 - **choice** (`175 B`): `Carry predication on L, modifiers and standing on H, stance and path-fit on Δ (f_high/f_low; omit if H=∅), and framing on shared aperture. Mark absent H as ∅ (opening=0).`
 - **examples:**
-  - `"(L: act | H: ∅ | Δ: 2:1 | aperture: open)"` (`44 B`)
+  - `"(L: act | H: mod | Δ: 2:1 | aperture: open)"` (`44 B`)
+  - `"(L: act | H: ∅ | aperture: open)"` (`34 B`)
 - **Non-admitted notes:** Encodes `weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `high-imperial-voice-split`. Unmarked baseline sketch `[I]`: `(L, H, Δ=2:1, aperture=open)`. r2 clarifies that `Δ = f_high / f_low` is omitted when `H = ∅` (`rūn` / `nūl`), since a single voice carries no interval ratio.
 
 ### `onto:rtd-imperial:2` (`Layer::Discourse`, `inventory_rev: 3`)
@@ -73,28 +74,28 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:5` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:16, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(500)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
-- **choice** (`136 B`): `Restrained warmth leans Δ to 3:2 or 4:3 (or warm steady L if H=∅) with earnest grit (sīra or kēn). Avoid soft hedging or pet names.`
+- **choice** (`133 B`): `Restrained warmth leans Δ to 3:2 or 4:3 (or warm steady L if H=∅); optional grit (sīra or kēn). Avoid soft hedging or pet names.`
 - **examples:**
   - `"(L: steady | H: sīra + kēn | Δ: 3:2)"` (`39 B`)
-- **Non-admitted notes:** Excludes `contempt >= 600` (`AtMostOrUnset(599)`) so it never collides with `:7`. r2 adds the `H = ∅` fallback so `:5` co-selects cleanly with `:9` (`rūn` intimate speech, e.g., `#E1` in `panel-and-pub-corpus-slice-draft.md`). For the mixed `affection >= 600 && contempt >= 600 && restraint >= 600` panel-host pairing (`rtd-imperial-inverted-restraint`), see Deliberately Omitted & Open Gaps below (`dao-ontology.md` §5 leaves `contempt + affection` unsettled). Ratio values `[I]`.
+- **Non-admitted notes:** Excludes `contempt >= 600` (`AtMostOrUnset(599)`) so it never collides with `:7`. r2 adds the `H = ∅` fallback so `:5` co-selects cleanly with `:9` (`rūn` intimate speech) and makes `sīra`/`kēn` grit optional so polished studio warmth is not forced into scrap-iron register. For the mixed `affection >= 600 && contempt >= 600 && restraint >= 600` panel-host pairing (`rtd-imperial-inverted-restraint`), see Deliberately Omitted & Open Gaps below (`dao-ontology.md` §5 leaves `contempt + affection` unsettled). Ratio values `[I]`.
 
 ### `onto:rtd-imperial:6` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
-- **choice** (`159 B`): `Restrained sorrow holds both voices motionless at high Q with zero aperture sweep and Δ a slow beat off 2:1 (~15:8 or 17:8), no FM roughness: the ache (tāl).`
+- **choice** (`131 B`): `Restrained sorrow holds steady high-Q, zero aperture sweep, no FM roughness: the ache (tāl), Δ ~15:8/17:8 (or steady L if H=∅).`
 - **examples:**
   - `"(L: steady high-Q | H: tāl | Δ: ~15:8)"` (`40 B`)
 - **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Excludes `affection >= 600` and `contempt >= 600` (`AtMostOrUnset(599)`, 4 conditions total) so `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology`. Ratio values `[I]`.
 
 ### `onto:rtd-imperial:7` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:15, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }]`
-- **choice** (`147 B`): `Restrained contempt holds zero heat: dry 2:1 lock and crisp kāl cutoff on L. Frame the breach as absent finish (sēn) or limit (kāl), not insult.`
+- **choice** (`130 B`): `Restrained contempt holds zero heat: dry 2:1 lock (or steady L if H=∅), crisp kāl cut on L. Frame as absent sēn or limit kāl.`
 - **examples:**
   - `"(L: kāl cut | H: sēn absent | Δ: 2:1)"` (`40 B`)
 - **Non-admitted notes:** Excludes `affection >= 600` (`AtMostOrUnset(599)`) so it never collides with `:5`.
 
 ### `onto:rtd-imperial:8` (`Layer::Discourse`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Discourse, feature: feature:7, test: AtLeast(Grade(800)) }, Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
-- **choice** (`152 B`): `High-certainty public verdict (lāʃa): hold the active stance interval long enough to measure (2:1 default, 9:4-5:2 for awe), framed as public witness.`
+- **choice** (`138 B`): `High-certainty public verdict (lāʃa): hold active Δ long enough to measure (2:1 default, 9:4-5:2 awe; L-only if H=∅), public witness.`
 - **examples:**
   - `"(L: verdict | H: lāʃa | Δ: held target)"` (`42 B`)
 - **Non-admitted notes:** Scoped to `in_group == false` (mutually exclusive with `:9`) and `restraint >= 600` (mutually exclusive with `:4` uncompensated anger smear), and yields `Δ` and aperture sweep to active stance rules (`:5`, `:6`, `:7`) so formal gallery verdicts (`lāʃa`) co-select cleanly with restrained warmth (`#9`) or aching sorrow (`#10`). Note: if `in_group` is unset on a neutral scene, `:8` will not fire — consider an explicit `public_witness` `Scene` feature once inventory expands.

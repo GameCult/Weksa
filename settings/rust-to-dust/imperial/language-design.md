@@ -696,7 +696,7 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    identical-boundary pairs across the 26-stem set) is drafted in Section 2 as
    held `[C₁ː]` (`[I]`, no degemination/epenthesis). The remaining gate before
    lexical promotion is AquaSynth audition. The first 10 target-projection
-   ontology seed entries (r1, pending live store admission behind
+   ontology seed entries (r2, pending live store admission behind
    `weksa-lowering:ruling:conlang-start-answer`) are staged in
    [`ontology-draft.md`](ontology-draft.md).
 2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
