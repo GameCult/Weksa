@@ -367,6 +367,19 @@ introduce genuine short-initial contrast.
   (Note: `Senhara` itself adds one further falling `n.h` join outside the
   compound tables.) Unsmoothed flat/rising joins stay legible markers of
   citation HTR rather than casual human assimilation.
+- **Consonant positional asymmetry (`C1` vs. medial `C2` vs. coda, `26`
+  stems):** Across the `13` inventory consonants (`h, k, l, m, n, r, s, t, x,
+  z, ʃ, ʒ, ʔ`), initial `C1` (`k:4`, `s:4`, `t:4`, `h:2`, `l:2`, `n:2`, `r:2`,
+  `x:2`, `ʒ:2`, `m:1`, `z:1`) has zero `ʃ` or `ʔ`. Medial `C2` in the `17`
+  `CV̄.CV` stems has zero `h, k, t, x, z, ʒ` and leans heavily on `r` (`7/17`,
+  `41.2%`: `hāra`, `sūri`, `sēri`, `sīra`, `tūru`, `lūra`, `ʒēru`) and sonorants
+  overall (`r, l, m, n` = `11/17`, `64.7%`), alongside `ʃ:3` (`lāʃa`, `tēʃi`,
+  `kūʃa`), `ʔ:2` (`nēʔu`, `tāʔi`), `l:2` (`mēla`, `zāla`), `m:1` (`ʒūmi`),
+  `n:1` (`rēna`), and `s:1` (`hēsu`). No stem repeats its onset consonant
+  (`C1 ≠ C2`/coda in `26/26`). The pattern reads like unplanned intervocalic
+  lenition/debuccalization (oral stops `k, t` `8× C1`, `0×` medial/coda; `ʔ, ʃ`
+  strictly non-initial); decide consciously whether to preserve it as a
+  phonotactic rule before coining new disyllabic stems.
 
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
