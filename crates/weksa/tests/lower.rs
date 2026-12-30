@@ -252,6 +252,10 @@ fn a_phone_the_inventory_lacks_is_refused_with_where_and_never_guessed() {
         ("ˈniːbu", "ˈni".len(), "ːbu"),
         ("ˈnibu.", "ˈnibu".len(), "."),
         ("ˈni bu", "ˈni".len(), " bu"),
+        // en-US.phones.tsv holds ASCII 'g' (U+0067) and turned 'ɹ' (U+0279),
+        // not IPA 'ɡ' (U+0261) or ASCII 'r' (U+0072).
+        ("ˈniɡu", "ˈni".len(), "ɡu"),
+        ("ˈniru", "ˈni".len(), "ru"),
     ] {
         assert_eq!(
             phones_of(ipa),
@@ -259,6 +263,103 @@ fn a_phone_the_inventory_lacks_is_refused_with_where_and_never_guessed() {
             "{ipa}"
         );
     }
+}
+
+#[test]
+fn empty_ipa_and_inventory_g_and_r_codepoints_are_pinned() {
+    use Stress::{None as N, Primary as P};
+    assert_eq!(seg(""), pairs(&[]));
+    let empty = phones_of("").unwrap();
+    assert_eq!(empty.len(), 1);
+    assert!(empty[0].phones.is_empty());
+    assert_eq!(seg("ˈgɹu"), pairs(&[("g", N), ("ɹ", N), ("u", P)]));
+}
+
+#[test]
+fn phones_orders_multiple_entities_and_refuses_all_if_one_fails() {
+    use Stress::{None as N, Primary as P};
+    let brokkr_id = EntityId::parse("entity:brokkr").unwrap();
+    let mut packet = proof_packet();
+    let first = packet.referents[0].clone();
+    let mut second = first.clone();
+    second.id = weksa::packet::NodeId::parse("n99").unwrap();
+    second.entity = Some(brokkr_id.clone());
+    packet.referents.push(second);
+
+    let mut n = nibu(&[("en-US", &["Nibu"])]);
+    n.forms[0].pronunciation = Some(ruled("ˈnibu", &[]));
+    let b = Entity {
+        id: brokkr_id.clone(),
+        forms: vec![LanguageForms {
+            language: "en-US".into(),
+            forms: vec!["Brokkr".into()],
+            pronunciation: Some(ruled("ˈbɹɑkɚ", &[])),
+        }],
+        origin: EntityOrigin::Cast {
+            persona: "brokkr".into(),
+            fixture: "f.yaml".into(),
+        },
+    };
+    let mut e = Entities::default();
+    e.held.push(b.clone());
+    e.held.push(n.clone());
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+    let inventory_store = InventoryStore::open(&root.join("data/interlingua/inventory.cc")).unwrap();
+    let entity_store = EntityStore::open(&root.join("data/entity/entity.cc")).unwrap();
+    let tmp = tempfile::tempdir().unwrap();
+    let mut corpus = CorpusStore::open(&tmp.path().join("c.cc")).unwrap();
+    let mut item = common::item_in(
+        "item:pair:1",
+        "Nibu and Brokkr meet.",
+        &common::group_in_bucket(10),
+        common::cast(),
+    );
+    item.names = vec![
+        weksa::corpus::NameSpan {
+            entity: EntityId::parse("entity:nibu").unwrap(),
+            start: 0,
+            end: 4,
+        },
+        weksa::corpus::NameSpan {
+            entity: brokkr_id.clone(),
+            start: 9,
+            end: 15,
+        },
+    ];
+    corpus.add(item, &entity_store).unwrap();
+    packet.provenance.corpus_item = weksa::corpus::CorpusItemId::parse("item:pair:1").unwrap();
+    let admitted = PacketStore::open(&tmp.path().join("p.cc"))
+        .unwrap()
+        .admit(packet, &inventory_store, &corpus, &entity_store)
+        .unwrap();
+
+    let lines = weksa::phones(&admitted, &e).unwrap();
+    assert_eq!(lines.len(), 2);
+    assert_eq!(lines[0].source, "ˈnibu");
+    assert_eq!(lines[1].source, "ˈbɹɑkɚ");
+    assert_eq!(
+        lines[1]
+            .phones
+            .iter()
+            .map(|p| (p.ipa.clone(), p.stress))
+            .collect::<Vec<_>>(),
+        pairs(&[("b", N), ("ɹ", N), ("ɑ", P), ("k", N), ("ɚ", N)])
+    );
+
+    // If the second entity carries an unlisted phone (ASCII 'r'), refuse the whole call.
+    let mut bad = b;
+    bad.forms[0].pronunciation = Some(ruled("ˈbrɑkɚ", &[]));
+    let mut e_bad = Entities::default();
+    e_bad.held.push(n);
+    e_bad.held.push(bad);
+    assert_eq!(
+        weksa::phones(&admitted, &e_bad),
+        Err(LowerError::UnknownPhone {
+            entity: brokkr_id,
+            at: "ˈb".len(),
+            text: "rɑkɚ".into(),
+        })
+    );
 }
 
 #[test]
