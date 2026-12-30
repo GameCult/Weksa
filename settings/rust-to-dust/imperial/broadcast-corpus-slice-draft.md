@@ -231,7 +231,7 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 
 ## Assembled Draft HTR Surface Bundles (r4 `[I]` — 13/13 Utterances, Zero Uncoined Slots)
 
-Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadcast lines above so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order). Clause boundaries use `;`, explicit `high=∅` (`opening=0`) uses `∅[nūl]`, negation/withheld contrast uses `¬`, and `L` clarity/evidentiality is carried explicitly on the surface (`[direct: steady L]` default vs. `[inferred: breathy L]`).
+Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadcast lines above so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order). Clause boundaries use `;`, explicit `high=∅` (`opening=0`) uses `∅[nūl]`, absence/withholding uses `¬`, two-party opposition uses `vs.`, and `L` clarity/evidentiality is carried explicitly on the surface (`[direct: steady L]` default vs. `[inferred: breathy L]`).
 
 | # | Utterance | `L` clarity / aperture `[I]` | Draft HTR surface (`L carrier \|\| H qualification`) `[I]` | `Δ` target `[I]` | Morpheme gloss |
 |---|---|---|---|---|---|
@@ -244,20 +244,20 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
 | 7 | `Overheat` | `[direct: steady L]` | `{who} hēsu kāl-hēsu lāʃa \|\| tāl; ¬rūn` | `~15:8` | {who} glow heat-limit witness \|\| stillness; withheld living-practice |
 | 8 | `Elimination` (spectator) | `[direct: steady high-Q L]` | `{killer} sēn-kāl kāl-mēla {victim} \|\| sēn sēri` | `2:1` | {killer} keep-limit limit-line {victim} \|\| finish filigree |
 | 9 | `Elimination` (contender) | `[inferred: breathy L]` | `{killer} kūʃa {victim} lāʃa \|\| kēn hāra` | `3:2` | {killer} cast-out {victim} witness *(inferred)* \|\| mastery Way |
-| 10 | `Victory` | `[direct: steady high-Q L]` | `{who} rēna ({zāla} / ʒūmi) mēla lāʃa \|\| hāra; tāl` | `~15:8 → 2:1` | {who} endure (ring / dust) spectacle witness \|\| Way; stillness |
+| 10 | `Victory` | `[direct: steady high-Q L]` | `{who} rēna (zāla / ʒūmi) mēla lāʃa \|\| hāra; tāl` | `~15:8 → 2:1` | {who} endure (ring / dust) spectacle witness \|\| Way; stillness |
 | 11a | `ConsumableApply` (Patch) | `[direct: steady L]` | `{who} rūn-kīʔ lāʃa \|\| rūn; sīra` | `3:2` | {who} field-mend witness \|\| practice; crude-alive |
-| 11b | `ConsumableApply` (Nanokit) | `[direct: steady L]` | `{who} rūn-kīʔ tāl-hēsu lāʃa \|\| rūn; sēri` | `3:2` (`~15:8` if interrupted) | {who} field-mend heat-stillness witness \|\| practice; filigree |
+| 11b | `ConsumableApply` (Nanokit) | `[direct: steady L]` | `{who} rūn tāl-hēsu lāʃa \|\| rūn; sēri` | `3:2` (`~15:8` if interrupted) | {who} restore heat-stillness witness \|\| practice; filigree |
 | 12 | `PatronSponsorship` | `[direct: steady L]` | `tāl-lāʃa lūra {items} {who} lāʃa \|\| sēri; kēn; tāl` | `~15:8 (+FM)` | stillness-watcher drop {items} {who} witness \|\| filigree; mastery; stillness |
-| 13a | `ImperialSanction` | `[direct: steady high-Q L]` | `lāʃa-kāl {actor} kāl-kēn {target} lāʃa \|\| kāl sēn; ¬tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} witness \|\| constraint finish; vs. single-tract |
+| 13a | `ImperialSanction` | `[direct: steady high-Q L]` | `lāʃa-kāl {actor} kāl-kēn {target} lāʃa \|\| kāl sēn vs. tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} witness \|\| constraint finish vs. single-tract |
 | 13b | `ContestedDrop` | `[direct: steady high-Q L]` | `lāʃa-kāl lūra-mēla {target} lāʃa \|\| rūn; mēla` | `2:1` | decreed-limit drop-wave {target} witness \|\| living-practice; spectacle |
 
 **Surface-audit notes (verified by script over the 15 rows above):**
 - **Lexical coverage:** `13/14` foundational roots used (only `sūri` is unattested inside the broadcast lines, as it names the language itself); `12/12` `draft_v2` stems used with zero orphans.
 - **Compound distribution & `Coda.Onset` junctions:** All 13 `A1`/`A2` compounds appear in the assembled lines:
   - **Held geminate (`C₁.C₁ → [C₁ː]`):** `tāl-lāʃa` (`l.l` ×2, utterances #4 and #12; `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`).
-  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ` ×2, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
+  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
   - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
   - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
-  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`) and `xūs sīra` (`s.s`, `#5`, if unpaused across the `;` boundary) — note that linear word order is schematic only; if realized adjacently in fluent HTR, they follow the same held-continuant edge behavior.
+  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`), `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`), and `xūs sīra` (`s.s`, `#5`, if unpaused across the `;` boundary) — note that linear word order is schematic only; if realized adjacently in fluent HTR, they follow the same held-continuant edge behavior.
 - **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
 - **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`[inferred: breathy L]`, `Δ = 3:2` steady fifth).
