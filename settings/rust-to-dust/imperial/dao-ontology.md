@@ -140,12 +140,15 @@ still untested there) compare lowerings of one term.
 [I] Beyond `Dao`/`hāra`, the same context-tagged split already applies to six
 other foundational seeds owned in [language-design.md](language-design.md) §5
 (no full lexicon copy kept here): `tāl` (unshaken stillness vs. end-of-history
-comfort ache), `kāl` (chosen constraint vs. enforced handicap duel in `#13a`),
-`nūl` (bare `high = ∅` split by timbre into *path-true bare*, *heretical*, or
-*gauche*), `mēla` (admired public spectacle vs. room background turned down
-without contempt in `#E1`), `rūn` (unperformed living practice vs. what imperial
-media misreads as noise), and `tūru` (single-tract human/client speech read
-respectfully with `kēn`/`sīra` or patronizingly with `mēla`).
+comfort ache), `kāl` (chosen constraint vs. enforced handicap duel in
+[broadcast #13a](broadcast-corpus-slice-draft.md)), `nūl` (bare `high = ∅`
+split by timbre into *path-true bare*, *heretical*, or *gauche*), `mēla`
+(public spectacle staged for an audience vs. notoriety easily folded back into
+imperial media; lowered without contempt in [pub #E1](panel-and-pub-corpus-slice-draft.md)
+via the compound `tāl-mēla`), `rūn` (unperformed living practice vs. what
+imperial media misreads as noise), and `tūru` (unfolded/single-tract speaker,
+client species, or human contender — read respectfully with `kēn`/`sīra` or
+patronizingly with `mēla`).
 
 ## 4. What This Gives The Lowerer (Selector And Reader Contract)
 
