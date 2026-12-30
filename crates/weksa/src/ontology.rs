@@ -1,7 +1,7 @@
 //! The language ontology: per target language, the choices its culture makes
 //! about word, grammar, discourse, sound and script for a speaker in a stance
 //! (ruling `persona-drives-ontology`). An entry says when it applies (feature
-//! conditions over the lowering view's stance, discourse, scene relation and speaker) and what it
+//! conditions over the lowering view's stance, discourse and scene relation) and what it
 //! chooses. `select` is the only reader that decides which entries a lowering
 //! prompt carries, and it runs only inside `Prompt::lower`;
 //! `OntologyStore::admit` is the only writer. Entries are immutable.
