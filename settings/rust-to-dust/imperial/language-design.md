@@ -234,7 +234,10 @@ native realization must respect (and can use as grammar):
      `stiffness / mass`** between the high and low labia (plus longer bronchial
      and tracheal paths and lower stiffness/mass to place the resting octave in
      a rich band, e.g., ~180 Hz / 360 Hz or ~220 Hz / 440 Hz, rather than bird
-     treble). Under AquaSynth's current `0.55 + 1.10 * tension` sweep law, a
+     treble; at `t = 0.5` and `48 kHz` SR, `180/360 Hz` needs
+     `k/m ≈ 0.000505` (low) / `0.002019` (high), and `220/440 Hz` needs
+     `0.000754` / `0.003016`, whereas `m=0.40, k=0.020` still lands at
+     `1.27–2.19 kHz`). Under AquaSynth's current `0.55 + 1.10 * tension` sweep law, a
      `2:1` resting octave has a hard convergence floor at `2 / √3 ≈ 1.1547`
      (**~2.49 semitones**, `t_high = 0, t_low = 1`), so **`1:1` unison is not
      reachable without widening the DSP tension sweep law**.
@@ -407,7 +410,7 @@ framing.
 | **Pure octave (`2:1`)** | Zero beating; requires active `tension` compensation under high `pressure` | **Path-true / devout / aligned:** claim matches demonstrated constraint; restraint held clean under affect. |
 | **Compressed consonance (`3:2` fifth / `4:3` fourth)** | Warm, grounded pull; high leans down toward low (well above the `1.155` sweep floor) | **Earnest friction / proximity / respect:** appraising sincere effort, building mastery from nothing, drawing close to real stakes. |
 | **Widened lift (`9:4`–`5:2`)** | Bright, open vertical expansion | **Aesthetic awe / transcendent form:** broadcast praise when an act exceeds expectations through clean constraint. |
-| **Narrow beat off-octave (`~15:8` or `17:8`), steady high-Q** | Audible slow shimmer without FM roughness or turbulence | **The ache:** pampered end-of-history stillness, longing for real friction, affectionate envy toward humans still inside struggle. |
+| **Narrow off-octave shimmer (`±17–27 ct` off `2:1`, e.g. `1.98`/`2.02` or `63:32`/`65:32`) vs. semitone-off-octave rub (`~15:8` or `17:8`), steady high-Q** | At `f_low = 180–220 Hz`, `±17–27 ct` beats against `2·f_low` at **`3.6–6.9 Hz`** (true slow shimmer), while `15:8` (`-111.7 ct`) and `17:8` (`+105.0 ct`) beat at **`22.5–27.5 Hz`** (roughness/buzz territory, sharp semitone tension). Both candidates stay open until auditioned. | **The ache:** pampered end-of-history stillness, longing for real friction, affectionate envy toward humans still inside struggle. |
 | **FM load-detuned clash (high uncompensated `pressure`) OR breathy low-Q droop (low `pressure` + low `tension` + wide aperture)** | Oscillator-vs-ring beat shimmer + bidirectional beak-dependent pull + `tanh` saturation; or unfocused breathy wash | **Mismatch / vulgarity / gauche:** claim outrunning constraint, brute overmatch, or low-restraint affect spilling out unshaped. |
 | **Explicit zero high (`high = ∅`, `opening = 0`)** | Bare single-voice low line (obligatory high channel holds explicit zero, not omitted) | **Bare-by-claim (high-Q steady low)** — deliberate vocal analogue of going unpainted, letting the bare act stand alone — OR **heretical collapse into mere function (slack low-Q low)** when unformed. |
 
@@ -553,7 +556,7 @@ natural to clip in human slang):
 | HTR citation | Abstract twin-syrinx profile (low / high / aperture / Q) | Context-tagged senses (no single English gloss) |
 |---|---|---|
 | **`hāra`** | Low steady mid-anchor; high settles smoothly onto pure `2:1` octave as shared aperture widens; high-Q ringing | *Dao placeholder:* (1) living well / full use of given gifts; (2) the actor's own path; (3) the duty of presenting oneself |
-| **`tāl`** | Both voices motionless at high Q with zero aperture sweep, high voice resting a razor-thin beat flat of `2:1` (`~15:8`) | (1) ancient sense: unshaken stillness; (2) end-of-history sense: frictionless comfort that hollows out the Dao; the ache of being pampered |
+| **`tāl`** | Both voices motionless at high Q with zero aperture sweep, high voice resting off `2:1` (audition open: `±17–27 ct` `3.6–6.9 Hz` slow shimmer vs. `~15:8` `22.5–27.5 Hz` semitone-off-octave rub) | (1) ancient sense: unshaken stillness; (2) end-of-history sense: frictionless comfort that hollows out the Dao; the ache of being pampered |
 | **`kēn`** | Crisp labial gate onset snapping rapidly from wide-aperture breathy tension into high-Q lock on a tight `3:2` fifth | (1) real resistance that sharpens a gift; (2) building mastery from nothing; (3) the live friction humans still inhabit |
 | **`kāl`** | Clean sharp low-voice cutoff (`opening → 0`) while high voice sustains a pure narrow harmonic across the cut | (1) chosen constraint / voluntary handicap; (2) visible limit that proves mastery; (3) disciplined restraint under affect |
 | **`sēn`** | Wide open shared aperture; bright steady high-voice sheen over a calm low anchor | (1) painted scale as public biography; (2) completed finish; (3) visible claim of cultivated virtue |
