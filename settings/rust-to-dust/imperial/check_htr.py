@@ -192,8 +192,9 @@ def extract_htr_spans(
 ) -> tuple[list[list[str]], list[str]]:
     """Split a surface line into contiguous fluent HTR spans and validate markers."""
     errs: list[str] = []
+    row_label = row_id if row_id.startswith("#") else f"#{row_id}"
     if surface != unicodedata.normalize("NFC", surface):
-        errs.append(f"row #{row_id}: surface is not NFC normalized")
+        errs.append(f"row {row_label}: surface is not NFC normalized")
 
     known_cf = {k.casefold() for k in known} if known else set()
     htr_non_ascii = set("āīūēʃʒʔ")
@@ -202,55 +203,55 @@ def extract_htr_spans(
     for m in LOAN_RE.finditer(surface):
         loan = m.group(1).strip()
         if not loan:
-            errs.append(f"row #{row_id}: empty loan frame {{}}")
+            errs.append(f"row {row_label}: empty loan frame {{}}")
             continue
         if "{" in loan or "}" in loan:
-            errs.append(f"row #{row_id}: nested/malformed loan frame {{{m.group(1)}}}")
+            errs.append(f"row {row_label}: nested/malformed loan frame {{{m.group(1)}}}")
         bad_glyphs = sorted(ch for ch in loan.casefold() if ch in htr_non_ascii)
         if bad_glyphs:
             errs.append(
-                f"row #{row_id}: loan frame {{{loan}}} contains native HTR glyph(s) {bad_glyphs}"
+                f"row {row_label}: loan frame {{{loan}}} contains native HTR glyph(s) {bad_glyphs}"
             )
         if known_cf:
             if loan.casefold() in known_cf:
-                errs.append(f"row #{row_id}: loan frame {{{loan}}} hides known HTR token")
+                errs.append(f"row {row_label}: loan frame {{{loan}}} hides known HTR token")
             else:
                 for tok in (t for t in re.split(r"[\s,.;:!?()]+", loan) if t):
                     if tok.casefold() in known_cf:
                         errs.append(
-                            f"row #{row_id}: loan frame {{{loan}}} contains known HTR token {tok!r}"
+                            f"row {row_label}: loan frame {{{loan}}} contains known HTR token {tok!r}"
                         )
 
     # Parse ∅[<stem>] generically into <stem> before checking for unknown [...] brackets.
     def _replace_zero(m: re.Match[str]) -> str:
         inner = m.group(1).strip()
         if not inner:
-            errs.append(f"row #{row_id}: empty grammatical zero label ∅[]")
+            errs.append(f"row {row_label}: empty grammatical zero label ∅[]")
             return " "
         return f" {inner} "
 
     cleaned = ZERO_LABEL_RE.sub(_replace_zero, surface)
 
-    # Strip explicitly allowlisted [UNCOINED: <slot>] placeholders (e.g., panel #E1 'sing').
+    # Split spans at explicitly allowlisted [UNCOINED: <slot>] placeholders (e.g., panel #E1 'sing').
     if allowed_uncoined:
         def _replace_uncoined(m: re.Match[str]) -> str:
             slot = m.group(1).strip()
             if slot in allowed_uncoined:
-                return " "
+                return " ; "
             return m.group(0)
 
         cleaned = UNCOINED_RE.sub(_replace_uncoined, cleaned)
 
     # Reject any remaining [...] brackets (including [UNCOINED...] and unknown annotations).
     for m in re.finditer(r"\[[^\]]*\]", cleaned):
-        errs.append(f"row #{row_id}: disallowed/unknown bracket {m.group(0)!r}")
+        errs.append(f"row {row_label}: disallowed/unknown bracket {m.group(0)!r}")
     cleaned = re.sub(r"\[[^\]]*\]", " ", cleaned)
 
     # Check for unbalanced brackets/braces or bare ∅ after valid marker extraction.
     check_no_loans = LOAN_RE.sub(" ", cleaned)
     for bad in ("[", "]", "{", "}", "∅"):
         if bad in check_no_loans:
-            errs.append(f"row #{row_id}: stray marker {bad!r} in surface {surface!r}")
+            errs.append(f"row {row_label}: stray marker {bad!r} in surface {surface!r}")
 
     spans: list[list[str]] = []
     for raw_span in SPAN_SEP_RE.split(cleaned):

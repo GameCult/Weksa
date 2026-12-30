@@ -93,12 +93,13 @@ class ExtractSpansTests(unittest.TestCase):
 
         spans, errs = check_htr.extract_htr_spans(
             "#E1",
-            "tāl-mēla [UNCOINED: sing] || ∅[rūn]",
-            known={"tāl-mēla", "rūn"},
+            "tāl [UNCOINED: sing] lūra || ∅[rūn]",
+            known={"tāl", "lūra", "rūn"},
             allowed_uncoined=frozenset(("sing",)),
         )
         self.assertEqual(errs, [])
-        self.assertEqual(spans, [["tāl-mēla"], ["rūn"]])
+        # [UNCOINED: sing] must split spans so tāl and lūra never form a false l.l contact.
+        self.assertEqual(spans, [["tāl"], ["lūra"], ["rūn"]])
 
         _, errs = check_htr.extract_htr_spans(
             "#E1",
@@ -106,7 +107,7 @@ class ExtractSpansTests(unittest.TestCase):
             known={"tāl-mēla", "rūn"},
             allowed_uncoined=frozenset(("sing",)),
         )
-        self.assertTrue(any("disallowed/unknown bracket" in e for e in errs), errs)
+        self.assertTrue(any("row #E1: disallowed/unknown bracket" in e for e in errs), errs)
 
     def test_refuses_loan_leaks_casefolded_macron_and_malformed_braces(self) -> None:
         known = {"zāla", "mēla"}
@@ -234,7 +235,49 @@ class ParserAndMainMutationTests(unittest.TestCase):
         self.assertNotEqual(mut_uncoined, orig_panel)
         rc, out = _run_main_in_copy(panel_text=mut_uncoined)
         self.assertEqual(rc, 1, out)
-        self.assertIn("disallowed/unknown bracket '[UNCOINED: sing]'", out)
+        self.assertIn("row #P1: disallowed/unknown bracket '[UNCOINED: sing]'", out)
+
+        # P1: NFD panel file
+        nfd_panel = unicodedata.normalize("NFD", orig_panel)
+        self.assertNotEqual(nfd_panel, orig_panel)
+        rc, out = _run_main_in_copy(panel_text=nfd_panel)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("panel-and-pub-corpus-slice-draft.md is not NFC normalized", out)
+
+        # P2: drifted Uncoined Slots Surfaced heading -> empty panel-compounds guard
+        rc, out = _run_main_in_copy(
+            panel_text=orig_panel.replace(
+                "## Uncoined Slots Surfaced", "## Drifted Panel Slots", 1
+            )
+        )
+        self.assertEqual(rc, 1, out)
+        self.assertIn("parser: found 0 A1/A2 compounds in panel-and-pub-corpus-slice-draft.md", out)
+
+        # P4: unknown constituent in panel compound table
+        mut_pcomp = orig_panel.replace("`tāl-mēla`", "`kāl-blarg`", 1)
+        self.assertNotEqual(mut_pcomp, orig_panel)
+        rc, out = _run_main_in_copy(panel_text=mut_pcomp)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("panel compound constituent 'blarg' in 'kāl-blarg' not in stem inventory", out)
+
+        # P6: panel-only compound must not leak into broadcast known set
+        orig_slice = (HERE / "broadcast-corpus-slice-draft.md").read_text(encoding="utf-8")
+        mut_leak = orig_slice.replace("kēn-sēn nēʔu", "tāl-mēla nēʔu", 1)
+        self.assertNotEqual(mut_leak, orig_slice)
+        rc, out = _run_main_in_copy(slice_text=mut_leak)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("unknown HTR token 'tāl-mēla'", out)
+
+        # P7: adjacent coda-onset C1.C1 contact reported in panel C1.C1 contacts
+        mut_gem = orig_panel.replace(
+            "`nēʔu-lāʃa tūru \\|\\|",
+            "`nēʔu-lāʃa tāl lūra \\|\\|",
+            1,
+        )
+        self.assertNotEqual(mut_gem, orig_panel)
+        rc, out = _run_main_in_copy(panel_text=mut_gem)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("('#P1', 'l.l', 'tāl', 'lūra')", out)
 
 
 class LiveCorpusTests(unittest.TestCase):
