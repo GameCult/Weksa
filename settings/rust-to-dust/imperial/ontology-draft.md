@@ -31,7 +31,6 @@ Per [dao-ontology.md](dao-ontology.md) Section 4 (`ontology::select`,
 | `feature:7` | `Discourse` | `certainty` | `Grade` (`0..1000`) |
 | `feature:9` | `Stance` | `anger` | `Grade` (`0..1000`) |
 | `feature:11` | `Stance` | `sadness` | `Grade` (`0..1000`) |
-| `feature:12` | `Stance` | `joy` | `Grade` (`0..1000`) |
 | `feature:15` | `Stance` | `contempt` | `Grade` (`0..1000`) |
 | `feature:16` | `Stance` | `affection` | `Grade` (`0..1000`) |
 | `feature:18` | `Stance` | `restraint` | `Grade` (`0..1000`) |
