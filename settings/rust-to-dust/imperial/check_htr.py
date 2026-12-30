@@ -178,7 +178,7 @@ def extract_htr_spans(
             continue
         if "{" in loan or "}" in loan:
             errs.append(f"row #{row_id}: nested/malformed loan frame {{{m.group(1)}}}")
-        bad_glyphs = sorted(ch for ch in loan if ch in htr_non_ascii)
+        bad_glyphs = sorted(ch for ch in loan.casefold() if ch in htr_non_ascii)
         if bad_glyphs:
             errs.append(
                 f"row #{row_id}: loan frame {{{loan}}} contains native HTR glyph(s) {bad_glyphs}"
@@ -187,7 +187,7 @@ def extract_htr_spans(
             if loan.casefold() in known_cf:
                 errs.append(f"row #{row_id}: loan frame {{{loan}}} hides known HTR token")
             else:
-                for tok in loan.split():
+                for tok in (t for t in re.split(r"[\s,.;:!?()]+", loan) if t):
                     if tok.casefold() in known_cf:
                         errs.append(
                             f"row #{row_id}: loan frame {{{loan}}} contains known HTR token {tok!r}"
