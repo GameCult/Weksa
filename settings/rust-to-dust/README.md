@@ -27,4 +27,6 @@ empire.
   twin-syrinx draft, [Dao ontology](./imperial/dao-ontology.md),
   [ontology draft](./imperial/ontology-draft.md),
   [broadcast corpus slice](./imperial/broadcast-corpus-slice-draft.md),
-  and [live-match broadcast corpus](./imperial/live-match-broadcast-corpus.md).
+  [panel-and-pub corpus slice](./imperial/panel-and-pub-corpus-slice-draft.md),
+  [live-match broadcast corpus](./imperial/live-match-broadcast-corpus.md),
+  and [HTR checker](./imperial/check_htr.py).
