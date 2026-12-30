@@ -258,6 +258,23 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
   - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
   - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
   - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
-  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`), `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`), and `xūs sīra` (`s.s`, `#5`, if unpaused across the `;` boundary) — note that linear word order is schematic only; if realized adjacently in fluent HTR, they follow the same held-continuant edge behavior.
+  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`) and `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`) are contiguous within a single fluent span; `xūs; sīra` (`s.s`, `#5`) is separated by a `;` clause boundary and would only contact if realized unpaused. Note that linear word order is schematic only; any adjacent `C₁.C₁` pair in fluent HTR follows the same held-continuant edge behavior.
 - **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
 - **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`[inferred: breathy L]`, `Δ = 3:2` steady fifth).
+
+---
+
+## Numeric Grade Calibration Against `ontology-draft.md` (r2)
+
+`docs/interlingua-standard.md` defines `Grade` as integer permille `0..=1000` with no named qualitative labels. Across the existing `en-US` and `ja-JP` test suites (`crates/weksa/tests/original_corpus.rs:1235-1293`), **`600`** is the pinned primary firing floor (`599` is the tested off-by-one non-firing boundary; `restraint <= 300`; `certainty >= 800`).
+
+Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r2, `:1–:10`):
+
+- **`low=300, moderate=500, high=700, maximum=900`:** `:3` fires on `9/13` lines; `:4`, `:5`, `:6`, and `:7` fire on **`0/13`** lines.
+- **`low=300, moderate=600, high=750, maximum=900`** *(matches `original_corpus.rs`)*:
+  - `:3` (inverted restraint): `13/13`
+  - `:5` (restrained warmth, `3:2`/`4:3`): `#3 ExemplarWakeup`, `#6 QuickBolt`, `#9 Elimination (contender)`, `#12 PatronSponsorship`
+  - `:6` (restrained sorrow, `~15:8` `tāl`): `#10 Victory`
+  - `:7` (restrained contempt, `2:1`): `#2 TouristPull`, `#4 PatronClearance`
+  - `:4` (uncompensated anger smear): `0/13` (dry broadcast booth never loses its temper)
+- **Open packet field gap for `:8` (public verdict `lāʃa`):** `:8` currently fires `0/13` because the qualitative packet sketches above omit `Discourse.certainty` (`feature:7 >= 800`) and `Scene.in_group` (`feature:21 == false`). Add both fields explicitly when promoting these 13 sketches to typed JSON packets.
