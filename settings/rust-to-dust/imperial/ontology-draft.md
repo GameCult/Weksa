@@ -79,11 +79,11 @@ rule prose below, never in `when:`.)*
 - **Non-admitted notes:** Excludes `contempt >= 600` (`AtMostOrUnset(599)`) so it never collides with `:7`. For the mixed `affection >= 600 && contempt >= 600 && restraint >= 600` panel-host pairing (`rtd-imperial-inverted-restraint`), see Deliberately Omitted & Open Gaps below (`dao-ontology.md` §5 leaves `contempt + affection` unsettled). Ratio values `[I]`.
 
 ### `onto:rtd-imperial:6` (`Layer::Phonology`, `inventory_rev: 3`)
-- **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
+- **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
 - **choice** (`159 B`): `Restrained sorrow holds both voices motionless at high Q with zero aperture sweep and Δ a slow beat off 2:1 (~15:8 or 17:8), no FM roughness: the ache (tāl).`
 - **examples:**
   - `"(L: steady high-Q | H: tāl | Δ: ~15:8)"` (`40 B`)
-- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Ratio values `[I]`.
+- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Excludes `affection >= 600` and `contempt >= 600` (`AtMostOrUnset(599)`, 4 conditions total) so `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology`. Ratio values `[I]`.
 
 ### `onto:rtd-imperial:7` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:15, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }]`
@@ -93,18 +93,18 @@ rule prose below, never in `when:`.)*
 - **Non-admitted notes:** Excludes `affection >= 600` (`AtMostOrUnset(599)`) so it never collides with `:5`.
 
 ### `onto:rtd-imperial:8` (`Layer::Discourse`, `inventory_rev: 3`)
-- **when:** `[Condition { slot: Discourse, feature: feature:7, test: AtLeast(Grade(800)) }, Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }]`
-- **choice** (`142 B`): `High-certainty public verdict (lāʃa): hold pure 2:1 chime long enough to measure (or 9:4-5:2 lift for awe) with wide smooth shared aperture.`
+- **when:** `[Condition { slot: Discourse, feature: feature:7, test: AtLeast(Grade(800)) }, Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
+- **choice** (`152 B`): `High-certainty public verdict (lāʃa): hold the active stance interval long enough to measure (2:1 default, 9:4-5:2 for awe), framed as public witness.`
 - **examples:**
-  - `"(L: verdict | H: lāʃa | Δ: 2:1 | aperture: wide)"` (`51 B`)
-- **Non-admitted notes:** Scoped to `in_group == false` so it never collides with `:9` (narrow muted aperture for intimate in-group speech). Note: if `in_group` is unset on a neutral scene, `:8` will not fire — consider an explicit `public_witness` `Scene` feature once inventory expands.
+  - `"(L: verdict | H: lāʃa | Δ: held target)"` (`42 B`)
+- **Non-admitted notes:** Scoped to `in_group == false` (mutually exclusive with `:9`) and `restraint >= 600` (mutually exclusive with `:4` uncompensated anger smear), and yields `Δ` and aperture sweep to active stance rules (`:5`, `:6`, `:7`) so formal gallery verdicts (`lāʃa`) co-select cleanly with restrained warmth (`#9`) or aching sorrow (`#10`). Note: if `in_group` is unset on a neutral scene, `:8` will not fire — consider an explicit `public_witness` `Scene` feature once inventory expands.
 
 ### `onto:rtd-imperial:9` (`Layer::Discourse`, `inventory_rev: 3`)
-- **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(true)) }, Condition { slot: Scene, feature: feature:20, test: AtLeast(Grade(650)) }, Condition { slot: Discourse, feature: feature:7, test: AtMostOrUnset(Grade(799)) }]`
+- **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(true)) }, Condition { slot: Scene, feature: feature:20, test: AtLeast(Grade(650)) }]`
 - **choice** (`153 B`): `Intimate in-group speech (rūn): narrow muted shared aperture, warm low-pressure L, optional explicit high=∅. Keep distinct from wide public spectacle.`
 - **examples:**
   - `"(L: warm low-P | H: ∅ | aperture: narrow)"` (`43 B`)
-- **Non-admitted notes:** Carries `certainty AtMostOrUnset(Grade(799))` (matching the `en-US` / `ja-JP` exclusion convention in `ontology.cc`) so `:8` and `:9` never fight over shared aperture.
+- **Non-admitted notes:** Already mutually exclusive with `:8` and `:10` via `in_group` (`true` vs. `false`), so intimate in-group speech keeps `rūn` register at any certainty (matching `en-US:12` and `ja-JP:12` in `ontology.cc`).
 
 ### `onto:rtd-imperial:10` (`Layer::Discourse`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }, Condition { slot: Scene, feature: feature:19, test: Is(Option(OptionLabel("above"))) }]`
@@ -117,7 +117,7 @@ rule prose below, never in `when:`.)*
 
 ## Deliberately Omitted & Open Gaps
 
-- **Mixed `affection + contempt` at high restraint (`rtd-imperial-inverted-restraint` panel-host test case):** `:5` and `:7` are mutually exclusive so they do not contradict on co-selection; the dedicated mixed pairing (`3:2` proximity alternating with pure high-Q `~15:8` ache-rub) waits on `dao-ontology.md` §5 settling `contempt + affection` semantics before adding a joint rule.
+- **Mixed restrained affects (`affection + contempt`, `sadness + affection`, `sadness + contempt`):** `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology` (`:5`/`:7` take precedence over `:6` on `sadness + affection` or `sadness + contempt`, and neither `:5` nor `:7` fires on `affection + contempt`). The dedicated panel-host mixed rule (`3:2` proximity alternating with pure high-Q `~15:8` ache-rub, `rtd-imperial-inverted-restraint`) waits on `dao-ontology.md` §5 settling `contempt + affection` semantics.
 - **`shame` (`feature:17`):** Omitted because `dao-ontology.md` §§1 and 5 leave open whether imperial `shame` denotes *waste of a gift / breach of the Way* or felt inner-state guilt.
 - **Addressee vocal morphology (`tūru` vs. twin-syrinx):** Not present in `Scene` (`inventory.cc` rev 3). A dedicated addressee-morphology or adapter feature is needed before conditioning linear unfolding vs. simultaneous `Δ` lock.
 - **Unmodeled imperial affects (`longing_ache[I]`, `awe[I]`):** Absent from `inventory.cc` rev 3; `:6` and `:8` approximate them until inventory expansion is ruled.
