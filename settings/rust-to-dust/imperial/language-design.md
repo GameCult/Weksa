@@ -68,7 +68,7 @@ The empire's core speakers are space daoists (`imperial-voice-syrinx`, sketch):
 reptilian, scale-decorating, organized around aesthetics as moral truth, where
 honor is devotion to aesthetic perfection in a chosen field (`../aliens.md`).
 The empire is galaxy-spanning, so High Imperial is a **network language** held
-by its speakers to be eternal and perfect, and realizable by **any vocal
+by its speakers to be eternal and perfect, and realizable by **any
 morphology** (`high-imperial-morphology-independent`).
 
 Client species realize High Imperial through their own vocal tracts, take pride
@@ -165,8 +165,8 @@ Three 2026-11-20 Operator rulings reshape the earlier r0 phonology completely:
    least segmental + prosodic channels); written text is a deterministic lossy
    projection, and High Imperial's two voices each carry their own prosody.
 2. **High Imperial is morphology-independent [E: high-imperial-morphology-independent].**
-   The empire's eternal, perfect language is compatible with any vocal
-   morphology; client species realize it through their own tracts and take
+   The empire's eternal, perfect language is compatible with any morphology;
+   client species realize it through their own tracts and take
    pride in closeness (many modify their bodies to get closer).
    **[E→I design reading]:** the language's sound system is defined as abstract
    multichannel contrasts (carrier contour, harmonic layering, interval
@@ -518,6 +518,12 @@ abstract/multichannel form and deterministic lossy projections to:
 3. **Flavor-first English subtitles** (separate target profile projecting the
    same imperial ontology reading for human players).
 
+**Renderer modality boundary (`every-language-is-multichannel`):** Signed /
+manual gesture channels (such as the sketched voice+signing adapter in
+Section 2) are explicitly **out of scope for a bodiless renderer**; the
+renderer targets abstract multichannel records and deterministic projections
+to text and acoustic channels.
+
 Packet needs (reconciled against `docs/interlingua-standard.md` and
 `crates/weksa` on `main`):
 - `stance` (felt affect + `restraint`) — landed on `main`
@@ -538,15 +544,10 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 - `rtd.starting_margin` (scarce / matched / padded — feeds `kēn [I]` vs
   `tāl [I]` vs `xūs [I]`) — gap (`rtd.` ext)
 - `evidentiality`, `polarity`, tense, aspect, `preserve` — seed
-- **Renderer modality boundary (`every-language-is-multichannel`):** Signed /
-  manual gesture channels (such as the sketched voice+signing adapter in
-  Section 2) are explicitly **out of scope for a bodiless renderer**; the
-  renderer targets abstract multichannel records and deterministic projections
-  to text and acoustic channels.
 
 ## 7. Rulings In Force & Next Steps
 
-### In-force rulings reconciled here (all in `weksa-body`)
+### In-force rulings reconciled here (`weksa-body` & `weksa-lowering`)
 
 **Operator rulings & sketches (2026-11-20 & 2026-12-28):**
 - `weksa-body:ruling:rtd-imperial-culture-name-senhara` (2026-12-28, `#general`
@@ -580,6 +581,21 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   every language renders multiple channels; text is a deterministic lossy
   projection; hands/manual gesture remain out of scope for a bodiless renderer.
 
+**Earlier Mind rulings (2026-11-05, `authority: Mind`):**
+- `weksa-body:ruling:rtd-imperial-aesthetic-reading-to-ontology` (still in force)
+- `weksa-body:ruling:rtd-imperial-two-axis-status` (still in force; five-step
+  ladder kept tagged `[I]`)
+- `weksa-body:ruling:rtd-imperial-inverted-restraint` (still in force; tested
+  first by the `affection + contempt` panel case)
+- `weksa-body:ruling:rtd-imperial-human-stylized-tract` (demoted to HTR client
+  realization by the 2026-11-20 Operator rulings above)
+
+**Implementation sequencing (`weksa-lowering`):**
+- `weksa-lowering:ruling:conlang-start-answer`: Rust/GF implementation of
+  `rtd-imperial` waits until English reads well and Japanese reads at all.
+  Design reconciliation and AquaSynth vocal-tract prototyping can proceed
+  without blocking `weksa-lowering`.
+
 ### Unruled `#general` context (not yet admitted as typed `weksa-body` rulings)
 
 - **2026-12-17 semantic frame (`@meta:gamecult.org`, `#general`):** end-of-history
@@ -596,21 +612,6 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   - `@nibu:gamecult.org` (peer-Mind counterpoint, not Operator canon):
     `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`,
     `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`.
-
-**Earlier Mind rulings (2026-11-05, `authority: Mind`):**
-- `weksa-body:ruling:rtd-imperial-aesthetic-reading-to-ontology` (still in force)
-- `weksa-body:ruling:rtd-imperial-two-axis-status` (still in force; five-step
-  ladder kept tagged `[I]`)
-- `weksa-body:ruling:rtd-imperial-inverted-restraint` (still in force; tested
-  first by the `affection + contempt` panel case)
-- `weksa-body:ruling:rtd-imperial-human-stylized-tract` (demoted to HTR client
-  realization by the 2026-11-20 Operator rulings above)
-
-**Implementation sequencing (`weksa-lowering`):**
-- `weksa-lowering:ruling:conlang-start-answer`: Rust/GF implementation of
-  `rtd-imperial` waits until English reads well and Japanese reads at all.
-  Design reconciliation and AquaSynth vocal-tract prototyping can proceed
-  without blocking `weksa-lowering`.
 
 ### Open operator forks & queued slice
 1. **Two-channel + interval grammar split (`#general`, 2026-12-28):** Pending
