@@ -280,7 +280,7 @@ Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r4
   - `:7` (restrained contempt, `2:1`): `#2 TouristPull`, `#4 PatronClearance`
   - `:8` (public verdict `lāʃa`): `0/13` (see split runtime contract below)
   - `:9`, `:10` (Scene-gated): `0/13` (no `Scene` document in qualitative packet sketches)
-- **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (4 clashes split by owner):**
+- **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (3 clash classes across 5 lines, split by owner):**
   1. **Quoted/mimetic `FM` on `H` (not speaker loss of control):** `#2 TouristPull` (brief `FM` flick) and `#5 ChassisSwap` (`:3` clean `Δ` lock vs. `FM → 4:3`). In both lines the broadcaster's *own* `L` stays `[direct: steady L]`; the brief `FM` flick quotes the *referent's* `xūs` vulgarity rather than violating `:3` speaker restraint. Flat utterance-level `Stance` rules cannot separate quoted referent texture from speaker loss of control (`:4`).
   2. **Settled-interval clash on `#2 TouristPull` (independent of quoted `FM`):** Under `moderate=600`, `#2` fires `:7` (dry `2:1` lock), whereas `#2`'s expected surface (L53, L239) snaps back to dry `3:2` after the brief `FM` flick.
   3. **Unmodeled imperial affects (`awe[I]`, `longing_ache[I]`):** `#3 ExemplarWakeup` (`:5` `3:2`/`4:3` vs. `9:4–5:2 → ~15:8`) and `#12 PatronSponsorship` (`:5` `3:2`/`4:3` vs. `~15:8 (+FM)`). Neither `awe` nor `longing_ache` exists in `inventory.cc` rev 3.
