@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Check Senhara suri (rtd-imperial) HTR phonotactics, collisions, and corpus notes.
 
-Reads language-design.md and broadcast-corpus-slice-draft.md directly so there is
-no duplicate lexicon table. Stdlib-only.
+Reads language-design.md, broadcast-corpus-slice-draft.md, and
+panel-and-pub-corpus-slice-draft.md directly so there is no duplicate
+lexicon table. Stdlib-only.
 """
 from __future__ import annotations
 
@@ -26,7 +27,9 @@ FOUNDATIONAL_D1_ALLOWLIST = {
 }
 SPAN_SEP_RE = re.compile(r"\|\||/|;|\{[^}]*\}|\bvs\.|[()]")
 ZERO_LABEL_RE = re.compile(r"∅\[([^\]]*)\]")
+UNCOINED_RE = re.compile(r"\[UNCOINED:\s*([^\]]+)\]")
 LOAN_RE = re.compile(r"\{([^}]*)\}")
+PANEL_ALLOWED_UNCOINED = frozenset(("sing",))
 
 
 def strip_len(word: str) -> str:
@@ -130,17 +133,38 @@ def parse_compounds(slice_md: str) -> tuple[list[str], set[str]]:
     return list(dict.fromkeys(required)), optional
 
 
+def parse_panel_compounds(panel_md: str) -> list[str]:
+    """Parse primary A1/A2 hyphenated compounds from panel-and-pub's Uncoined Slots table."""
+    required: list[str] = []
+    in_sec = False
+    for line in panel_md.splitlines():
+        if line.startswith("## Uncoined Slots Surfaced"):
+            in_sec = True
+            continue
+        if in_sec and (line.startswith("### ") or line.startswith("## ")):
+            break
+        if in_sec and line.startswith("|"):
+            cols = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+            if len(cols) >= 4 and ("**A1**" in cols[2] or "**A2**" in cols[2]):
+                m = re.match(r"`([a-zāīūēʃʒʔ]+-[a-zāīūēʃʒʔ]+)`", cols[3])
+                if m:
+                    required.append(m.group(1))
+    return list(dict.fromkeys(required))
+
+
 def _is_md_separator(line: str) -> bool:
     cols = [c.strip() for c in line.strip().strip("|").split("|")]
     return bool(cols) and all(re.fullmatch(r":?-{3,}:?", c) for c in cols)
 
 
-def parse_surface_rows(slice_md: str) -> list[tuple[str, str]]:
+def parse_surface_rows(
+    slice_md: str, heading: str = "## Assembled Draft HTR Surface Bundles"
+) -> list[tuple[str, str]]:
     rows = []
     in_sec = False
     seen_header = False
     for line in slice_md.splitlines():
-        if line.startswith("## Assembled Draft HTR Surface Bundles"):
+        if line.startswith(heading):
             in_sec = True
             seen_header = False
             continue
@@ -154,13 +178,17 @@ def parse_surface_rows(slice_md: str) -> list[tuple[str, str]]:
                 continue
             cols = [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
             if len(cols) >= 4:
+                row_id = cols[0].strip("`")
                 surf = cols[3].strip("`").replace(r"\|", "|")
-                rows.append((cols[0], surf))
+                rows.append((row_id, surf))
     return rows
 
 
 def extract_htr_spans(
-    row_id: str, surface: str, known: set[str] | None = None
+    row_id: str,
+    surface: str,
+    known: set[str] | None = None,
+    allowed_uncoined: frozenset[str] = frozenset(),
 ) -> tuple[list[list[str]], list[str]]:
     """Split a surface line into contiguous fluent HTR spans and validate markers."""
     errs: list[str] = []
@@ -203,6 +231,16 @@ def extract_htr_spans(
 
     cleaned = ZERO_LABEL_RE.sub(_replace_zero, surface)
 
+    # Strip explicitly allowlisted [UNCOINED: <slot>] placeholders (e.g., panel #E1 'sing').
+    if allowed_uncoined:
+        def _replace_uncoined(m: re.Match[str]) -> str:
+            slot = m.group(1).strip()
+            if slot in allowed_uncoined:
+                return " "
+            return m.group(0)
+
+        cleaned = UNCOINED_RE.sub(_replace_uncoined, cleaned)
+
     # Reject any remaining [...] brackets (including [UNCOINED...] and unknown annotations).
     for m in re.finditer(r"\[[^\]]*\]", cleaned):
         errs.append(f"row #{row_id}: disallowed/unknown bracket {m.group(0)!r}")
@@ -226,12 +264,15 @@ def extract_htr_spans(
 def main() -> int:
     lang_md = (HERE / "language-design.md").read_text(encoding="utf-8")
     slice_md = (HERE / "broadcast-corpus-slice-draft.md").read_text(encoding="utf-8")
+    panel_md = (HERE / "panel-and-pub-corpus-slice-draft.md").read_text(encoding="utf-8")
 
     found = parse_foundational(lang_md)
     draft = parse_draft_v2(slice_md)
     all_stems = found + draft
     compounds, optional_compounds = parse_compounds(slice_md)
+    panel_compounds = parse_panel_compounds(panel_md)
     rows = parse_surface_rows(slice_md)
+    panel_rows = parse_surface_rows(panel_md, heading="### Assembled Draft HTR Surface Bundles")
 
     errors: list[str] = []
 
@@ -240,6 +281,8 @@ def main() -> int:
         errors.append("language-design.md is not NFC normalized")
     if slice_md != unicodedata.normalize("NFC", slice_md):
         errors.append("broadcast-corpus-slice-draft.md is not NFC normalized")
+    if panel_md != unicodedata.normalize("NFC", panel_md):
+        errors.append("panel-and-pub-corpus-slice-draft.md is not NFC normalized")
     if not found:
         errors.append("parser: found 0 foundational roots in language-design.md")
     if not draft:
@@ -248,6 +291,10 @@ def main() -> int:
         errors.append("parser: found 0 A1/A2 compounds in broadcast-corpus-slice-draft.md")
     if not rows:
         errors.append("parser: found 0 surface rows in broadcast-corpus-slice-draft.md")
+    if not panel_compounds:
+        errors.append("parser: found 0 A1/A2 compounds in panel-and-pub-corpus-slice-draft.md")
+    if not panel_rows:
+        errors.append("parser: found 0 surface rows in panel-and-pub-corpus-slice-draft.md")
 
     # 1. Syllable & phonotactics check on all stems
     for s in all_stems:
@@ -321,6 +368,31 @@ def main() -> int:
                 if prev[-1] in CODAS and prev[-1] == nxt[0]:
                     interword_gems.append((row_id, f"{prev[-1]}.{nxt[0]}", prev, nxt))
 
+    # 5b. Panel-and-pub compound constituent & surface row audit (allowlisted [UNCOINED: sing] on #E1 only)
+    for comp in panel_compounds:
+        parts = comp.split("-")
+        for part in parts:
+            if part not in all_stems_set:
+                errors.append(
+                    f"panel compound constituent {part!r} in {comp!r} not in stem inventory"
+                )
+            err = check_cvc_stem(part)
+            if err:
+                errors.append(f"panel compound constituent phonotactics: {comp}:{part}: {err}")
+    panel_known = known | set(panel_compounds)
+    panel_gems: list[tuple[str, str, str, str]] = []
+    for row_id, surf in panel_rows:
+        allow = PANEL_ALLOWED_UNCOINED if row_id == "#E1" else frozenset()
+        spans, span_errs = extract_htr_spans(row_id, surf, panel_known, allowed_uncoined=allow)
+        errors.extend(span_errs)
+        for toks in spans:
+            for t in toks:
+                if t not in panel_known:
+                    errors.append(f"panel row {row_id}: unknown HTR token {t!r}")
+            for prev, nxt in zip(toks, toks[1:]):
+                if prev[-1] in CODAS and prev[-1] == nxt[0]:
+                    panel_gems.append((row_id, f"{prev[-1]}.{nxt[0]}", prev, nxt))
+
     unused_found = [s for s in found if s not in used_tokens]
     unused_draft = [s for s in draft if s not in used_tokens]
     unused_comp = [c for c in compounds if c not in used_compounds]
@@ -364,6 +436,10 @@ def main() -> int:
     print(f"rows: {len(rows)} | compounds used: {len(used_compounds)}/{len(compounds)}")
     print(f"unused foundational: {unused_found} | orphan draft_v2: {unused_draft}")
     print(f"inter-word C1.C1 contacts: {interword_gems}")
+    print(
+        f"panel rows: {len(panel_rows)} | panel compounds: {len(panel_compounds)} | "
+        f"panel C1.C1 contacts: {panel_gems}"
+    )
     print(f"errors: {len(errors)}")
     for e in errors:
         print(f"  ERROR: {e}")

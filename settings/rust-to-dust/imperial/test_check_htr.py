@@ -19,9 +19,11 @@ import check_htr  # noqa: E402
 def _run_main_in_copy(
     lang_text: str | None = None,
     slice_text: str | None = None,
+    panel_text: str | None = None,
 ) -> tuple[int, str]:
     orig_lang = (HERE / "language-design.md").read_text(encoding="utf-8")
     orig_slice = (HERE / "broadcast-corpus-slice-draft.md").read_text(encoding="utf-8")
+    orig_panel = (HERE / "panel-and-pub-corpus-slice-draft.md").read_text(encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = pathlib.Path(tmp)
         (tmp_path / "language-design.md").write_text(
@@ -29,6 +31,9 @@ def _run_main_in_copy(
         )
         (tmp_path / "broadcast-corpus-slice-draft.md").write_text(
             orig_slice if slice_text is None else slice_text, encoding="utf-8"
+        )
+        (tmp_path / "panel-and-pub-corpus-slice-draft.md").write_text(
+            orig_panel if panel_text is None else panel_text, encoding="utf-8"
         )
         buf = io.StringIO()
         with mock.patch.object(check_htr, "HERE", tmp_path), contextlib.redirect_stdout(buf):
@@ -84,6 +89,23 @@ class ExtractSpansTests(unittest.TestCase):
         self.assertTrue(any("stray marker '∅'" in e for e in errs), errs)
 
         _, errs = check_htr.extract_htr_spans("3", "[UNCOINED: sing] tēʃi", known={"tēʃi"})
+        self.assertTrue(any("disallowed/unknown bracket" in e for e in errs), errs)
+
+        spans, errs = check_htr.extract_htr_spans(
+            "#E1",
+            "tāl-mēla [UNCOINED: sing] || ∅[rūn]",
+            known={"tāl-mēla", "rūn"},
+            allowed_uncoined=frozenset(("sing",)),
+        )
+        self.assertEqual(errs, [])
+        self.assertEqual(spans, [["tāl-mēla"], ["rūn"]])
+
+        _, errs = check_htr.extract_htr_spans(
+            "#E1",
+            "tāl-mēla [UNCOINED: other] || ∅[rūn]",
+            known={"tāl-mēla", "rūn"},
+            allowed_uncoined=frozenset(("sing",)),
+        )
         self.assertTrue(any("disallowed/unknown bracket" in e for e in errs), errs)
 
     def test_refuses_loan_leaks_casefolded_macron_and_malformed_braces(self) -> None:
@@ -182,6 +204,37 @@ class ParserAndMainMutationTests(unittest.TestCase):
         rc, out = _run_main_in_copy(slice_text=nfd_slice)
         self.assertEqual(rc, 1, out)
         self.assertIn("broadcast-corpus-slice-draft.md is not NFC normalized", out)
+
+    def test_main_checks_panel_slice_guards_and_tokens(self) -> None:
+        orig_panel = (HERE / "panel-and-pub-corpus-slice-draft.md").read_text(encoding="utf-8")
+
+        rc, out = _run_main_in_copy(
+            panel_text=orig_panel.replace(
+                "### Assembled Draft HTR Surface Bundles", "### Drifted Panel Heading", 1
+            )
+        )
+        self.assertEqual(rc, 1, out)
+        self.assertIn("parser: found 0 surface rows in panel-and-pub-corpus-slice-draft.md", out)
+
+        mut_tok = orig_panel.replace(
+            "`rēna-hāra \\|\\| kēn; hāra \\|\\| ∅[nūl]`",
+            "`blarg-hāra \\|\\| kēn; hāra \\|\\| ∅[nūl]`",
+            1,
+        )
+        self.assertNotEqual(mut_tok, orig_panel)
+        rc, out = _run_main_in_copy(panel_text=mut_tok)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("panel row #P4: unknown HTR token 'blarg-hāra'", out)
+
+        mut_uncoined = orig_panel.replace(
+            "`nēʔu-lāʃa tūru \\|\\|",
+            "`nēʔu-lāʃa [UNCOINED: sing] tūru \\|\\|",
+            1,
+        )
+        self.assertNotEqual(mut_uncoined, orig_panel)
+        rc, out = _run_main_in_copy(panel_text=mut_uncoined)
+        self.assertEqual(rc, 1, out)
+        self.assertIn("disallowed/unknown bracket '[UNCOINED: sing]'", out)
 
 
 class LiveCorpusTests(unittest.TestCase):
