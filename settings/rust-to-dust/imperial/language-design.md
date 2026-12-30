@@ -332,6 +332,21 @@ attested in `Senhara` `/seːn.haː.ra/`):
   That trade keeps morpheme identity intact without adding segments or
   epenthetic vowels.
 
+**Observed 26-stem prosodic distribution (`check_htr.py`) `[I]`:**
+Every stem in the current 26-stem set (`14` foundational + `12` `draft_v2`)
+falls into one of two heavy-initial templates: **`CV̄.CV` (`17`)** or
+**`CV̄C` (`9`)**, with zero short-only stems. Long vowels occur exclusively in
+the initial syllable (`ē:9`, `ū:8`, `ā:6`, `ī:3`), short vowels exclusively in
+the final open syllable of `CV̄.CV` (`a:8`, `i:5`, `u:4`, **`e:0`**), codas are
+weighted toward sonorants (`l:4`, `n:3`, `s:1`, `ʔ:1`), and `ʃ-`/`ʔ-` are
+unattested word-initially (leaving `ʔ.ʔ` unattested above). Vowel length is
+therefore acting as a **prosodic trochee cue** rather than a lexically
+contrastive feature on root-initial syllables. Before coining new stems (for
+example the open `sing` slot in
+[`panel-and-pub-corpus-slice-draft.md`](panel-and-pub-corpus-slice-draft.md)),
+decide consciously whether to preserve the heavy-initial trochee canon or
+introduce genuine short-initial contrast.
+
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
 (conversational sketch, `"I think ... I'm sure"`, `@meta:gamecult.org`):
@@ -685,19 +700,23 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`.
 
 ### Queued next steps (both 2026-12-30 forks ruled above)
-1. **13-utterance broadcast-booth corpus slice:** Grounded in
+1. **13-utterance broadcast-booth corpus slice (`r4`, 15 surface rows):** Grounded in
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
    plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged and reconciled
-   against DRAFT r2 in [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md).
+   against DRAFT r2 in [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md)
+   (`#11` and `#13` split into `11a`/`11b` and `13a`/`13b`).
    The 26-stem set (14 foundational + 12 quarantined `draft_v2` placeholders)
    is phonotactically verified (`13/13` HTR consonants, 0 `draft_v2` `d<=1`
-   collisions, 3 foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`);
+   collisions, 3 foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`,
+   `17 CV̄CV + 9 CV̄C` heavy-initial trochees);
    the HTR inter-morphemic `C₁.C₁` boundary rule (`tāl-lāʃa` and the other 17
    identical-boundary pairs across the 26-stem set) is drafted in Section 2 as
-   held `[C₁ː]` (`[I]`, no degemination/epenthesis). The remaining gate before
-   lexical promotion is AquaSynth audition. The first 10 target-projection
-   ontology seed entries (r2, pending live store admission behind
-   `weksa-lowering:ruling:conlang-start-answer`) are staged in
+   held `[C₁ː]` (`[I]`, no degemination/epenthesis). The companion panel-and-pub
+   slice from `story.md` is staged in
+   [`panel-and-pub-corpus-slice-draft.md`](panel-and-pub-corpus-slice-draft.md).
+   The remaining gate before lexical promotion is AquaSynth audition. The first
+   10 target-projection ontology seed entries (r2, pending live store admission
+   behind `weksa-lowering:ruling:conlang-start-answer`) are staged in
    [`ontology-draft.md`](ontology-draft.md).
 2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down

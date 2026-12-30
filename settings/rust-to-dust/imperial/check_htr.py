@@ -331,6 +331,30 @@ def main() -> int:
 
     print(f"stems: {len(found)} foundational + {len(draft)} draft_v2 = {len(all_stems)}")
     print(f"consonants: {len(used_c)}/{len(CONSONANTS)}")
+    shapes: dict[str, int] = {}
+    long_v: dict[str, int] = {}
+    short_v: dict[str, int] = {}
+    coda_counts: dict[str, int] = {}
+    for s in all_stems:
+        sh = "".join("C" if ch in CONSONANTS else ("V̄" if ch in LONG_MAP else "V") for ch in s)
+        shapes[sh] = shapes.get(sh, 0) + 1
+        for ch in s:
+            if ch in LONG_MAP:
+                long_v[ch] = long_v.get(ch, 0) + 1
+            elif ch in SHORT_V:
+                short_v[ch] = short_v.get(ch, 0) + 1
+        if s[-1] in CODAS:
+            coda_counts[s[-1]] = coda_counts.get(s[-1], 0) + 1
+    missing_onsets = sorted(CONSONANTS - {s[0] for s in all_stems})
+    print(f"templates: {dict(sorted(shapes.items(), key=lambda x: -x[1]))}")
+    print(
+        f"vowels: long={dict(sorted(long_v.items(), key=lambda x: -x[1]))} "
+        f"short={dict(sorted(short_v.items(), key=lambda x: -x[1]))}"
+    )
+    print(
+        f"codas: {dict(sorted(coda_counts.items(), key=lambda x: -x[1]))} | "
+        f"unattested initial onsets: {missing_onsets}"
+    )
     print(f"d<=1 pairs: {d1_pairs}")
     print(f"coda-final stems: {sum(1 for s in all_stems if s[-1] in CODAS)}")
     print(f"ordered C1.C1 boundaries: {sum(gem_counts.values())} {dict(sorted(gem_counts.items()))}")
