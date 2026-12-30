@@ -20,11 +20,13 @@ and [dao-ontology.md](dao-ontology.md) Section 3, `"The Harmonious"` and
 `"Harmonious Speech"` are **approximate human cultural-translation handles**
 recorded apart from the native terms, not literal equivalents. Working slug:
 `rtd-imperial` (in-world prestige register: **High Imperial**
-`[E: high-imperial-morphology-independent]`). The **biological species name**
-(`Talseri` candidate vs. `Senhara` double-duty) and **two-channel + interval
-grammar split** remain `[I]` pending Meta's confirmation. Section 5 records the
-approved names alongside the open biological-species candidate and fourteen
-foundational roots.
+`[E: high-imperial-morphology-independent]`). The biological species name is
+**Talseri** (`tāl` + `sēri`, human clip *Talser*) and the **interval (`Δ`)
+carries stance and path-fit appraisal** (low voice = predication, high voice =
+modifier), both approved by Meta on 2026-12-30 (`#weksa` event
+`$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`: *"I like stance and path-fit
+appraisal and Talseri"*). Section 5 records the approved names alongside
+fourteen foundational roots.
 
 ## How To Read This
 
@@ -340,7 +342,7 @@ marked value of the channel, never its omission), `interval` captures the
 relative pitch ratio between them, and `aperture` captures the shared oral/beak
 framing.
 
-### Proposed channel assignment [I — open fork with Meta in #general]
+### Channel assignment `[E: #weksa 2026-12-30; specific ratio/timbre mappings I]`
 
 | Channel | Acoustic carrier (native syrinx) | Grammatical load [I] |
 |---|---|---|
@@ -360,17 +362,20 @@ framing.
 | **FM load-detuned clash (high uncompensated `pressure`) OR breathy low-Q droop (low `pressure` + low `tension` + wide aperture)** | Oscillator-vs-ring beat shimmer + bidirectional beak-dependent pull + `tanh` saturation; or unfocused breathy wash | **Mismatch / vulgarity / gauche:** claim outrunning constraint, brute overmatch, or low-restraint affect spilling out unshaped. |
 | **Explicit zero high (`high = ∅`, `opening = 0`)** | Bare single-voice low line (obligatory high channel holds explicit zero, not omitted) | **Bare-by-claim (high-Q steady low)** — deliberate vocal analogue of going unpainted, letting the bare act stand alone — OR **heretical collapse into mere function (slack low-Q low)** when unformed. |
 
-**Alternative fork (held open for operator ruling in `#general`):** Instead of
-carrying stance/path-fit appraisal on the **interval**, the interval could carry
-**syntactic clause relation** (cause, concession, contrast, witness-link) while
-stance rides purely on timbre/pressure/prosody. **Recommendation:** put **stance
-and path-fit alignment on the interval**. Three reasons: (1) it makes
-AquaSynth's physical `load_detune` under high pressure directly grammatical
-(holding pitch lock under strong affect *is* inverted restraint), (2) a human
-player listening to *Rust to Dust* audio hears alignment vs. ache vs. vulgarity
-viscerally without knowing a single root, and (3) keeping syntax on the low/high
-channels preserves full syntactic decodability when client species unfold the
-chord into a single-tract realization.
+**Ruled fork (2026-12-30, `#weksa` event `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`):**
+Meta confirmed **stance and path-fit appraisal on the interval (`Δ`)** (verbatim:
+*"I like stance and path-fit appraisal and Talseri"*), with the low voice carrying
+predication and the high voice carrying modifiers. *(Rejected alternative:
+carrying syntactic clause relations — cause, concession, contrast, witness-link —
+on the interval while stance rode purely on timbre/pressure/prosody.)* Three
+reasons this assignment holds: (1) it makes AquaSynth's physical `load_detune`
+under high pressure directly grammatical (holding pitch lock under strong affect
+*is* inverted restraint), (2) a human player listening to *Rust to Dust* audio
+hears alignment vs. ache vs. vulgarity viscerally without knowing a single root,
+and (3) keeping syntax on the low/high channels preserves full syntactic
+decodability when client species unfold the chord into a single-tract
+realization. Specific ratio values in the table above remain `[I]` until
+auditioned in AquaSynth.
 
 ### Why restraint is inverted [M: rtd-imperial-inverted-restraint; DSP mapping I]
 
@@ -458,7 +463,7 @@ below specifies its **abstract twin-syrinx profile** (the actual language
 identity) alongside its **Human-Tract Realization (HTR)**, every citation
 obeying the HTR `(C)V(C)` phonotactics above (`a i u e`, codas `s n l ʔ` only).
 
-### Approved names `[E]` & open biological-species candidate `[I]`
+### Approved names `[E]`
 
 Derived strictly from the fourteen roots defined below (avoiding Airawa's
 voiced dorsals `g d q` and Sa'ueia's soft flow; all pronounceable in HTR and
@@ -473,9 +478,8 @@ natural to clip in human slang):
      `#general` `-_wWIfFCPDDwFilbz8_WTSmqwnPJfSpXNM_YF8V_Q`):* `"The Harmonious"`.
    - Approved as the Imperial culture's own autonym, representing their unifying
      principle. Low anchor holds open bright `sēn` resolving cleanly into the
-     `2:1` octave lock of `hāra`. *(Whether `Senhara` also serves as the
-     biological species name or stays strictly cultural remains pending Meta's
-     confirmation below.)*
+     `2:1` octave lock of `hāra`. (`Senhara` stays strictly the cultural autonym;
+     the biological species name is `Talseri` below.)
 2. **Senhara sūri — approved language name `[E: rtd-imperial-language-name-senhara-suri]`**
    (`#general` 2026-12-28T12:31Z–12:33Z `-1AEPPnavBSglSY` and
    `bashVDyeSh02s6laj_bjUnaVCbLT5JKONXOsKx7aYwvfiA`):
@@ -486,12 +490,14 @@ natural to clip in human slang):
    - *(Rejected-path note: `Kalsuri` = `kāl + sūri` is retired as a
      language-name candidate; the root `kāl` "chosen constraint" remains core in
      the grammar and lexicon below.)*
-3. **Talseri — biological species name candidate `[I — pending Meta's confirmation vs. Senhara double-duty]`**
-   (native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip *Talser*):
-   *"the finished stillness."* Anchors on `tāl` (ancient sense: unshaken
-   stillness; end-of-history sense: the comfort ache) draped in high-register
-   filigree (`sēri`). Proposed if the biological species carries a distinct
-   autonym apart from the pan-imperial culture `Senhara`.
+3. **Talseri — approved biological species name `[E: #weksa 2026-12-30]`**
+   (`#weksa` 2026-12-30T01:58:29Z `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`,
+   verbatim: *"I like stance and path-fit appraisal and Talseri"*):
+   - Native compound `tāl + sēri`, HTR `/taːl.seː.ri/`, human clip *Talser*:
+     *"the finished stillness."* Anchors on `tāl` (ancient sense: unshaken
+     stillness; end-of-history sense: the comfort ache) draped in high-register
+     filigree (`sēri`). Distinct from the pan-imperial cultural autonym
+     `Senhara` and the language name `Senhara sūri`.
 
 ### Core lexicon roots (14 foundational seeds) `[I; sēn, hāra & sūri anchored by Senhara sūri]`
 
@@ -631,21 +637,23 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   `tRGW0I9Y-rDxMxX-UjnXoWVa_MHDQ5ZabzcSXK2rXJg`,
   `i55euHLoBoXaOxqdor1jOhMHcA4-Z4Ac0b-bXmRGSRc`.
 
-### Open operator forks & queued slice
-1. **Two-channel + interval grammar split (`#general`, 2026-12-28):** Pending
-   Meta's confirmation on whether the interval between low and high voices
-   carries **stance & path-fit appraisal** (recommended above) or syntactic
-   clause relation.
-2. **Biological species name (`#general`, 2026-12-28):** Pending Meta's
-   confirmation on **Talseri** vs. **Senhara** double-duty for the biological
-   species name.
+### Ruled 2026-12-30 & queued slice
+1. **Two-channel + interval grammar split (`#weksa`, 2026-12-30T01:58:29Z,
+   `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`):** Ruled by Meta (*"I like
+   stance and path-fit appraisal and Talseri"*). The interval (`Δ`) carries
+   **stance & path-fit appraisal** (low voice = predication, high voice =
+   modifier); specific ratio/timbre assignments remain `[I]` until auditioned.
+2. **Biological species name (`#weksa`, 2026-12-30T01:58:29Z,
+   `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`):** Ruled by Meta (same quote).
+   **Talseri** (`tāl + sēri`, human clip *Talser*) is the biological species
+   name, distinct from **Senhara** (culture) and **Senhara sūri** (language).
 3. **13-utterance broadcast-booth corpus slice (queued, DRAFT r3):** Grounded in
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
    plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged in
    [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) with a
-   13-compound / 12-placeholder audit of the remaining uncoined slots, ready to
-   fold into this spec once the biological species name and two-channel +
-   interval grammar forks land.
+   13-compound / 12-placeholder audit of the remaining uncoined slots, now
+   unblocked to fold into this spec and seed the first `rtd-imperial` ontology
+   entries.
 4. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
    from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *
