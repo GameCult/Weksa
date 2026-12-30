@@ -65,11 +65,11 @@ rule prose below, never in `when:`.)*
 - **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or `~15:8`) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement).
 
 ### `onto:rtd-imperial:4` (`Layer::Phonology`, `inventory_rev: 3`)
-- **when:** `[Condition { slot: Stance, feature: feature:9, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtMostOrUnset(Grade(300)) }]`
+- **when:** `[Condition { slot: Stance, feature: feature:9, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtMost(Grade(300)) }]`
 - **choice** (`157 B`): `Uncompensated anger spills pressure into FM load_detune, beat roughness, and soft-clip smear. Read this as vulgar collapse (xūs), never righteous bluntness.`
 - **examples:**
   - `"(L: clipped | H: xūs | Δ: FM detuned)"` (`39 B`)
-- **Non-admitted notes:** Uses `AtMostOrUnset(Grade(300))` so unset `restraint` falls into the uncompensated branch rather than silently failing `AtMost`.
+- **Non-admitted notes:** Uses `AtMost(Grade(300))` (not `AtMostOrUnset`) per `weksa-lowering:idea:onto-map.absent-as-zero` ("omission is not a zero reading"), matching `onto:en-US:3` and `onto:ja-JP:3` (`original_corpus.rs:1243, 1287`): an angry packet with unrated `restraint` must not silently fall into tourist-only `xūs` collapse. `AtMostOrUnset` is reserved for negative exclusion guards (`:5`, `:6`, `:7`).
 
 ### `onto:rtd-imperial:5` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:16, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(500)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
