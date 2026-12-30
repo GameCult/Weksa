@@ -185,6 +185,11 @@ class NameTests(unittest.TestCase):
         doc["names"].append({"form": "Gordak", "language": "airawa", "morphemes": ["gor", "dak"]})
         self.assertTrue(any("adjacent consonants 'rd'" in str(f) for f in name_errors(doc)))
 
+    def test_apostrophe_morpheme_joins_cleanly(self):
+        doc = names()
+        doc["names"].append({"form": "Sa'ueiamuna", "language": "saueia", "morphemes": ["sa'ueia", "muna"]})
+        self.assertEqual(name_errors(doc), [])
+
     def test_unknown_language_flagged(self):
         doc = names()
         doc["names"].append({"form": "Kasu", "language": "klingon", "morphemes": ["kasu"]})

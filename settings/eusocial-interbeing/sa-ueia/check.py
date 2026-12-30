@@ -150,7 +150,7 @@ def check_names(table: dict, doc: dict) -> list[Finding]:
         for m in name["morphemes"]:
             if m not in known[lang]:
                 found.append(Finding("error", where, f"morpheme {m!r} is in no {lang} row"))
-        got = join(name["morphemes"])
+        got = join([letters(m) for m in name["morphemes"]])
         if got != letters(name["form"]):
             found.append(Finding("error", where, f"joins to {got!r}, name says {name['form']!r}"))
         found += check_form(name["form"], rules, where, language=lang)
