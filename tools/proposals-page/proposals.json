@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-11-06",
+  "as_of": "2026-12-30",
   "intro": "Weksa drafts ideas for settings and languages that other people own. None of it is canon. Each card says what is proposed, which parts rest on existing material and which parts Weksa made up, and what Weksa needs from you. Answer in one sentence in the project room; you do not need to open the pull request.",
   "proposals": [
     {
@@ -48,12 +48,11 @@
         "'Contempt' is a human-flavoured placeholder grade, not an imperial reading; the empire's value system is Dao and path-fit, not shame or honour.",
         "'Authentic local defiance' is kept as a class the empire could output; whether it survives is undecided.",
         "The four readings of a norm-break (devout, heretical, path-true, gauche) and the path-fit test that picks among them are Weksa's generalisation of Meta's examples.",
-        "Native terms as several context-tagged readings with the chosen gloss recorded separately is Weksa's modelling of Meta's Dao De Jing analogy.",
-        "'Dao' is a placeholder label only; the term has no native name or sound yet."
+        "Native terms as several context-tagged readings with the chosen gloss recorded separately is Weksa's modelling of Meta's Dao De Jing analogy."
       ],
-      "stance": "Weksa is fairly confident the old example was inconsistent with the ruling and that shame/honour is the wrong frame. It is unsure whether four readings are the right set, and how a commentator tells path-true from gauche by conduct alone.",
+      "stance": "Weksa is fairly confident the old example was inconsistent with the ruling and that shame/honour is the wrong frame. The concept now carries the Senhara sūri root hāra (Dao, trodden way). The main open question is how a restrained panel host holding both affection and contempt reads and sounds (dao-ontology.md §5).",
       "forks": [
-        "Should 'authentic local defiance' stay as one of the empire's reading classes, or be dropped or renamed?",
+        "When a Talseri host feels both affection (moved by sincerity) and contempt (superior polish) under high restraint, does warm admiration lead or cool condescension?",
         "Is 'path-true' versus 'gauche' the right split, or is fit a matter of degree?",
         "Does the same path-fit test cover obscenity and other norm-breaking, or only going unpainted?"
       ]
@@ -69,7 +68,7 @@
       "what": "The word checker now enforces Deru's 2026-11-06 phonotactic rules for both languages, can check whole proposed names built from word-pieces, and the naming briefs record Deru's answers (settled) apart from Weksa's readings (invented).",
       "evidence": [
         "Deru's rules: no two consonants adjacent, no two identical vowels adjacent, k and never q, for Airawa and Sa'ueia.",
-        "31 tests pass; every name in the names file checks clean.",
+        "33 tests pass; every name in the names file checks clean.",
         "Of the earlier candidate names, only Sauwele passes, and it is too close to Sa'ueia."
       ],
       "invention": [
@@ -84,29 +83,29 @@
     },
     {
       "id": "rtd-notes",
-      "title": "Rust to Dust: open design questions in the language notes",
+      "title": "Rust to Dust: Senhara sūri (imperial language) design & corpus slices",
       "repo": "Weksa",
       "pr": null,
       "url": "https://eureka.gamecult.org/forge/GameCult/Weksa/src/branch/main/settings/rust-to-dust/imperial/language-design.md",
-      "status": "draft on main (r0), not ruled",
+      "status": "partially ruled (2026-12-28 & 2026-12-30); specific ratios/timbres and corpus drafts remain proposal",
       "owner": "Rust to Dust setting owner",
-      "what": "A first draft of how the empire's language might work: its sound shape, how it splits ideas like victory, mastery, spectacle and vulgar overmatch, and how decoration works as its central metaphor (address, insult, praise, grief). It is written so a program could choose words from facts about a scene, not from English glosses.",
+      "what": "Design notes, HTR checker, broadcast slice (13 utterances), panel-and-pub slice, and draft ontology rules for Senhara sūri, the shared imperial language of Rust to Dust. The species name (Talseri), culture name (Senhara), language name (Senhara sūri), and twin-syrinx interval role (Δ carries stance and path-fit appraisal) are now ruled; exact acoustic ratios, timbres, and new roots remain draft.",
       "evidence": [
-        "Tight, composed sound and 'constraint is mastery' come from the setting source.",
-        "The list of distinctions (unpainted as shame, danger, contempt, purity; resistance as threat, folk art, breakout talent) comes from the source and the battle-royale commentary."
+        "Approved names (2026-12-28 & 2026-12-30): Talseri (biological species, tāl + sēri), Senhara (culture, sēn + hāra), and Senhara sūri (language, sēn + hāra + sūri; 'The Harmonious' / 'Harmonious Speech' are approximate English cultural-translation handles).",
+        "Approved grammar split (2026-12-30): low voice carries predication, high voice carries modifier, and the twin-syrinx interval (Δ) carries stance and path-fit appraisal.",
+        "Human-Tract Realization (HTR) is the single-voiced unfolded adapter; check_htr.py validates 26 stems (14 foundational + 12 draft_v2), 15 broadcast rows, 4 panel rows, and 18 C1.C1 boundaries with 0 errors (15/15 unit tests).",
+        "Live Rust to Dust match lines observed in rtd-nibu-vs-weksa-1 feed live-match-broadcast-corpus.md and broadcast-corpus-slice-draft.md."
       ],
       "invention": [
-        "The sound inventory (voiceless stops, held fricatives) is a draft, and the reptilian vocal tract is the weakest-supported choice.",
-        "Decoration-as-metaphor in grammar is the draft's strongest invention and the easiest to overrule.",
-        "The breakdown of victory, mastery, spectacle and overmatch is a hypothesis.",
-        "Grades and words named after human shame, honour, contempt or vulgarity in this draft are placeholders for imperial readings not yet defined."
+        "Specific interval ratios and timbres (such as 3:2, 2:1, and slow shimmer vs. semitone-off-octave ache-rub) are draft hypotheses awaiting AquaSynth audition.",
+        "The 12 quarantined draft_v2 stems, 13 A1/A2 broadcast compounds, and 10 ontology-draft.md selector rules are drafts pending ruling and Rust admission.",
+        "All 26 current stems fall into heavy-initial trochee templates (17 CV̄.CV + 9 CV̄C), so vowel length currently acts as a prosodic cue rather than lexical contrast."
       ],
-      "stance": "Weksa thinks the decoration metaphor is the most promising idea here and also the least backed by the source. Treat the whole draft as overrulable.",
+      "stance": "The naming layer and dual-channel grammar split are now solid and reflected in rtd-site Lore. The remaining forks are narrow: settling the mixed affection+contempt panel pairing, deciding whether new roots keep the heavy-initial trochee template, and auditioning the Δ ratios in AquaSynth.",
       "forks": [
-        "Does the empire's language really talk about grief and obligation as things worn, like decoration?",
-        "Is 'mastery = victory plus chosen constraint' what the setting means, or is something missing?",
-        "Which human distinctions should this language collapse, and which should it force speakers to make?",
-        "Do you want the empire to misread distributed cooperation as noise, or as one performer's act?"
+        "In the panel-show rant pivot (affection + contempt under high restraint), does warm admiration lead or cool condescension?",
+        "Before coining new roots like 'sing' for the pub ending beat, keep the CV̄.CV / CV̄C trochee template or open short-initial stems?",
+        "Does the decoration metaphor extend into everyday obligation and grief, or stay closer to public performance and rank?"
       ]
     },
     {
