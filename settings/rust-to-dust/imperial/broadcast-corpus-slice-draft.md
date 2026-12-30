@@ -266,15 +266,25 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
 
 ## Numeric Grade Calibration Against `ontology-draft.md` (r2)
 
-`docs/interlingua-standard.md` defines `Grade` as integer permille `0..=1000` with no named qualitative labels. Across the existing `en-US` and `ja-JP` test suites (`crates/weksa/tests/original_corpus.rs:1235-1293`), **`600`** is the pinned primary firing floor (`599` is the tested off-by-one non-firing boundary; `restraint <= 300`; `certainty >= 800`).
+`docs/interlingua-standard.md` defines `Grade` as integer permille `0..=1000` with no named qualitative labels. In the existing `en-US` and `ja-JP` threshold tests (`crates/weksa/tests/original_corpus.rs`, shared grid at `L1192`: `[None, 0, 300, 500, 599, 600, 700, 799, 800, 1000]`; `ja_seed_pairs_never_co_select` at `L1218-1252`; `en_us_seed_pairs_never_co_select` at `L1264-1295`; `scene_entries_never_co_select_in_a_layer` at `L1304-1367`), `600`/`599` is the tested threshold for `en-US:3,:5,:8` and `ja-JP:5,:7,:8`, whereas `ja-JP:3` (anger) fires at `700`/`699` (`L1225`, `L1241`) and `ja-JP:12` (intimacy) requires `700` (`L1355`). Those tests check rule thresholds rather than qualitative labels, and neither `750` nor `900` appears in `original_corpus.rs`.
 
 Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r2, `:1–:10`):
 
-- **`low=300, moderate=500, high=700, maximum=900`:** `:3` fires on `9/13` lines; `:4`, `:5`, `:6`, and `:7` fire on **`0/13`** lines.
-- **`low=300, moderate=600, high=750, maximum=900`** *(matches `original_corpus.rs`)*:
+- **`low=300, moderate=500, high=700, maximum=900` (`[I]`):** `:1` and `:2` fire on `13/13`; `:3` fires on `9/13`; `:4`, `:5`, `:6`, and `:7` fire on **`0/13`**; `:8`, `:9`, and `:10` fire on `0/13` (Scene-gated).
+- **`low=300, moderate=600, high=750, maximum=900` (draft `[I]` calibration chosen to cross the `600` floor):**
+  - `:1`, `:2` (unconditional): `13/13`
   - `:3` (inverted restraint): `13/13`
+  - `:4` (uncompensated anger smear): `0/13` (dry broadcast booth never loses its temper)
   - `:5` (restrained warmth, `3:2`/`4:3`): `#3 ExemplarWakeup`, `#6 QuickBolt`, `#9 Elimination (contender)`, `#12 PatronSponsorship`
   - `:6` (restrained sorrow, `~15:8` `tāl`): `#10 Victory`
   - `:7` (restrained contempt, `2:1`): `#2 TouristPull`, `#4 PatronClearance`
-  - `:4` (uncompensated anger smear): `0/13` (dry broadcast booth never loses its temper)
-- **Open packet field gap for `:8` (public verdict `lāʃa`):** `:8` currently fires `0/13` because the qualitative packet sketches above omit `Discourse.certainty` (`feature:7 >= 800`) and `Scene.in_group` (`feature:21 == false`). Add both fields explicitly when promoting these 13 sketches to typed JSON packets.
+  - `:8` (public verdict `lāʃa`): `0/13` (see split runtime contract below)
+  - `:9`, `:10` (Scene-gated): `0/13` (no `Scene` document in qualitative packet sketches)
+- **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (4 unmodeled clashes):**
+  1. `#2 TouristPull`: `:3` + `:7` require a dry `2:1` lock, clashing with `FM → 3:2`.
+  2. `#3 ExemplarWakeup`: `:5` selects `3:2`/`4:3`, clashing with `9:4–5:2 → ~15:8` (driven by unmodeled `awe[I]`).
+  3. `#5 ChassisSwap`: `:3` enforces a clean `Δ` lock on `moderate=600` restraint, clashing with the `FM → 4:3` dip.
+  4. `#12 PatronSponsorship`: `:5` selects `3:2`/`4:3`, clashing with `~15:8 (+FM)` (driven by unmodeled `longing_ache[I]`).
+- **Runtime contract gap for `:8` (public verdict `lāʃa`), split by owner:** `Packet` JSON (`docs/interlingua-standard.md:119-131`, V8 `L154`) has **no `Scene` slot** — placing `Scene.in_group` (`feature:21`) inside `Packet` JSON fails V8. `Scene` features live strictly in `SpeakerStateStore` (`crates/weksa/src/speaker.rs:4`) and enter `LoweringInput` via `LoweringInput::with_scene` (`crates/weksa/src/validate.rs:750-799`), which returns `SceneRead::NoAddressee` (`validate.rs:773-776`) unless `discourse.addressee` matches a relation in the `Scene` document. When promoting these 13 sketches to typed artifacts:
+  - **(a) `Packet` JSON:** add `Discourse.certainty >= 800` (`feature:7`) and an explicit `discourse.addressee` referent (e.g. `ring_gallery`).
+  - **(b) `SpeakerStateStore`:** record a `Scene` document with `feature:21 = Flag(false)` on the broadcaster → gallery relation, read via `LoweringInput::with_scene`.
