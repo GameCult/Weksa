@@ -32,10 +32,10 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 - **`L` clarity / aperture `[I]`:** `[direct: steady high-Q L; aperture: open]`
 - **Surface bundle `[I]`:**
   - Clause 1 (`H` voiced): `L`: `[UNCOINED: welcome/present]` + `tūru` (single-tract guest) + `lāʃa` (public witness) `||` `H`: `sēri` (light decorative frame) + `mēla` (staged spectacle) | `Δ`: `3:2` (grounded warmth, restrained)
-  - Clause 2 (`H = ∅`, isolated): `∅[nūl]` (explicit note of guest's unadorned state, `opening = 0`) | `Δ`: `∅` (undefined on a single voice)
-- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: welcome/present] tūru lāʃa || sēri mēla; ∅[nūl]`
+  - Clause 2 (`H = ∅`, isolated): `L`: `tūru` (bare low anchor) `||` `H`: `∅[nūl]` (explicit note of guest's unadorned state, `opening = 0`) | `Δ`: `∅` (undefined on a single voice; `nūl` closes `H` while leaving `L` voiced per `language-design.md` §5)
+- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: welcome/present] tūru lāʃa || sēri mēla; tūru || ∅[nūl]`
 - **`ontology-draft.md` trace:** `:1` (always), `:2` (direct steady high-Q), `:3` (`restraint >= 600`), `:5` (`affection >= 600 && restraint >= 500 && contempt <= 599`), `:8` (`certainty >= 800 && in_group == false && restraint >= 600`), `:10` (`in_group == false && relative_status == "above"`). **All six fire.**
-- **Subtle tension on `:5`:** Even when `H ≠ ∅`, `:5` unconditionally asks for earnest grit (`sīra` or `kēn`) — which fits a gritty contender duel better than a polished studio host introducing a guest with `sēri`. `:5` should make `sīra`/`kēn` optional rather than mandatory.
+- **Resolved r1 tension on `:5`:** Against `ontology-draft.md` r1, `:5` unconditionally requested earnest grit (`sīra` or `kēn`) even when `H ≠ ∅`, which clashed with a polished studio host introducing a guest with `sēri`. Caught against r1 and resolved in `ontology-draft.md` r2 (`e2c3bf86`), where `sīra`/`kēn` is optional.
 - **Note on `:10`:** Because the host is speaking down in standing (`above`) to an out-group human, qualifiers stay explicit without forcing the Talseri host to speak linearly herself.
 
 ### `#P2` The father's rant *(input speech act, human English — not native Senhara sūri)*
@@ -44,6 +44,7 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 - **Packet sketch (`inventory.cc` rev 3):**
   - `Stance`: `anger: 750`, `contempt: 700`, `affection: 0`, `sadness: 200`, `restraint: 200` (if rated low; note that under `9f1921b` `AtMost(Grade(300))`, an *unset* `restraint` does not trigger `:4` at all)
   - `Scene`: `in_group: false`, `intimacy: 100`, `relative_status: "below"`
+- **Live `en-US` `ontology::select` collision trace:** Running live `data/ontology/ontology.cc` on `#P2` selects **`onto:en-US:1, :2, :3, :10`**. `onto:en-US:10` (`relative_status == "below" && in_group == false`) mandates indirect polite deference and titles, while `:3` instructs anger to stay inside the listener-relation politeness frame — directly colliding with an unrestrained anti-imperial rant (by contrast, `#S1` selects `onto:en-US:1, :2, :4, :6, :12` cleanly). This surfaces a real `en-US` ontology gap: `:10` lacks a low-restraint / high-contempt override, or `#P2` must explicitly represent the speaker refusing the `below` deferential frame.
 - **Why the host does *not* read it as `xūs`:** Under `dao-ontology.md` §2, uncompensated anger in an *imperial tourist* collapses into vulgar FM smear (`xūs`). In a *human* whose path is shaped by scarcity and war, the host infers that the uncompensated anger serves the actor's own path (`path-true`, not `gauche`) — raw friction (`kēn`) rather than bought excess (`xūs`).
 - **Layer boundary note:** `onto:rtd-imperial:4` (`anger >= 600 && restraint <= 300 → xūs`) does **not** run on `#P2` because `#P2`'s target language is `en-US`; if the same packet were ever lowered into `rtd-imperial`, flat `:4` cannot distinguish a path-true speaker from a tourist collapse because speaker-path belongs in `Speaker` / the GF planner (`dao-ontology.md` §4). (In `#P3`, the utterer is the *host*, so `:4` does not fire on the host.)
 
@@ -78,8 +79,8 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 - **`L` clarity / aperture `[I]`:** `[inferred: breathy shimmer L; aperture: open]`
 - **Surface bundle `[I]`:**
   - Clause 1 (`H` voiced): `L`: `[UNCOINED: mean/hold]` + `hāra` (actor's own path) `||` `H`: `kēn` (real friction, NOT an inference marker) | `Δ`: `3:2` ↔ `~15:8` (same mixed panel pairing as `#P3`)
-  - Clause 2 (`H = ∅`, isolated): `∅[nūl]` (unperformed / bare, read as `path-true` rather than `gauche`) | `Δ`: `∅`
-- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: mean/hold] hāra || kēn; ∅[nūl]`
+  - Clause 2 (`H = ∅`, isolated): `L`: `hāra` (held bare low anchor) `||` `H`: `∅[nūl]` (unperformed / bare, read as `path-true` rather than `gauche`) | `Δ`: `∅` (`nūl` closes `H` while leaving `L` voiced per `language-design.md` §5)
+- **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: mean/hold] hāra || kēn; hāra || ∅[nūl]`
 - **`ontology-draft.md` trace:** `:1`, `:2` (**inferred → low-pressure breathy shimmer on `L`**), `:3`, `:10`. `:8` does *not* fire (`certainty: 650 < 800`), keeping the inference distinct from a formal gallery verdict (`lāʃa`). Because neither `:5`, `:6`, `:7`, nor `:8` fires, **`Δ` is left genuinely unset** on `#P4` (unlike `#P3`, where `:8` falls back to `2:1`).
 - **Key semantic distinction:** The host's *own* breathy shimmer marks *evidentiality* (`inferred`), while `kēn` marks the *quality of the friction*. Humans hearing the HTR miss the shimmer completely and assume the host is declaring certainty.
 
@@ -123,19 +124,19 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
   - `H`: **`∅` (`rūn`, explicit grammatical zero)** — no broadcast commentary, no gilt, no verdict
   - `Δ`: **undefined when `H = ∅`** (single low voice only)
 - **HTR sketch (linear unfolding, `L || H`):** `[UNCOINED: lower/quiet] mēla [UNCOINED: sing] || ∅[rūn]`
-- **`ontology-draft.md` r1 trace (contradiction caught for r2):**
-  - Fires: `:1` (`H: ∅` allowed), `:2` (direct), `:5` (`affection: 650 >= 600 && restraint: 550 >= 500 && contempt: 0 <= 599` → **"leans `Δ` onto grounded consonance (`3:2` or `4:3`)"**), `:9` (`in_group == true && intimacy: 800 >= 650` → **"narrow muted shared aperture, warm low-pressure `L`, optional explicit `high = ∅`"**).
-  - **Falsification finding:** `:5` (and likewise `:3`, `:6`, `:7`, `:8` when they assume two active voices) assumes a live `Δ` ratio, while `:9` permits `H = ∅` (`rūn`). **When `H = ∅`, there is no second frequency `f_high`, so `Δ = f_high / f_low` does not exist.** Moreover, `:5` unconditionally calls for `sīra`/`kēn` grit and steady `L`, which clashes with soft, unperformed `rūn` warmth even when `H ≠ ∅`.
+- **`ontology-draft.md` r1 trace (caught against r1; resolved in r2 `e2c3bf86`):**
+  - Fires under r1: `:1` (`H: ∅` allowed), `:2` (direct), `:5` (`affection: 650 >= 600 && restraint: 550 >= 500 && contempt: 0 <= 599` → requested `Δ` on `3:2` or `4:3`), `:9` (`in_group == true && intimacy: 800 >= 650` → `"narrow muted shared aperture, warm low-pressure L, optional explicit high = ∅"`).
+  - **Falsification finding (now resolved on `origin/main` @ `e2c3bf86`):** Under r1, `:5` (and likewise `:3`, `:6`, `:7`, `:8` when assuming two active voices) demanded a live `Δ` ratio even though `:9` permitted `H = ∅` (`rūn`), where `f_high` does not exist. In addition, r1's `:5` unconditionally requested `sīra`/`kēn` grit and steady `L`, clashing with soft `rūn` warmth. Both defects are resolved in `ontology-draft.md` r2 (`e2c3bf86`).
 
 ---
 
-## Summary of Falsification Findings Against `ontology-draft.md` (r1)
+## Summary of Falsification Findings Against `ontology-draft.md` (r1 → r2 `e2c3bf86`)
 
-| # | Utterance | What broke or went missing | Owner / next step |
+| # | Utterance | What broke or went missing | Status / owner |
 |---|---|---|---|
-| 1 | `#P2` | Target language is `en-US` so `:4` does not run; if lowered into `rtd-imperial`, flat `:4` (`anger >= 600 && restraint <= 300 → xūs`) cannot separate path-true anger from tourist collapse (unset `restraint` stays silent after `9f1921b`). | Expected boundary: speaker path belongs in `Speaker` / GF planner (`dao-ontology.md` §4), not flat `:4`. |
-| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. On `#P3`, `:8` silently defaults `Δ` to `2:1`; on `#P4`, `Δ` stays truly unset. | `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
-| 3 | `#E1`, `#P1` | `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` all assume live `Δ` even though `:1` and `:9` allow `H = ∅` (`rūn` / `nūl`), where `Δ = f_high / f_low` is undefined. Additionally, `:5` requires `sīra`/`kēn` grit and steady `L`, clashing with both `#P1` (`sēri`) and `#E1` (`rūn`). | Amend `ontology-draft.md` in r2 so `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` fall back to `L`-only realization when `H = ∅`, and keep `sīra`/`kēn` optional on `:5`. |
+| 1 | `#P2` | Target language is `en-US` (not `rtd-imperial`). Live `data/ontology/ontology.cc` selects `onto:en-US:1, :2, :3, :10`, colliding polite deference (`:10`) with an unrestrained anti-imperial rant. If lowered into `rtd-imperial`, flat `:4` (`anger >= 600 && restraint <= 300 → xūs`) also cannot separate path-true anger from tourist collapse (unset `restraint` stays silent after `9f1921b`). | **Open:** `en-US:10` needs a low-restraint/contempt override (or explicit frame refusal); `rtd-imperial` speaker path belongs in `Speaker` / GF planner (`dao-ontology.md` §4). |
+| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. On `#P3`, `:8` silently defaults `Δ` to `2:1`; on `#P4`, `Δ` stays truly unset. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
+| 3 | `#E1`, `#P1` | Under r1, `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` assumed live `Δ` even though `:1` and `:9` allow `H = ∅` (`rūn` / `nūl`), where `Δ = f_high / f_low` is undefined; `:5` also required `sīra`/`kēn` grit and steady `L`, clashing with `#P1` (`sēri`) and `#E1` (`rūn`). | **Resolved in `ontology-draft.md` r2 (`e2c3bf86`, PR #108):** `:1`, `:3`, `:5`, `:6`, `:7`, `:8` now carry explicit `H = ∅` fallbacks and optional `:5` grit. |
 
 ## Uncoined Slots Surfaced (Do Not Mint Yet)
 
