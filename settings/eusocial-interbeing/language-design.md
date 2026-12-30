@@ -79,10 +79,13 @@ on socially important forms. The point is not harshness for its own sake. The
 point is that claims, permissions, borders, and obligations should land with
 weight.
 
-Current scratch name: **Druzkai**, with trilled `r` and `z` pronounced as a
-voiced postalveolar fricative /zh/ [ʒ]. The name is being considered for a
-Zyphos Face drawn from a non-imperial Airawa archival/fungal-road tradition: an
-archivist shaped by memory as kinship, not content.
+Pre-ruling scratch name: **Druzkai**, with trilled `r` and `z` pronounced as a
+voiced postalveolar fricative /zh/ [ʒ] (violates Deru's 2026-11-06
+no-adjacent-consonants rule on `dr` and `zk`; see
+[zyphos-name-briefs.md](./zyphos-name-briefs.md#derus-answers-2026-11-06-settled-by-deru-relayed-not-a-recorded-ruling)).
+The name was drafted for a Zyphos Face drawn from a non-imperial Airawa
+archival/fungal-road tradition: an archivist shaped by memory as kinship, not
+content.
 
 ## Sa'ueia Pressures
 
