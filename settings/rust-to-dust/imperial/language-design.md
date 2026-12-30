@@ -306,6 +306,32 @@ syllables:
 | Simultaneous Low + High chord | Sequential two-syllable or compound fold (low carrier first, high qualification unfolded after), losing simultaneity |
 | Interval & pitch lock | Monophonic pitch contour and vowel length (lossy; why modified clients prize vocal implants) |
 
+**Inter-morphemic compound boundaries in HTR `[I]`:**
+Because HTR forbids tautosyllabic clusters while allowing codas `s n l ʔ`, linear
+unfolding produces `Coda.Onset` junctions across morpheme boundaries (already
+attested in `Senhara` `/seːn.haː.ra/`):
+- **Identical continuant boundaries (`l.l`, `n.n`, `s.s` → held `[C₁ː]`):** Do
+  *not* degeminate or insert an epenthetic vowel. Degemination erases the first
+  stem's coda (blurring `tāl-lāʃa` toward `*tālāʃa` and `xūs-sēn` toward
+  `*xūsēn`), whereas HTR already realizes sonorants and fricatives as sustained
+  holds (`l n` harmonic hold, `s` *short or held* turbulence). Realize `C₁.C₁`
+  in fluent HTR as a single held articulation `[C₁ː]` (e.g. `tāl-lāʃa`
+  `/taːlːaːʃa/`, `xūs-sēn` `/xuːsːeːn/`, `sēn-nūl` `/seːnːuːl/`), and in slow
+  citation register as a re-articulated boundary `[C₁.C₁]` (`/taːl.laː.ʃa/`).
+  Hyphenated orthography preserves the morpheme cut.
+- **Identical glottal boundary (`ʔ.ʔ`):** No stem in the current 26-stem set
+  begins with `ʔ`, so `ʔ.ʔ` is unattested. If a `ʔ`-initial stem is coined,
+  hold-lengthening collapses into silence; realize `ʔ.ʔ` as a brief glottal
+  closure break `[ʔ.ʔ]` rather than collapsing to `[ʔ]`.
+- **Heterorganic boundaries (`n.h`, `n.k`, `l.k`, `l.m`, `l.h`, `s.l`):** Stay
+  transparent and unassimilated in standard/citation HTR (`sēn.hā.ra`,
+  `kāl.mē.la`, `sēn.kāl`). Casual human place assimilation (e.g. `n.k → [ŋ.k]`)
+  is phonetic drift only and never alters the underlying stem.
+- **Cost accepted:** Linear HTR compounds run longer when a continuant doubles
+  across a boundary, and learners must hear singleton `[l]` vs. held `[lː]`.
+  That trade keeps morpheme identity intact without adding segments or
+  epenthetic vowels.
+
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
 (conversational sketch, `"I think ... I'm sure"`, `@meta:gamecult.org`):
@@ -666,8 +692,10 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    The 26-stem set (14 foundational + 12 quarantined `draft_v2` placeholders)
    is phonotactically verified (`13/13` HTR consonants, 0 `draft_v2` `d<=1`
    collisions, 3 foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`);
-   remaining lexical items before promotion are the inter-morphemic `l.l`
-   boundary in `tāl-lāʃa` and AquaSynth audition. The first 10 target-projection
+   the HTR inter-morphemic `C₁.C₁` boundary rule (`tāl-lāʃa` and the other 17
+   identical-boundary pairs across the 26-stem set) is drafted in Section 2 as
+   held `[C₁ː]` (`[I]`, no degemination/epenthesis). The remaining gate before
+   lexical promotion is AquaSynth audition. The first 10 target-projection
    ontology seed entries (r1, pending live store admission behind
    `weksa-lowering:ruling:conlang-start-answer`) are staged in
    [`ontology-draft.md`](ontology-draft.md).

@@ -189,7 +189,7 @@ Keeping the 14-root boundary strict in utterances #1–#13 above, this section p
 |---|---|---|---|
 | `boundary/perimeter` | `kāl-mēla` | spectacle's chosen limit / ring-line | 4, 8 |
 | `gilded/spectator` | `sēri-lāʃa` (or `xūs-lāʃa` derogatory) | filigree-watcher / excess-watcher (Claimant tier) | 2 |
-| `patron` | `tāl-lāʃa` *(inter-morphemic `l.l` degemination rule TBD)* | stillness-watcher (padded privilege observing grit) | 4, 12 |
+| `patron` | `tāl-lāʃa` *(HTR held geminate `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`; see `language-design.md` §2 `[I]`)* | stillness-watcher (padded privilege observing grit) | 4, 12 |
 | `exemplar` | `kēn-sēn` | polish earned through real resistance | 3 |
 | `restore/keep` | `sēn-kāl` | re-finish and hold the limit | 8 |
 | `sanction/claim` | `lāʃa-kāl` | witnessed / decreed constraint | 13 |
@@ -225,4 +225,4 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 | **`kīʔ`** | `fasten` *(also stem for A2 `rūn-kīʔ`)* | lock / fasten / bolt together | hard onset snapping cleanly into sharp glottal lock |
 | **`hēsu`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
 
-*Verification note:* Re-checked directly by script across all 26 stems (14 foundational + 12 `draft_v2`): `13/13` HTR consonants covered (`h k l m n r s t x z ʃ ʒ ʔ`), **0** length-stripped Levenshtein `<= 1` collisions involving any `draft_v2` stem or `Senhara`/`Talseri` (the only 3 `d <= 1` pairs are the foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`). Densest `d == 2` neighbor is `lūra` (6 neighbors). None of these 12 `draft_v2` roots are promoted to `language-design.md` yet; they stay quarantined here as working placeholders pending AquaSynth audition, lexical promotion, and settling the inter-morphemic `l.l` boundary in `tāl-lāʃa`.
+*Verification note:* Re-checked directly by script across all 26 stems (14 foundational + 12 `draft_v2`): `13/13` HTR consonants covered (`h k l m n r s t x z ʃ ʒ ʔ`), **0** length-stripped Levenshtein `<= 1` collisions involving any `draft_v2` stem or `Senhara`/`Talseri` (the only 3 `d <= 1` pairs are the foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`). Densest `d == 2` neighbor is `lūra` (6 neighbors). Across the 26-stem set, 9 stems are coda-final (`tāl kēn kāl sēn nūl xūs rūn xīl kīʔ`) and 18 ordered two-stem compounds hit an identical `C₁.C₁` boundary (`l.l` × 8, `n.n` × 6, `s.s` × 4; `ʔ.ʔ` × 0 because no stem starts with `ʔ`). All 18 follow the `[I]` held boundary geminate rule in `language-design.md` §2 (`C₁.C₁ → [C₁ː]`, no degemination or epenthesis). None of these 12 `draft_v2` roots are promoted to `language-design.md` yet; they stay quarantined here as working placeholders pending AquaSynth audition and lexical promotion.
