@@ -1,4 +1,4 @@
-# Senhara sūri (`rtd-imperial`) Ontology Seed Draft (r1)
+# Senhara sūri (`rtd-imperial`) Ontology Seed Draft (r2)
 
 Status: **Draft for review (not yet admitted to `data/ontology/ontology.cc`).**
 Live `rtd-imperial` store admission and Rust work remain gated on
@@ -15,7 +15,7 @@ Matches `crates/weksa/src/ontology.rs` and `store.rs`:
 
 - **`language`:** `rtd-imperial` (passes `is_language_tag`)
 - **`inventory_rev`:** `3`
-- **`annotator`:** `Model { family: Google, generator: "weksa-face (draft r1, pending admission)" }`
+- **`annotator`:** `Model { family: Google, generator: "weksa-face (draft r2, pending admission)" }`
 - **`layer`:** `Layer::{Lexicon, Grammar, Discourse, Phonology, Orthography}`
 - **`when`:** `Vec<Condition>` over the four singleton slots (`Stance | Discourse | Scene | Speaker`) using exact Rust `Test` variants: `AtLeast(Grade(n))`, `AtMost(Grade(n))`, `AtMostOrUnset(Grade(n))`, `Is(Flag(bool))`, `Is(Option(OptionLabel("...")))`.
 - **`choice`:** `<= 200` UTF-8 bytes. Runtime instruction only; zero Matrix IDs, zero quotes, zero provenance prose.
@@ -44,10 +44,10 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:1` (`Layer::Grammar`, `inventory_rev: 3`)
 - **when:** `[]`
-- **choice** (`169 B`): `Carry predication on L, modifiers and standing on H, stance and path-fit on Δ (f_high/f_low), and framing on shared aperture. Mark absent H as explicit ∅ (opening=0).`
+- **choice** (`175 B`): `Carry predication on L, modifiers and standing on H, stance and path-fit on Δ (f_high/f_low; omit if H=∅), and framing on shared aperture. Mark absent H as ∅ (opening=0).`
 - **examples:**
   - `"(L: act | H: ∅ | Δ: 2:1 | aperture: open)"` (`44 B`)
-- **Non-admitted notes:** Encodes `weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `high-imperial-voice-split`. Unmarked baseline sketch `[I]`: `(L, H, Δ=2:1, aperture=open)`.
+- **Non-admitted notes:** Encodes `weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `high-imperial-voice-split`. Unmarked baseline sketch `[I]`: `(L, H, Δ=2:1, aperture=open)`. r2 clarifies that `Δ = f_high / f_low` is omitted when `H = ∅` (`rūn` / `nūl`), since a single voice carries no interval ratio.
 
 ### `onto:rtd-imperial:2` (`Layer::Discourse`, `inventory_rev: 3`)
 - **when:** `[]`
@@ -59,7 +59,7 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:3` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
-- **choice** (`173 B`): `Inverted restraint: actively compensate tension to hold the target interval Δ clean against load_detune. Do not flatten affect into understatement; held lock is discipline.`
+- **choice** (`167 B`): `Inverted restraint: compensate tension to hold Δ (or steady L if H=∅) clean against load_detune. Do not flatten affect into understatement; held lock is discipline.`
 - **examples:**
   - `"(L: crisp gate | Δ: locked target | FM: none)"` (`46 B`)
 - **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or `~15:8`) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement).
@@ -73,10 +73,10 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:5` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:16, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(500)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
-- **choice** (`152 B`): `Restrained warmth leans Δ onto grounded consonance (3:2 or 4:3) with steady L anchor and earnest grit (sīra or kēn). Avoid soft hedging or pet names.`
+- **choice** (`136 B`): `Restrained warmth leans Δ to 3:2 or 4:3 (or warm steady L if H=∅) with earnest grit (sīra or kēn). Avoid soft hedging or pet names.`
 - **examples:**
   - `"(L: steady | H: sīra + kēn | Δ: 3:2)"` (`39 B`)
-- **Non-admitted notes:** Excludes `contempt >= 600` (`AtMostOrUnset(599)`) so it never collides with `:7`. For the mixed `affection >= 600 && contempt >= 600 && restraint >= 600` panel-host pairing (`rtd-imperial-inverted-restraint`), see Deliberately Omitted & Open Gaps below (`dao-ontology.md` §5 leaves `contempt + affection` unsettled). Ratio values `[I]`.
+- **Non-admitted notes:** Excludes `contempt >= 600` (`AtMostOrUnset(599)`) so it never collides with `:7`. r2 adds the `H = ∅` fallback so `:5` co-selects cleanly with `:9` (`rūn` intimate speech, e.g., `#E1` in `panel-and-pub-corpus-slice-draft.md`). For the mixed `affection >= 600 && contempt >= 600 && restraint >= 600` panel-host pairing (`rtd-imperial-inverted-restraint`), see Deliberately Omitted & Open Gaps below (`dao-ontology.md` §5 leaves `contempt + affection` unsettled). Ratio values `[I]`.
 
 ### `onto:rtd-imperial:6` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
