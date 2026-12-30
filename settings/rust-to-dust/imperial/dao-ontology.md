@@ -157,12 +157,12 @@ patronizingly with `mēla`).
 
 | Term | Reading context (source line) | `en-US` `chosen_gloss` | Why it is a choice, not the meaning |
 |---|---|---|---|
-| `kāl` | voluntarily chosen asymmetry on `H` ([broadcast #13a](broadcast-corpus-slice-draft.md), `kāl-kēn`) | "constrained-duel" | Pairs constraint with `kēn` (mastery from nothing); keeps discipline separate from mere rulebook. |
-| `kāl` | externally imposed ring limit ([broadcast #13a](broadcast-corpus-slice-draft.md), `lāʃa-kāl`) | "decreed-limit" | Same root under `lāʃa` (public decree); English splits "chosen handicap" vs. "decree", while Senhara sūri holds both in one stem. |
-| `mēla` | broadcast absorbed into studio admiration ([panel #P3](panel-and-pub-corpus-slice-draft.md)) | "spectacle" | Carries mixed admiration and contempt (`3:2` ↔ off-`2:1` ache); HTR drops the alternation. |
-| `mēla` | live broadcast muted without judgment ([pub #E1](panel-and-pub-corpus-slice-draft.md), `tāl-mēla`) | "still-spectacle" (context: turning down the TV) | Zero contempt toward `mēla`; lowering the volume only makes room for `rūn`. |
-| `tūru` | guest introduced live ([panel #P1](panel-and-pub-corpus-slice-draft.md)) | "single-tract guest" | Names vocal morphology (`tūru` vs. twin-syrinx `sūri`), not outsider rank. |
-| `tūru` | outmatched duel target ([broadcast #13a](broadcast-corpus-slice-draft.md)) | "single-tract" (contrasted with `kāl sēn`) | Same morphology contrast, tilted by arena framing against an imperial sanction. |
+| `kāl` | bare stem on `H` for voluntary handicap ([broadcast #3](broadcast-corpus-slice-draft.md)) | "chosen constraint" | Pairs constraint with `kēn` (earnest friction); compound echo on `L` in `#13a`: `kāl-kēn` ("constrained-duel"). |
+| `kāl` | bare stem on `H` for ring boundary or imposed sanction ([broadcast #4](broadcast-corpus-slice-draft.md); [#13a](broadcast-corpus-slice-draft.md)) | "rule/boundary" (#4) / "enforced constraint" (#13a) | Same stem for imposed limit rather than voluntary craft; compound echo on `L` in `#13a`: `lāʃa-kāl` ("decreed-limit"). |
+| `mēla` | human guest's refusal/rant folded into studio broadcast ([panel #P3](panel-and-pub-corpus-slice-draft.md)) | "spectacle" | Lexical stem carries staged-audience framing only; the mixed `3:2` ↔ off-`2:1` ache sits on `Δ` (unset in `ontology-draft.md` r4 pending §5), not inside `mēla`. |
+| `mēla` | bare stem on `L` turned down without judgment ([pub #E1](panel-and-pub-corpus-slice-draft.md)) | "the TV broadcast" | Zero contempt toward `mēla`, making room for `rūn`; compound echo in `#E1` (A1): `tāl-mēla` ("still-spectacle"). |
+| `tūru` | guest introduced live ([panel #P1](panel-and-pub-corpus-slice-draft.md)) | "single-tract guest" | Names speaker morphology (`tūru` vs. twin-syrinx Talseri), not outsider rank. |
+| `tūru` | outmatched duel target ([broadcast #13a](broadcast-corpus-slice-draft.md)) | "human contender" (HTR gloss: "single-tract", vs. `kāl sēn`) | Same morphology contrast, tilted by arena framing against an imperial sanction. |
 
 ## 4. What This Gives The Lowerer (Selector And Reader Contract)
 
