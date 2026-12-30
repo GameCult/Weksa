@@ -1,13 +1,13 @@
 # Senhara sūri (`rtd-imperial`) Broadcast Commentary Corpus Slice (DRAFT r3)
 
 Grounded in live broadcast feed lines from `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`).
-Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-design.md` (`@81f2f0c`, DRAFT r1) and the interlingua rule (`rtd-imperial-aesthetic-reading-to-ontology`):
+Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-design.md` (DRAFT r2, reconciled 2026-12-30; both `#weksa` rulings admitted) and the interlingua rule (`rtd-imperial-aesthetic-reading-to-ontology`):
 
 - **Neutral scene facts and speaker `stance` (felt-affect grades + `restraint` only, per `Slot::Stance`) belong in the packet; `evidentiality` belongs in predication features (`Slot::Predication`).**
 - **Imperial ontology readings (register, appraisal, scale/finish/vulgarity/Dao-fit) belong strictly downstream in target projection, never in the packet.**
 - **Layer split:** `Senhara` (`sēn` "painted scale/finish" + `hāra` "Dao, trodden way") and `Senhara sūri` (`sēn` + `hāra` + `sūri` "voices/speech") keep morpheme glosses strictly separate from approximate English cultural-translation handles (`"The Harmonious"` / `"Harmonious Speech"`).
 
-> Status: Draft archived in repo (kept separate from `language-design.md`). Both 2026-12-30 `#weksa` rulings are now admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); ready to fold into `settings/rust-to-dust/imperial/language-design.md`. See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
+> Status: Draft archived in repo (kept separate from `language-design.md` pending AquaSynth audition of the 12 `draft_v2` placeholder stems). Both 2026-12-30 `#weksa` rulings are admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); the 10-entry ontology seed draft is staged in [`ontology-draft.md`](ontology-draft.md). See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
 
 ## Two-Channel + Interval Reference (ruled 2026-12-30; specific ratios `[I]`)
 
@@ -20,7 +20,7 @@ Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-desig
   - `~15:8` slow beat = end-of-history ache
   - FM load-detuned clash = vulgar mismatch
 
-## 14 Foundational Roots in Scope (`81f2f0c`)
+## 14 Foundational Roots in Scope (`language-design.md` Section 5)
 
 `hāra` (Dao / trodden way), `tāl` (stillness / comfort ache), `kēn` (real resistance / mastery from nothing), `kāl` (chosen constraint / voluntary limit), `sēn` (painted scale / completed finish), `sūri` (twin voice / speech), `sēri` (high-register filigree / decorative craft), `nūl` (bare, `high=∅`), `xūs` (FM-smeared vulgar overmatch / tourist excess), `sīra` (crude but alive), `mēla` (public spectacle staged for an audience), `rūn` (quiet unperformed living practice, `high=∅`), `lāʃa` / ASCII `lasha` (witnessing form / rendering an aesthetic verdict / the gallery's gaze), `tūru` (unfolded single-tract speaker / human contender).
 
@@ -225,4 +225,4 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 | **`kīʔ`** | `fasten` *(also stem for A2 `rūn-kīʔ`)* | lock / fasten / bolt together | hard onset snapping cleanly into sharp glottal lock |
 | **`hēsu`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
 
-*Verification note:* None of these 12 `draft_v2` roots are promoted to `language-design.md` yet. Both 2026-12-30 `#weksa` rulings (`rtd-imperial-interval-stance-pathfit`, `rtd-imperial-species-name-talseri`) are now admitted; these stems stay quarantined here as working placeholders pending AquaSynth audition and lexical promotion.
+*Verification note:* Re-checked directly by script across all 26 stems (14 foundational + 12 `draft_v2`): `13/13` HTR consonants covered (`h k l m n r s t x z ʃ ʒ ʔ`), **0** length-stripped Levenshtein `<= 1` collisions involving any `draft_v2` stem or `Senhara`/`Talseri` (the only 3 `d <= 1` pairs are the foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`). Densest `d == 2` neighbor is `lūra` (6 neighbors). None of these 12 `draft_v2` roots are promoted to `language-design.md` yet; they stay quarantined here as working placeholders pending AquaSynth audition, lexical promotion, and settling the inter-morphemic `l.l` boundary in `tāl-lāʃa`.

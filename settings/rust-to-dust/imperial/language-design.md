@@ -661,11 +661,14 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 ### Queued next steps (both 2026-12-30 forks ruled above)
 1. **13-utterance broadcast-booth corpus slice (DRAFT r3):** Grounded in
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
-   plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged in
-   [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) with a
-   13-compound / 12-placeholder audit of the remaining uncoined slots, now
-   unblocked to fold into this spec. The first 10 target-projection ontology
-   seed entries (r1, pending live store admission behind
+   plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged and reconciled
+   against DRAFT r2 in [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md).
+   The 26-stem set (14 foundational + 12 quarantined `draft_v2` placeholders)
+   is phonotactically verified (`13/13` HTR consonants, 0 `draft_v2` `d<=1`
+   collisions, 3 foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`);
+   remaining lexical items before promotion are the inter-morphemic `l.l`
+   boundary in `tāl-lāʃa` and AquaSynth audition. The first 10 target-projection
+   ontology seed entries (r1, pending live store admission behind
    `weksa-lowering:ruling:conlang-start-answer`) are staged in
    [`ontology-draft.md`](ontology-draft.md).
 2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
