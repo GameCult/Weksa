@@ -84,6 +84,10 @@ Humans are not native speakers. They meet High Imperial through broadcasts,
 subtitles, memes, and unfolded human-tract loanwords (`../language-design.md`,
 Registers).
 
+- **Cosmopolitan demographics (`@meta:gamecult.org`, unruled `#weksa` sketch/framing, 2026-12-30):**
+  - `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`: *"Worth noting that the Empire is ridiculously cosmopolitan, I don't think the Talseri would even be a majority, though the species that can and want to integrate are far fewer than the total number of client species."*
+  - Design note: keeps **Talseri** (biological species) strictly distinct from **Senhara** (culture) and **Senhara sūri** (morphology-independent language). The speech community spans (a) the Talseri core, (b) a smaller inner circle of client species who can and want to integrate deeply, and (c) a much larger outer ring of client species engaging through trade, catalogs, and local adapters.
+
 ### Living process, formalized adapters, and client-species editions [E: unruled #general exchange, 2026-12-28]
 
 Unruled `#general` context (not yet admitted as typed `weksa-body` rulings;
@@ -650,6 +654,9 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   `GsccCEbBNr8S8_5z8DBgjCdHePhgBWqxm8zTC-ykui4`,
   `tRGW0I9Y-rDxMxX-UjnXoWVa_MHDQ5ZabzcSXK2rXJg`,
   `i55euHLoBoXaOxqdor1jOhMHcA4-Z4Ac0b-bXmRGSRc`.
+- **2026-12-30 cosmopolitan Empire demographics (`@meta:gamecult.org`,
+  `#weksa`, quoted verbatim in Section 1):**
+  `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`.
 
 ### Queued next steps (both 2026-12-30 forks ruled above)
 1. **13-utterance broadcast-booth corpus slice (DRAFT r3):** Grounded in
@@ -657,8 +664,10 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged in
    [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md) with a
    13-compound / 12-placeholder audit of the remaining uncoined slots, now
-   unblocked to fold into this spec and seed the first `rtd-imperial` ontology
-   entries.
+   unblocked to fold into this spec. The first 10 target-projection ontology
+   seed entries (r1, pending live store admission behind
+   `weksa-lowering:ruling:conlang-start-answer`) are staged in
+   [`ontology-draft.md`](ontology-draft.md).
 2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
    from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *
