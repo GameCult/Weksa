@@ -1,4 +1,4 @@
-# Senhara sūri (`rtd-imperial`) Broadcast Commentary Corpus Slice (DRAFT r3)
+# Senhara sūri (`rtd-imperial`) Broadcast Commentary Corpus Slice (DRAFT r4)
 
 Grounded in live broadcast feed lines from `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`).
 Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-design.md` (DRAFT r2, reconciled 2026-12-30; both `#weksa` rulings admitted) and the interlingua rule (`rtd-imperial-aesthetic-reading-to-ontology`):
@@ -7,7 +7,7 @@ Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-desig
 - **Imperial ontology readings (register, appraisal, scale/finish/vulgarity/Dao-fit) belong strictly downstream in target projection, never in the packet.**
 - **Layer split:** `Senhara` (`sēn` "painted scale/finish" + `hāra` "Dao, trodden way") and `Senhara sūri` (`sēn` + `hāra` + `sūri` "voices/speech") keep morpheme glosses strictly separate from approximate English cultural-translation handles (`"The Harmonious"` / `"Harmonious Speech"`).
 
-> Status: Draft archived in repo (kept separate from `language-design.md` pending AquaSynth audition of the 12 `draft_v2` placeholder stems). Both 2026-12-30 `#weksa` rulings are admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); the 10-entry ontology seed draft is staged in [`ontology-draft.md`](ontology-draft.md). See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
+> Status: Draft archived in repo (kept separate from `language-design.md` pending AquaSynth audition of the 12 `draft_v2` placeholder stems). Both 2026-12-30 `#weksa` rulings are admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); the 10-entry ontology seed draft is staged in [`ontology-draft.md`](ontology-draft.md). r4 appends assembled `[I]` HTR surface bundles (13/13 utterances) at the bottom while preserving the strict 14-root-boundary audit in utterances #1–#13 above. See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
 
 ## Two-Channel + Interval Reference (ruled 2026-12-30; specific ratios `[I]`)
 
@@ -226,3 +226,35 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 | **`hēsu`** | `pass/glow` *(also stem for A2 `heat-limit`, `cooling-flush`)* | glow / vent / radiate heat-smoke | breathy bright high aperture thinning into smoke wash |
 
 *Verification note:* Re-checked directly by script across all 26 stems (14 foundational + 12 `draft_v2`): `13/13` HTR consonants covered (`h k l m n r s t x z ʃ ʒ ʔ`), **0** length-stripped Levenshtein `<= 1` collisions involving any `draft_v2` stem or `Senhara`/`Talseri` (the only 3 `d <= 1` pairs are the foundational minimal pairs `tāl/kāl`, `kēn/sēn`, `sūri/sēri`). Densest `d == 2` neighbor is `lūra` (6 neighbors). Across the 26-stem set, 9 stems are coda-final (`tāl kēn kāl sēn nūl xūs rūn xīl kīʔ`) and 18 ordered two-stem compounds hit an identical `C₁.C₁` boundary (`l.l` × 8, `n.n` × 6, `s.s` × 4; `ʔ.ʔ` × 0 because no stem starts with `ʔ`). All 18 follow the `[I]` held boundary geminate rule in `language-design.md` §2 (`C₁.C₁ → [C₁ː]`, no degemination or epenthesis). None of these 12 `draft_v2` roots are promoted to `language-design.md` yet; they stay quarantined here as working placeholders pending AquaSynth audition and lexical promotion.
+
+---
+
+## Assembled Draft HTR Surface Bundles (r4 `[I]` — 13/13 Utterances, Zero Uncoined Slots)
+
+Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadcast lines above so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order).
+
+| # | Utterance | Draft HTR surface (`L carrier \|\| H qualification`) `[I]` | `Δ` target `[I]` | Morpheme gloss |
+|---|---|---|---|---|
+| 1 | `MatchStart` | `tēʃi {Sion} zāla mēla lāʃa \|\| nūl sēn sēri tūru` | `2:1 → ~15:8` | open {Sion} ring spectacle witness \|\| bare finish filigree single-tract |
+| 2 | `TouristPull` | `{who} tāʔi sēri-lāʃa \|\| sīra xūs` | `FM → 3:2` | {who} strike filigree-watcher \|\| crude-alive vulgar-excess |
+| 3 | `ExemplarWakeup` | `kēn-sēn nēʔu {who} lāʃa \|\| kāl kēn tāl` | `9:4–5:2 → tāl` | mastery-finish receive {who} witness \|\| constraint mastery stillness |
+| 4 | `PatronClearance` | `{who} xīl kāl-mēla; tāl-lāʃa nēʔu-kāl \|\| kāl sēn` | `2:1` | {who} breach limit-line; stillness-watcher align-to-limit \|\| constraint finish |
+| 5 | `ChassisSwap` | `{who} lūra ʒēru, nēʔu-sēn {chassisName} mēla \|\| xūs sīra` | `FM → 4:3` | {who} shed ruin, take-finish {chassisName} spectacle \|\| excess crude-alive |
+| 6 | `QuickBolt` | `{who} kīʔ {moduleName} {hardpoint} lāʃa \|\| sīra kēn` | `3:2` | {who} fasten {moduleName} {hardpoint} witness \|\| crude-alive mastery |
+| 7 | `Overheat` | `{who} hēsu kāl-hēsu lāʃa \|\| tāl rūn` | `~15:8` | {who} glow heat-limit witness \|\| stillness living-practice |
+| 8 | `Elimination` (spectator) | `{killer} sēn-kāl kāl-mēla {victim} \|\| sēn sēri` | `2:1` | {killer} keep-limit limit-line {victim} \|\| finish filigree |
+| 9 | `Elimination` (contender) | `{killer} kūʃa {victim} lāʃa \|\| kēn hāra` | `3:2` | {killer} cast-out {victim} witness *(inferred)* \|\| mastery Way |
+| 10 | `Victory` | `{who} rēna zāla ʒūmi mēla lāʃa \|\| hāra tāl` | `~15:8 → 2:1` | {who} endure ring dust spectacle witness \|\| Way stillness |
+| 11 | `ConsumableApply` | `{who} rūn-kīʔ / tāl-hēsu lāʃa \|\| rūn sīra sēri` | `3:2 / ~15:8` | {who} field-mend / heat-stillness witness \|\| practice crude-alive filigree |
+| 12 | `PatronSponsorship` | `tāl-lāʃa lūra {items} {who} lāʃa \|\| sēri kēn tāl` | `~15:8 (+FM)` | stillness-watcher drop {items} {who} witness \|\| filigree mastery stillness |
+| 13 | `ImperialSanction` / `Drop` | `lāʃa-kāl {actor} kāl-kēn {target} / lūra-mēla lāʃa \|\| kāl sēn tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} / drop-wave witness \|\| constraint finish single-tract |
+
+**Surface-audit notes (verified by script over the 13 bundles above):**
+- **Lexical coverage:** `13/14` foundational roots used (only `sūri` is unattested inside the broadcast lines, as it names the language itself); `12/12` `draft_v2` stems used with zero orphans.
+- **Compound distribution & `Coda.Onset` junctions:** All 13 `A1`/`A2` compounds appear in the assembled lines:
+  - **Held geminate (`C₁.C₁ → [C₁ː]`):** `tāl-lāʃa` (`l.l` ×2, utterances #4 and #12; `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`).
+  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
+  - **Open (`V.C`):** `lāʃa-kāl`, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
+  - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
+- **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
+- **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`L` low-pressure breathy shimmer for `evidentiality: inferred`, `Δ = 3:2` steady fifth).
