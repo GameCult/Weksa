@@ -1,7 +1,17 @@
-# Aliens
+# Aliens (Talseri / Senhara)
 
-The aliens are reptilian and culturally organized around aesthetics as moral
-truth.
+The founding imperial species is the **Talseri** (`tāl + sēri`, human clip
+*Talser*, approved 2026-12-30,
+`weksa-body:ruling:rtd-imperial-species-name-talseri`): reptilian, twin-syrinx
+speakers culturally organized around aesthetics as moral truth. Their culture's
+endonym is **Senhara** (`sēn` + `hāra`,
+`weksa-body:ruling:rtd-imperial-culture-name-senhara`), and their language is
+**Senhara sūri** (`sēn` + `hāra` + `sūri`,
+`weksa-body:ruling:rtd-imperial-language-name-senhara-suri`; human cultural
+handles `"The Harmonious"` / `"Harmonious Speech"`). The wider Empire is
+cosmopolitan across many client species, and Talseri may not be a demographic
+majority (`#weksa` `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`, unruled
+framing); see [imperial/language-design.md](./imperial/language-design.md).
 
 They value honor, but their honor is not primarily obedience, courage, purity,
 or conquest. Honor is devotion to aesthetic perfection in a chosen field. A
@@ -40,7 +50,10 @@ virtue.
 
 Aliens who arrive at human battle royales in mechs or heavy battle armor are
 tourists. They may be rich, excited, and dangerous to humans, but their own
-culture would shame them for daring to fight in such an inelegant fashion.
+culture reads such overmatch as inelegant and would shame them for fighting
+that way *(note: whether `"shame"` here denotes felt inner-state guilt or
+public breach of the Way / waste of a gift remains open in
+[dao-ontology.md](./imperial/dao-ontology.md) §1/§5)*.
 
 They are not participating in warrior culture. They are buying a safe spectacle.
 
