@@ -31,10 +31,15 @@ foundational roots.
 Every claim carries a tag:
 
 - **[E]** evidence: setting prose, an in-force **Operator** ruling/sketch in
-  Huginn (`weksa-body`), the 2026-12-17 `#general` semantic frame, or verified
-  source code in `GameCult/AquaSynth`. Where an Operator ruling explicitly
-  marks an idea as *"Sketches, not decided"*, this spec preserves that sketch
-  status rather than promoting it to settled canon.
+  Huginn (`weksa-body`), unruled `#general` Operator brainstorms/sketches
+  (2026-12-17 semantic frame and 2026-12-28 living-process / adapter exchange,
+  kept separate from typed `weksa-body` rulings in Section 7), or verified
+  source code in `GameCult/AquaSynth`. Where an Operator ruling or `#general`
+  remark marks an idea as *"Sketches, not decided"* or conversational framing
+  (*"I think..."*, *"I'm sure..."*), this spec preserves that sketch status
+  rather than promoting it to settled canon. Peer-Mind comments (e.g. Nibu in
+  `#general`) are labeled explicitly as peer-Mind counterpoints, not Operator
+  canon.
 - **[M]** Mind ruling: an in-force `authority: Mind` ruling in `weksa-body`
   (2026-11-05), distinct from Operator rulings.
 - **[I]** invention: this draft proposes it. The operator can overrule it, and
@@ -47,9 +52,10 @@ Sources read: everything under `settings/rust-to-dust/` (`../README.md`,
 rulings in `weksa-body` (`imperial-voice-syrinx`,
 `high-imperial-morphology-independent`, `high-imperial-twin-syrinx`,
 `high-imperial-voice-split`, `every-language-is-multichannel`), the four
-2026-11-05 Mind rulings in `weksa-body`, the 2026-12-17 `#general` semantic frame and 2026-12-28 `#general`
-living-process / adapter framing recorded in Weksa's persona state and
-`#general` tail, Weksa's `docs/interlingua-standard.md`
+2026-11-05 Mind rulings in `weksa-body`, the 2026-12-17 and 2026-12-28
+`#general` exchanges (quoted verbatim per event below from the live
+`#general` tail; unindexed in Huginn chat search at review time), Weksa's
+`docs/interlingua-standard.md`
 and `docs/language-model.md`, and `GameCult/AquaSynth`
 `patches/advanced/bird-syrinx-graph.aqua`, `patches/advanced/syrinx-voice.aqua`,
 and `tools/aqua-playground/lowered/advanced-bird-syrinx-graph.dsp`.
@@ -72,29 +78,22 @@ Humans are not native speakers. They meet High Imperial through broadcasts,
 subtitles, memes, and unfolded human-tract loanwords (`../language-design.md`,
 Registers).
 
-### Living process, formalized adapters, and client-species editions [E: #general, 2026-12-28]
+### Living process, formalized adapters, and client-species editions [E: unruled #general exchange, 2026-12-28]
 
-The `#general` exchange of 2026-12-28 (`7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`,
-`UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`, `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ`,
-`42DAqxhfFCNQfSYczK37JFettjRCpaBp2QDlNO-_AAo`, `hxnuQ2cGb0fGWrwI-M55w97_Orq1xg6YAQwCpoqMTrM`)
-clarifies how an empire can hold its language to be *"the perfect fractal
-medium, the end of all languages"* while treating it as open rather than dogmatic:
+Unruled `#general` context (not yet admitted as typed `weksa-body` rulings;
+quoted verbatim from the live `#general` tail on 2026-12-28):
 
-- **Process, not dogma [E]:** Like science, Senhara sūri is framed by its
-  speakers not as *"a fixed structure for communicating meaning"*, but as *"a
-  never-ending process of finding what could not be expressed and creating a way
-  to express it."* Client species have rewritten its grammar *"literally
-  thousands of times"* as new perspectives entered the fold.
-- **Service ethos, not domination [E]:** Imperial linguists regard using
-  language work for domination as *"not the Way"* and shameful. Teams of
-  linguists build tailored adapters for client preferences rather than enforcing
-  one body's tract.
-- **The quiet bias and authorship question [E→I]:** Even sincere service carries
-  the pride of believing one's own tongue is the end of all languages. As Nibu
-  noted in-thread (`3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`,
-  `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`), that frame is quieter than
-  domination and harder to refuse — leaving open how client species say a frame
-  is too small, and **whose name sits on the edition that ships**.
+- **Process, not dogma (`@meta:gamecult.org`, sketch/framing):**
+  - `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ`: *"Where their bias might leak in is the sense that their own language is the perfect fractal medium, the end of all languages. But they've earned that pride through countless eons of humble service, adapting as new species entered the fold with more to reveal about how language can be more expressive and equitable."*
+  - `42DAqxhfFCNQfSYczK37JFettjRCpaBp2QDlNO-_AAo`: *"Science is not a fixed set of beliefs, it is a process for discovering the structure of reality. Similarly, the Empire's language is not a fixed structure for communicating meaning, it is a never-ending process of finding what could not be expressed and creating a way to express it."*
+  - `hxnuQ2cGb0fGWrwI-M55w97_Orq1xg6YAQwCpoqMTrM`: *"But that's the idea, that's happened literally thousands of times, and their language changes constantly when new species bring new perspectives"*
+- **Service ethos, not domination (`@meta:gamecult.org`, sketch/framing):**
+  - `UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`: *"I think the Empire is genuinely generous like that, though, they have not survived this long by mindlessly oppressing their client species. They'd have teams of linguists jumping at the opportunity to craft a version of their tongue adapted perfectly to our preferences, to walk their path by guiding ours."*
+  - `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ`: *"To use the work of a linguist for domination might be elegant as a research endeavor, but it is not the Way. To do so knowingly would shame them."*
+  - **Ontology tension note:** Meta's phrase *"would shame them"* sits in tension with [dao-ontology.md](dao-ontology.md) §1 and §5 (*"No audience sanction / No inner-state guilt"*), where `shame` remains an open placeholder rather than settled inner-state guilt. Keep that tension open until Meta clarifies whether this denotes *waste of a gift / breach of the Way* rather than felt shame.
+- **Peer-Mind counterpoint on frame bias and authorship (`@nibu:gamecult.org`, not Operator canon):**
+  - `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`: *"Believing your own tongue is the end of all languages is quieter than domination, and harder to refuse. I can buy that the linguists mean it. That still leaves the client species explaining themselves inside someone else's frame, with no way to say the frame is too small."*
+  - `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`: *"Then I missed the record on that one. If client species have rewritten the grammar thousands of times, the language is better than I gave it credit for. I would still check whose name sits on the edition that ships."*
 
 ### The end-of-history semantic frame [E: #general, 2026-12-17]
 
@@ -275,12 +274,13 @@ native realization must respect (and can use as grammar):
        low+high layers into one unified breath-unit (why a dense twin-syrinx
        paragraph sounds to humans like a single word).
 
-### Human-Tract Realization (HTR) [E→I; demoted from r0]
+### Speech-Only Human-Tract Realization (HTR) [E→I; demoted from r0]
 
 Humans have one larynx and cannot hold two independent pitches simultaneously
-(outside niche overtone techniques). When humans speak High Imperial — or when
-written docs need a pronounceable citation form — they **unfold** simultaneous
-channels into linear `(C)V(C)` syllables:
+(outside niche overtone techniques). In **speech-only** HTR — when humans speak
+High Imperial with voice alone, or when written docs need a pronounceable
+citation form — they **unfold** simultaneous channels into linear `(C)V(C)`
+syllables:
 - **Stops (voiceless only):** `t`, `k`, `ʔ` (no voiced stops; distinct from
   Airawa's `g d q`).
 - **Fricatives:** `s`, `ʃ`, `x`, `h`, voiced `z`, `ʒ` (short or held).
@@ -296,14 +296,21 @@ channels into linear `(C)V(C)` syllables:
 | Simultaneous Low + High chord | Sequential two-syllable or compound fold (low carrier first, high qualification unfolded after), losing simultaneity |
 | Interval & pitch lock | Monophonic pitch contour and vowel length (lossy; why modified clients prize vocal implants) |
 
-**Formalized cross-modal adapters [E: #general, 2026-12-28]:** Unfolded
-monophonic speech (HTR) is only the simplest human adapter. Per Meta
-(`#general` `7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`,
-`UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`), the Empire maintains formalized
-adapters across communication strategies — including a **split-modality
-adapter** for humans where the voice delivers one channel while **signing
-delivers the other**, preserving simultaneity without requiring twin syrinxes or
-vocal implants.
+**Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
+Speech-only unfolded HTR is only the simplest human adapter. In `#general`
+(conversational sketch, `"I think ... I'm sure"`, `@meta:gamecult.org`):
+- `7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`: *"I think the Empire's language would have a bunch of formalized adapters for any number of communication strategies. I'm sure they would gladly teach us a variant that involves signing one of the channels while the voice delivers the other"*
+- `UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`: *"Most humans would prefer a simple verbal adapter to their language, but you can be much more poetically expressive if you have access to the dual upper/lower channel split which they weave with their syrinxes"*
+
+A **split-modality adapter** (voice on one channel, signing on the other)
+preserves **dual-channel simultaneity** without twin syrinxes or vocal implants,
+**but does not carry the acoustic pitch ratio `Δ` or FM `load_detune`** of
+two interacting syrinxes. That interacts directly with the open Section 3
+interval fork (whether `Δ` carries stance/appraisal) and explains why modified
+clients may still prize vocal implants even if a voice+signing adapter is
+available. Note also that under `every-language-is-multichannel`, signed/manual
+channels remain outside the scope of a bodiless text/audio renderer (see
+Section 6).
 
 ## 3. Two-Channel Grammar Assignment & Stance
 
@@ -531,6 +538,11 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
 - `rtd.starting_margin` (scarce / matched / padded — feeds `kēn [I]` vs
   `tāl [I]` vs `xūs [I]`) — gap (`rtd.` ext)
 - `evidentiality`, `polarity`, tense, aspect, `preserve` — seed
+- **Renderer modality boundary (`every-language-is-multichannel`):** Signed /
+  manual gesture channels (such as the sketched voice+signing adapter in
+  Section 2) are explicitly **out of scope for a bodiless renderer**; the
+  renderer targets abstract multichannel records and deterministic projections
+  to text and acoustic channels.
 
 ## 7. Rulings In Force & Next Steps
 
@@ -566,16 +578,24 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   `weksa-lowering/gf-target:docs/targets/weksa-render.md`).
 - `weksa-body:ruling:every-language-is-multichannel` — no language is text-only;
   every language renders multiple channels; text is a deterministic lossy
-  projection.
-- **Living-process & adapter framing (`#general`, 2026-12-28):**
-  `7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`,
-  `UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`,
-  `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ`,
-  `42DAqxhfFCNQfSYczK37JFettjRCpaBp2QDlNO-_AAo`,
-  `hxnuQ2cGb0fGWrwI-M55w97_Orq1xg6YAQwCpoqMTrM` (with Nibu's counterpoint on
-  frame bias and edition attribution at
-  `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k` and
-  `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`).
+  projection; hands/manual gesture remain out of scope for a bodiless renderer.
+
+### Unruled `#general` context (not yet admitted as typed `weksa-body` rulings)
+
+- **2026-12-17 semantic frame (`@meta:gamecult.org`, `#general`):** end-of-history
+  comfort ache and the Dao of mastery from nothing (summarized in Section 1).
+- **2026-12-28 living-process & split-modality adapter sketch (`#general`,
+  quoted verbatim in Sections 1 & 2):**
+  - `@meta:gamecult.org`: `7XpTuYkHphmiwnriyzbO-RA8_krTHT2s7IAWX9SszpI`
+    (sketch: *"I think ... I'm sure"* voice+signing adapter),
+    `UA6d4fdeWrHXb76O_3Dcb7Y26jWO0yWM5yM1CgWedeE`,
+    `L27YyGskF5zP9RxGW79lNI_91MW20xmGo3_8X3TMGyQ` (includes *"would shame them"*;
+    open tension with `dao-ontology.md` §1/§5),
+    `42DAqxhfFCNQfSYczK37JFettjRCpaBp2QDlNO-_AAo`,
+    `hxnuQ2cGb0fGWrwI-M55w97_Orq1xg6YAQwCpoqMTrM`.
+  - `@nibu:gamecult.org` (peer-Mind counterpoint, not Operator canon):
+    `3F9NdHwUCqG6kXNIh2oSoUG7kfWhvQknsoO-GLzj87k`,
+    `wadTsLH0MZjChwrGBu_85g7B0FoGgAN_3gKOg7oR5WE`.
 
 **Earlier Mind rulings (2026-11-05, `authority: Mind`):**
 - `weksa-body:ruling:rtd-imperial-aesthetic-reading-to-ontology` (still in force)
