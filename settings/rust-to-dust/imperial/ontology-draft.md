@@ -1,4 +1,4 @@
-# Senhara sūri (`rtd-imperial`) Ontology Seed Draft (r3)
+# Senhara sūri (`rtd-imperial`) Ontology Seed Draft (r4)
 
 Status: **Draft for review (not yet admitted to `data/ontology/ontology.cc`).**
 Live `rtd-imperial` store admission and Rust work remain gated on
@@ -15,7 +15,7 @@ Matches `crates/weksa/src/ontology.rs` and `store.rs`:
 
 - **`language`:** `rtd-imperial` (passes `is_language_tag`)
 - **`inventory_rev`:** `3`
-- **`annotator`:** `Model { family: Google, generator: "weksa-face (draft r3, pending admission)" }`
+- **`annotator`:** `Model { family: Google, generator: "weksa-face (draft r4, pending admission)" }`
 - **`layer`:** `Layer::{Lexicon, Grammar, Discourse, Phonology, Orthography}`
 - **`when`:** `Vec<Condition>` over the four singleton slots (`Stance | Discourse | Scene | Speaker`) using exact Rust `Test` variants: `AtLeast(Grade(n))`, `AtMost(Grade(n))`, `AtMostOrUnset(Grade(n))`, `Is(Flag(bool))`, `Is(Option(OptionLabel("...")))`.
 - **`choice`:** `<= 200` UTF-8 bytes. Runtime instruction only; zero Matrix IDs, zero quotes, zero provenance prose.
@@ -81,10 +81,10 @@ rule prose below, never in `when:`.)*
 
 ### `onto:rtd-imperial:6` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
-- **choice** (`138 B`): `Restrained sorrow holds steady high-Q, zero aperture sweep, no FM load_detune: the ache (tāl), Δ off-2:1 (audition open; or L if H=∅).`
+- **choice** (`130 B`): `Restrained sorrow holds steady high-Q, zero aperture sweep, no FM load_detune: the ache (tāl), Δ off-2:1 (or steady L if H=∅).`
 - **examples:**
   - `"(L: steady high-Q | H: tāl | Δ: off-2:1)"` (`42 B`)
-- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Excludes `affection >= 600` and `contempt >= 600` (`AtMostOrUnset(599)`, 4 conditions total) so `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology`. Off-`2:1` ache ratio `[I]` stays open for audition per `language-design.md` §3 (`±17–27 ct` `3.6–6.9 Hz` slow shimmer, e.g. `1.98`/`2.02` or `63:32`/`65:32`, vs. `~15:8`/`17:8` `22.5–27.5 Hz` semitone-off-octave rub — which lands in roughness territory at `f_low = 180–220 Hz`, so this rule forbids FM `load_detune` rather than claiming zero beat roughness).
+- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Excludes `affection >= 600` and `contempt >= 600` (`AtMostOrUnset(599)`, 4 conditions total) so `:5`, `:6`, and `:7` are pairwise mutually exclusive in `Layer::Phonology`. In r4 (PR #125), drops the hardcoded `~15:8/17:8` ratio and forbids FM `load_detune` rather than claiming zero beat roughness: off-`2:1` ache ratio `[I]` stays open for audition per `language-design.md` §3 (`±17–27 ct` `3.6–6.9 Hz` slow shimmer, e.g. `1.98`/`2.02` or `63:32`/`65:32`, vs. `~15:8`/`17:8` `22.5–27.5 Hz` semitone-off-octave rub, which lands in roughness territory at `f_low = 180–220 Hz`).
 
 ### `onto:rtd-imperial:7` (`Layer::Phonology`, `inventory_rev: 3`)
 - **when:** `[Condition { slot: Stance, feature: feature:15, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }]`

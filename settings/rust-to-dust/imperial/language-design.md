@@ -472,7 +472,7 @@ Packet `stance` carries felt affect and `restraint` (`0..1000`,
 | Commentator, low restraint, strong approval | `raw` uncompensated pressure; audible FM detune + saturation; tourist-adjacent register only |
 | Master addressing rival | `held`/`finished`; high voice packs field + standing in tight 2:1 subdivision; pure `2:1` octave lock |
 | Tourist, any affect | `claimant` high-voice ornament over-dense and wide; uncompensated pressure smear; misapplied awe lift |
-| Host to human guest on a panel *(mandatory `rtd-imperial-inverted-restraint` test case)* | Warmth and appraisal mixed: **affection plus contempt at high restraint** is the normal pairing (refined by the 2026-12-17 frame into admiring ache/envy alongside superior polish) — `3:2` proximity alternating with pure high-Q `~15:8` ache-rub while the evaluation layer calls the guest's rejection *sincere* |
+| Host to human guest on a panel *(mandatory `rtd-imperial-inverted-restraint` test case)* | Warmth and appraisal mixed: **affection plus contempt at high restraint** is the normal pairing (refined by the 2026-12-17 frame into admiring ache/envy alongside superior polish) — `3:2` proximity alternating with pure high-Q off-`2:1` ache-rub *(audition open above)* while the evaluation layer calls the guest's rejection *sincere* |
 
 ## 4. Meaning Before Surface
 
@@ -718,12 +718,12 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
    slice from `story.md` is staged in
    [`panel-and-pub-corpus-slice-draft.md`](panel-and-pub-corpus-slice-draft.md).
    The remaining gate before lexical promotion is AquaSynth audition. The first
-   10 target-projection ontology seed entries (r3, pending live store admission
+   10 target-projection ontology seed entries (r4, pending live store admission
    behind `weksa-lowering:ruling:conlang-start-answer`) are staged in
    [`ontology-draft.md`](ontology-draft.md).
 2. **AquaSynth imperial twin-syrinx prototype:** Coordinate with Aqua on an
    imperial `4:1` `stiffness/mass` resting-octave `.aqua` patch (scaled down
    from bird treble, and check whether Aqua wants to widen the `0.55 + 1.10 *
    tension` sweep law if unison is ever desired) so Meta can *hear* pure octave
-   lock vs. `~15:8` ache-rub vs. FM load-detuned `xūs` before locking any
+   lock vs. off-`2:1` ache candidates (`±17–27 ct` shimmer vs. `~15:8`/`17:8` rub) vs. FM load-detuned `xūs` before locking any
    further phonetic choices.

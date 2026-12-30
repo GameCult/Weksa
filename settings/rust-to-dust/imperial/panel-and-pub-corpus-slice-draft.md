@@ -130,7 +130,7 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 
 ---
 
-## Summary of Falsification Findings Against `ontology-draft.md` (r1 → r2 `e2c3bf86` → r3 PR #120)
+## Summary of Falsification Findings Against `ontology-draft.md` (r1 → r2 `e2c3bf86` → r3 PR #120 → r4 PR #125)
 
 | # | Utterance | What broke or went missing | Status / owner |
 |---|---|---|---|
