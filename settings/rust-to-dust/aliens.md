@@ -1,17 +1,23 @@
-# Aliens (Talseri / Senhara)
+# Aliens
 
-The founding imperial species is the **Talseri** (`tāl + sēri`, human clip
-*Talser*, approved 2026-12-30,
-`weksa-body:ruling:rtd-imperial-species-name-talseri`): reptilian, twin-syrinx
-speakers culturally organized around aesthetics as moral truth. Their culture's
-endonym is **Senhara** (`sēn` + `hāra`,
-`weksa-body:ruling:rtd-imperial-culture-name-senhara`), and their language is
-**Senhara sūri** (`sēn` + `hāra` + `sūri`,
-`weksa-body:ruling:rtd-imperial-language-name-senhara-suri`; human cultural
-handles `"The Harmonious"` / `"Harmonious Speech"`). The wider Empire is
-cosmopolitan across many client species, and Talseri may not be a demographic
-majority (`#weksa` `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`, unruled
-framing); see [imperial/language-design.md](./imperial/language-design.md).
+> **Naming & ruling note (2026-12-30):** Meta's original setting prose below is
+> preserved verbatim. The reptilian biological species name is **Talseri**
+> (`tāl + sēri`, human clip *Talser*, `weksa-body:ruling:rtd-imperial-species-name-talseri`);
+> the wider imperial culture's endonym is **Senhara** (`sēn + hāra`,
+> `weksa-body:ruling:rtd-imperial-culture-name-senhara`); and the shared
+> imperial language is **Senhara sūri** (`sēn + hāra + sūri`,
+> `weksa-body:ruling:rtd-imperial-language-name-senhara-suri`; approximate
+> English cultural-translation handles `"The Harmonious"` / `"Harmonious Speech"`).
+> Vocal anatomy (twin syrinxes) remains an Operator sketch
+> (`imperial-voice-syrinx`, `high-imperial-twin-syrinx`). The wider Empire is
+> cosmopolitan across many client species, and Talseri may not be a demographic
+> majority (`#weksa` `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`, unruled
+> framing). For the open `"shame"` / `"profound shamelessness"` vs. Dao path-fit
+> tension, see [dao-ontology.md](./imperial/dao-ontology.md) §§1, 5, 6 and
+> [imperial/language-design.md](./imperial/language-design.md).
+
+The aliens are reptilian and culturally organized around aesthetics as moral
+truth.
 
 They value honor, but their honor is not primarily obedience, courage, purity,
 or conquest. Honor is devotion to aesthetic perfection in a chosen field. A
@@ -50,10 +56,7 @@ virtue.
 
 Aliens who arrive at human battle royales in mechs or heavy battle armor are
 tourists. They may be rich, excited, and dangerous to humans, but their own
-culture reads such overmatch as inelegant and would shame them for fighting
-that way *(note: whether `"shame"` here denotes felt inner-state guilt or
-public breach of the Way / waste of a gift remains open in
-[dao-ontology.md](./imperial/dao-ontology.md) §1/§5)*.
+culture would shame them for daring to fight in such an inelegant fashion.
 
 They are not participating in warrior culture. They are buying a safe spectacle.
 
