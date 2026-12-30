@@ -145,9 +145,9 @@ Five verb/predicate slots appeared across `#P1`–`#E1`. Checking them against t
 | # | Slot (Line) | Tier | Proposed HTR `[I]` | Literal gloss / rationale | Notes & alternatives |
 |---|---|---|---|---|---|
 | 1 | `welcome/present` (`#P1`) | **A2** (hybrid compound) | `nēʔu-lāʃa` *(alt: `tēʃi-lāʃa`)* | `receive-witness` *(alt: `open-witness`)* | `nēʔu-lāʃa` leans warmer (receiving a guest into public presence) and pairs directly with `#P3`'s `¬nēʔu`; `tēʃi-lāʃa` leans more stage-managerial (opening the curtain). Absorbs `#P1`'s trailing `lāʃa` so `L` does not double `lāʃa`. |
-| 2 | `refuse/reject` (`#P3`) | **Fork** (zero-root option) | `¬nēʔu` *(vs. `kūʃa` vs. new root)* | negated reception *(vs. `remove/evict`)* | `¬nēʔu` mirrors `#P1`'s `nēʔu-lāʃa` with zero new roots. `kūʃa` (quarantined `draft_v2`, `remove/evict`) is more forceful/violent than ideological refusal. Keep distinct-root minting open until twin-syrinx gesture profiling says whether refusal earns its own root. |
+| 2 | `refuse/reject` (`#P3`) | **Fork** (zero-new-root option) | `¬nēʔu` *(vs. `kūʃa` vs. new root)* | negated reception *(vs. `remove/evict`)* | `¬nēʔu` mirrors `#P1`'s `nēʔu-lāʃa` using quarantined `draft_v2` `nēʔu` (no new root beyond `draft_v2`). `kūʃa` (quarantined `draft_v2`, `remove/evict`) is more forceful/violent than ideological refusal. Keep distinct-root minting open until twin-syrinx gesture profiling says whether refusal earns its own root. |
 | 3 | `mean/hold` (`#P4`) | **A2** (hybrid compound) | `rēna-hāra` *(alt: `kēn-hāra`)* | `endure/persist-path` *(alt: `friction-path`)* | `rēna-hāra` avoids echoing `kēn` in both `L` and `H` on `#P4` (`rēna-hāra \|\| kēn`), and absorbs `#P4`'s trailing `hāra` in Clause 1 while keeping Clause 2's bare `hāra \|\| ∅[nūl]` intact. |
-| 4 | `lower/quiet` (`#E1`) | **A1** (pure 14-root) | `tāl-mēla` | `still-spectacle` | Mirrors broadcast A2 `lūra-mēla` (`drop/wave into spectacle`) using only foundational roots (`tāl`, `mēla`). Carries zero contempt or anger toward `mēla`. |
+| 4 | `lower/quiet` (`#E1`) | **A1** (pure 14-root) | `tāl-mēla` | `still-spectacle` | Mirrors broadcast A2 `lūra-mēla` (`drop/wave into spectacle`) using only foundational roots (`tāl`, `mēla`), and absorbs `#E1`'s `mēla`. Carries zero contempt or anger toward `mēla`. |
 | 5 | `sing` (`#E1`) | **Open** (`[UNCOINED]`) | `[UNCOINED: sing]` | human/single-voice song in `rūn` | **Do not borrow `sūri`:** `sūri` names twin-syrinx Talseri speech/voice. Borrowing it for a human singing in a pub would flatten the biological Talseri/`tūru` split ruled by Meta. Needs its own root once the trochee canon question below is settled. |
 
 ### Open Phonotactic Fork Before Coining `sing` (or Any New Root)
@@ -159,11 +159,11 @@ Auditing all 26 current stems (14 foundational + 12 `draft_v2`) shows a strong d
 
 ### Assembled Draft HTR Surface Bundles (r1 `[I]` — 4/5 Slots Bridged, 1 Open)
 
-Schematics only (`L carrier \|\| H qualification`; word order inside `L`/`H` is not fixed). Boundary check across all four rows finds **0** internal or inter-word `C₁.C₁` contacts (`nēʔu-lāʃa tūru` `a.t`, `¬nēʔu tūru lāʃa` `u.t`/`u.l`, `¬sēri kēn sīra mēla` `i.k`/`n.s`/`a.m`, `rēna-hāra` `a.h`, `tāl-mēla` `l.m`).
+Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems from [broadcast-corpus-slice-draft.md](broadcast-corpus-slice-draft.md) into `#P1`, `#P3`, `#P4`, and `#E1` (schematics only: `L carrier \|\| H qualification`; word order inside `L`/`H` is not fixed). Boundary check across all four rows finds **0** internal or inter-word `C₁.C₁` contacts (`nēʔu-lāʃa` `u.l`, `nēʔu-lāʃa tūru` `a.t`, `sēri mēla` `i.m`, `¬nēʔu tūru lāʃa` `u.t`/`u.l`, `¬sēri kēn sīra mēla` `i.k`/`n.s`/`a.m`, `rēna-hāra` `a.h`, `tāl-mēla` `l.m`).
 
-| ID | Target | Assembled HTR bundle `[I]` | `Δ` note |
-|---|---|---|---|
-| `#P1` | `rtd-imperial` | `[direct: steady high-Q L; open] nēʔu-lāʃa tūru \|\| sēri mēla; tūru \|\| ∅[nūl]` | `3:2` → `∅` (Clause 2 single-voice) |
-| `#P3` | `rtd-imperial` | `[direct: steady high-Q L; open] ¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ `~15:8` *(HTR drops alternation; `:8` currently flattens to `2:1`)* |
-| `#P4` | `rtd-imperial` | `[inferred: breathy shimmer L; open] rēna-hāra \|\| kēn; hāra \|\| ∅[nūl]` | Target `3:2` ↔ `~15:8` *(currently unset)* → `∅` (Clause 2) |
-| `#E1` | `rtd-imperial` baseline | `[direct: warm low-pressure L; narrow muted] tāl-mēla [UNCOINED: sing] \|\| ∅[rūn]` | `∅` (single low voice; zero contempt toward `mēla`) |
+| ID | Target | `L` clarity / aperture `[I]` | Assembled HTR bundle `[I]` | `Δ` note |
+|---|---|---|---|---|
+| `#P1` | `rtd-imperial` | `direct: steady high-Q L; open` | `nēʔu-lāʃa tūru \|\| sēri mēla; tūru \|\| ∅[nūl]` | `3:2` → `∅` (Clause 2 single-voice) |
+| `#P3` | `rtd-imperial` | `direct: steady high-Q L; open` | `¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ `~15:8` *(HTR drops alternation; `:8` currently flattens to `2:1`)* |
+| `#P4` | `rtd-imperial` | `inferred: breathy shimmer L; open` | `rēna-hāra \|\| kēn; hāra \|\| ∅[nūl]` | Target `3:2` ↔ `~15:8` *(currently unset)* → `∅` (Clause 2) |
+| `#E1` | `rtd-imperial` baseline | `direct: warm low-pressure L; narrow muted` | `tāl-mēla [UNCOINED: sing] \|\| ∅[rūn]` | `∅` (single low voice; zero contempt toward `mēla`) |
