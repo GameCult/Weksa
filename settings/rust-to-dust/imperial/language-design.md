@@ -350,6 +350,24 @@ example the open `sing` slot in
 decide consciously whether to preserve the heavy-initial trochee canon or
 introduce genuine short-initial contrast.
 
+- **Vowel reduction (`V1 → V2`, 17 `CV̄.CV` stems):** No vowel harmony (`4`
+  same-quality vs. `13` mixed). Stressed `V1` carries four long vowels
+  (`ē:9`, `ū:8`, `ā:6`, `ī:3`; no `o`/`ō`), while unstressed final `V2`
+  collapses to a three-vowel triangular set (`a:8`, `i:5`, `u:4`, `e:0`).
+  In the current seed, `ā → u` is unattested (`ā→a:3`, `ā→i:1`), and `ī`
+  appears in only one `CV̄.CV` stem (`sīra`; `kīʔ` and `xīl` are `CV̄C`).
+- **Compound Syllable Contact (`check_htr.py` parsed compounds, 4-tier scale
+  `ʔ,k,t=1 < s,ʃ,x,z,ʒ,h=2 < m,n=3 < l,r=4`):** Across the `10` attested
+  `Coda.Onset` junctions in the broadcast and panel drafts (`17` parsed
+  compounds including `xūs-lāʃa`), **`8/10` fall** (`l.m` ×2, `l.h` ×2,
+  `n.k` ×2, `n.s`, `l.k`), **`1/10` is flat** (`tāl-lāʃa`, `l.l`), and
+  **`1/10` rises** (`xūs-lāʃa`, `s.l`). Over the full `9×26 = 234`
+  theoretical grid, `153` fall (`65.4%`), `44` are flat (`18.8%`), and
+  `37` rise (`15.8%`), with `18/37` rising joins driven by `kīʔ` (`ʔ`).
+  (Note: `Senhara` itself adds one further falling `n.h` join outside the
+  compound tables.) Unsmoothed flat/rising joins stay legible markers of
+  citation HTR rather than casual human assimilation.
+
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
 (conversational sketch, `"I think ... I'm sure"`, `@meta:gamecult.org`):
