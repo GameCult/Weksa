@@ -17,7 +17,7 @@ Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-desig
   - `2:1` pure = aligned / proper order
   - `3:2` or `4:3` = earnest friction / respect
   - `9:4`–`5:2` = awe lift
-  - `~15:8` slow beat = end-of-history ache
+  - `~15:8` ache-rub = end-of-history ache *(audition open in `language-design.md` §3: `±17–27 ct` `3.6–6.9 Hz` slow shimmer vs. `~15:8` `22.5–27.5 Hz` semitone-off-octave rub)*
   - FM load-detuned clash = vulgar mismatch
 
 ## 14 Foundational Roots in Scope (`language-design.md` Section 5)
@@ -40,7 +40,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 - **Expected surface**:
   - `L`: `[UNCOINED: open/begin]` + `{Sion}` + `[UNCOINED: ring/arena]` + `mēla` (spectacle) / `lāʃa` (witnessed, live broadcast)
   - `H`: `nūl` (`high=∅` on entrants) contrasted with `sēn` / `sēri` (gallery finish) and `tūru` (single-tract entrants)
-  - `L:H`: `2:1` pure on the opening clause, drifting toward `~15:8` slow beat on the gallery's watching
+  - `L:H`: `2:1` pure on the opening clause, drifting toward `~15:8` ache-rub on the gallery's watching
 
 ### 2. `TouristPull`
 - **Live English (`Broadcast.cs:171`)**: `"{who} fires on a gilded tourist — crude, lucrative, and deeply impolite."`
@@ -100,7 +100,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: pass/glow]` + `[UNCOINED: heat-limit]` + `lāʃa` (gallery gaze/admiration)
   - `H`: `tāl` (aching stillness) on the gallery's gaze, `rūn` (living practice) withheld/contrasted
-  - `L:H`: `~15:8` slow beat (admiring ache: the crowd sees the burn it avoids)
+  - `L:H`: `~15:8` ache-rub (admiring ache: the crowd sees the burn it avoids)
 
 ### 8. `Elimination` (by spectator)
 - **Live English (`Broadcast.cs:205`)**: `"{killer} restores boundary decorum over {victim}. Order keeps its shine."`
@@ -130,7 +130,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 - **Expected surface**:
   - `L`: `{who}` + `[UNCOINED: outlast/remain]` + `[UNCOINED: ring/arena]` / `[UNCOINED: dust]` + `mēla` / `lāʃa` (perfective close)
   - `H`: `hāra` (trodden way) against `tāl` (stillness/ache of the gallery)
-  - `L:H`: `~15:8` slow beat settling toward `2:1` only on the final note
+  - `L:H`: `~15:8` ache-rub settling toward `2:1` only on the final note
 
 ### 11. `ConsumableApply` (live match `rtd-nibu-vs-weksa-1`)
 - **Live English (`state_*.json`)**: `"{who} applies a Field Repair Patch (4s fast restore under fire)."` / `"{who} activates an Apex Nanokit (12s full restore, -25C cooling flush; pauses under fire)."`
@@ -150,7 +150,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 - **Expected surface**:
   - `L`: `[UNCOINED: patron]` + `[UNCOINED: drop/bestow]` + `{items}` + `{who}` + `lāʃa` (broadcast announcement)
   - `H`: `sēri` (gifted finish) colliding with `kēn` (earned friction) and `tāl` (the gallery's aching intervention)
-  - `L:H`: `~15:8` slow beat with a faint FM load-detuned flicker on `{items}` (gift threatening to become `xūs`)
+  - `L:H`: `~15:8` ache-rub with a faint FM load-detuned flicker on `{items}` (gift threatening to become `xūs`)
 
 ### 13. `ImperialSanction` & `ContestedDrop` (live match `rtd-nibu-vs-weksa-1`)
 - **Live English (`state_*.json`)**: `"IMPERIAL SANCTION — Skirmisher Lumen-IV (Kestrel) claims an in-ring handicap duel against {who}!"` / `"CONTESTED DROP — Wave {n}: {pods} Heavy/Imperial pods ({kits} repair kits) and {redeployed} redeployed contender(s) inbound at the center ring!"`
