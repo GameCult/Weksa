@@ -20,7 +20,8 @@ plus a separately recorded chosen gloss per lowering).
   number dynamically (`crates/weksa/src/main.rs:1028` passes `latest + 1`), so it
   was applied after revision 3 without collision.
 - Rebuild: `weksa --corpus C --inventory I --entities E` with `inventory seed`,
-  `inventory proof`, `inventory dao`, `entity put entity:laozi ...`,
+  `inventory proof`, `inventory dao`, `inventory speaker-scene`,
+  `entity put entity:laozi ...`,
   `corpus add ... --language en-US --source public-domain` per item, then `packet dao <store>`.
 - Source: Project Gutenberg eBook 216, "The Tao Teh King, or the Tao and its
   Characteristics", Laozi, tr. James Legge (Sacred Books of the East 39, 1891).
@@ -76,14 +77,15 @@ all it shows here.
 ceiling of an author who saw the reference:
 
 - One author wrote the packets, the inventory entries and the lowerer rows with
-  Legge's sentence open. Frame 3 (`act`) was written from the Train item. Frames
-  4 and 5 came from Validation items and frames 6 and 7 from Test items, each
-  written while reading that item. The Train item, the only one lowered by a
-  frame minted from Train, scored lowest (chrF 44.18). The scores rise with
-  how bespoke the frame is, the reverse of generalisation. The Validation and
-  Test numbers measure the lowerer table, not what the interlingua can carry.
-  That table is deleted: the Dao numbers below were measured on it, and the
-  loop now lowers through the model (`Prompt::lower`).
+  Legge's sentence open. `frame:4` (`act`) was written from the Train item.
+  `frame:5` (`intransitive`) and `frame:6` (`likeness`) came from Validation
+  items, and `frame:7` (`seems_paradoxical`) and `frame:8` (`may_be_compared`)
+  from Test items, each written while reading that item. The Train item, the
+  only one lowered by a frame minted from Train, scored lowest (chrF 44.18). The
+  scores rise with how bespoke the frame is, the reverse of generalisation. The
+  Validation and Test numbers measure the lowerer table, not what the
+  interlingua can carry. That table is deleted: the Dao numbers below were
+  measured on it, and the loop now lowers through the model (`Prompt::lower`).
 - n = 5, one translation as reference, one embedding model, no variance.
 
 ## What the scorer cannot see
@@ -112,11 +114,11 @@ ceiling of an author who saw the reference:
 ## Historical findings from the deleted table lowerer (interlingua needs preserved)
 
 The specific failure modes below were observed on the **deleted** table lowerer
-(line 84). On `main`, lowering runs through `Prompt::lower`
-(`crates/weksa/src/context.rs:67-71, 611+`), which passes `discourse.speech_act`
-and `predications[].features` directly to the model rather than refusing
-`polarity` or requiring per-shape table rows. Two underlying interlingua and
-wiring points remain live:
+(above, "First closeness number"). On `main`, lowering runs through
+`Prompt::lower` (`crates/weksa/src/context.rs:77-81, 613+`), which passes
+`discourse.speech_act` and `predications[].features` directly to the model
+rather than refusing `polarity` or requiring per-shape table rows. Two
+underlying interlingua and wiring points remain live:
 
 - Negation and question force (historical table finding: `polarity` was refused
   by the table lowerer as `"features"` and `ask` had no punctuation row, so
