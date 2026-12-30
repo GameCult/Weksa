@@ -132,8 +132,20 @@ First term, all readings [I] unless tagged:
 
 [E→I] Why: the analogy Meta drew is the Dao De Jing's many human
 translations, each choosing a gloss for one native term. Recording the choice
-beside, not inside, the term is what lets that translation test bed (queued,
-not started) compare lowerings of one term.
+beside, not inside, the term is what lets the
+[Dao De Jing test bed](../../../docs/targets/dao-de-jing-test-bed.md) (live on
+`main` with `data/daodejing/`, though multi-reading term modelling itself is
+still untested there) compare lowerings of one term.
+
+[I] Beyond `Dao`/`hāra`, the same context-tagged split already applies to six
+other foundational seeds owned in [language-design.md](language-design.md) §5
+(no full lexicon copy kept here): `tāl` (unshaken stillness vs. end-of-history
+comfort ache), `kāl` (chosen constraint vs. enforced handicap duel in `#13a`),
+`nūl` (bare `high = ∅` split by timbre into *path-true bare*, *heretical*, or
+*gauche*), `mēla` (admired public spectacle vs. room background turned down
+without contempt in `#E1`), `rūn` (unperformed living practice vs. what imperial
+media misreads as noise), and `tūru` (single-tract human/client speech read
+respectfully with `kēn`/`sīra` or patronizingly with `mēla`).
 
 ## 4. What This Gives The Lowerer (Selector And Reader Contract)
 
