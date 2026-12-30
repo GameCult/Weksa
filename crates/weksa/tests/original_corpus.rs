@@ -1321,16 +1321,24 @@ fn scene_entries_never_co_select_in_a_layer() {
         (f, Test::Is(FeatValue::Flag(b))) if f == in_group => *b == rel.2,
         _ => panic!("a Scene condition this test does not model"),
     };
-    let selects = |e: &weksa::OntologyEntry, rel| {
-        e.when.iter().all(|c| c.slot != Slot::Scene || holds(c, rel))
-            && e.when.iter().all(|c| c.slot == Slot::Scene)
-    };
+    let scene_entries: Vec<_> = entries
+        .iter()
+        .filter(|e| e.when.iter().any(|c| c.slot == Slot::Scene))
+        .collect();
+    for e in &scene_entries {
+        assert!(
+            e.when.iter().all(|c| c.slot == Slot::Scene),
+            "{} mixes Scene and non-Scene conditions; this test does not model non-Scene slots",
+            e.key()
+        );
+    }
+    let selects = |e: &weksa::OntologyEntry, rel| e.when.iter().all(|c| holds(c, rel));
     for st in ["below", "level", "above"] {
         for ig in [false, true] {
             for it in (0..=1000).step_by(50) {
                 let rel = (st, it, ig);
                 let mut seen = std::collections::BTreeSet::new();
-                for e in entries.iter().filter(|e| e.when.iter().any(|c| c.slot == Slot::Scene)) {
+                for e in &scene_entries {
                     if selects(e, rel) {
                         assert!(
                             seen.insert((e.language.clone(), e.layer.name())),
@@ -1344,20 +1352,20 @@ fn scene_entries_never_co_select_in_a_layer() {
                 // grammar entry, at every intimacy: the ja entry that did
                 // (onto:ja-JP:15) is withdrawn pending native-reader attestation.
                 if (st, ig) == ("above", false) {
-                    let told = entries
+                    let told = scene_entries
                         .iter()
                         .filter(|e| e.language == "ja-JP" && e.layer.name() == "grammar")
-                        .filter(|e| e.when.iter().any(|c| c.slot == Slot::Scene) && selects(e, rel))
+                        .filter(|e| selects(e, rel))
                         .count();
                     assert_eq!(told, 0, "{rel:?}");
                 }
                 // onto:ja-JP:14's relation (above, in-group, intimacy 600) selects
                 // no ja-JP Scene entry in any layer: :12 needs intimacy 700.
                 if (st, ig, it) == ("above", true, 600) {
-                    let told = entries
+                    let told = scene_entries
                         .iter()
                         .filter(|e| e.language == "ja-JP")
-                        .filter(|e| e.when.iter().any(|c| c.slot == Slot::Scene) && selects(e, rel))
+                        .filter(|e| selects(e, rel))
                         .count();
                     assert_eq!(told, 0, "{rel:?}");
                 }
