@@ -1,7 +1,7 @@
-# Senhara sūri (`rtd-imperial`): Panel Show & Pub Ending Corpus Slice (DRAFT r0)
+# Senhara sūri (`rtd-imperial`): Panel Show & Pub Ending Corpus Slice (DRAFT r1)
 
-Status: **DRAFT r0.** Companion to [../story.md](../story.md), [language-design.md](language-design.md), [dao-ontology.md](dao-ontology.md), and [ontology-draft.md](ontology-draft.md).
-Nothing here is canon until ruled. This slice covers **only** roots already defined on `origin/main` (the 14 foundational seeds in `language-design.md` §5); uncoined concepts are left explicitly marked `[UNCOINED: ...]` rather than minted prematurely.
+Status: **DRAFT r1.** Companion to [../story.md](../story.md), [language-design.md](language-design.md), [dao-ontology.md](dao-ontology.md), [ontology-draft.md](ontology-draft.md), and [broadcast-corpus-slice-draft.md](broadcast-corpus-slice-draft.md).
+Nothing here is canon until ruled. Beats A–C below keep **only** the 14 foundational seeds (`language-design.md` §5) with uncoined concepts marked `[UNCOINED: ...]`; the compound-first pass at the end tests the 5 open slots against the 13 existing A1/A2 compounds and quarantined `draft_v2` stems without minting any new root prematurely.
 
 ## Why This Slice Exists
 
@@ -138,13 +138,32 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 | 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. On `#P3`, `:8` silently defaults `Δ` to `2:1`; on `#P4`, `Δ` stays truly unset. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
 | 3 | `#E1`, `#P1` | Under r1, `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` assumed live `Δ` even though `:1` and `:9` allow `H = ∅` (`rūn` / `nūl`), where `Δ = f_high / f_low` is undefined; `:5` also required `sīra`/`kēn` grit and steady `L`, clashing with `#P1` (`sēri`) and `#E1` (`rūn`). | **Resolved in `ontology-draft.md` r2 (`e2c3bf86`, PR #108):** `:1`, `:3`, `:5`, `:6`, `:7`, `:8` now carry explicit `H = ∅` fallbacks and optional `:5` grit. |
 
-## Uncoined Slots Surfaced (Do Not Mint Yet)
+## Uncoined Slots Surfaced (Compound-First Audit r1, Zero New Roots Minted)
 
-Only 5 verb/predicate slots appeared across `#P1`–`#E1`:
-1. `welcome/present` (`#P1`)
-2. `refuse/reject` (`#P3`)
-3. `mean/hold` (`#P4`)
-4. `lower/quiet` (`#E1`)
-5. `sing` (`#E1`)
+Five verb/predicate slots appeared across `#P1`–`#E1`. Checking them against the 13 existing A1/A2 compounds and 12 quarantined `draft_v2` stems in [broadcast-corpus-slice-draft.md](broadcast-corpus-slice-draft.md) (0 string clashes against existing A1/A2 compounds; 0 `C₁.C₁` internal or inter-word geminate clashes in the assembled clauses below) resolves 3 cleanly by compounding, leaves 1 as an open fork with a zero-new-root option, and keeps 1 explicitly uncoined:
 
-Keeping them as `[UNCOINED: ...]` until the broadcast-slice `draft_v2` stems are promoted out of quarantine and we check for overlap.
+| # | Slot (Line) | Tier | Proposed HTR `[I]` | Literal gloss / rationale | Notes & alternatives |
+|---|---|---|---|---|---|
+| 1 | `welcome/present` (`#P1`) | **A2** (hybrid compound) | `nēʔu-lāʃa` *(alt: `tēʃi-lāʃa`)* | `receive-witness` *(alt: `open-witness`)* | `nēʔu-lāʃa` leans warmer (receiving a guest into public presence) and pairs directly with `#P3`'s `¬nēʔu`; `tēʃi-lāʃa` leans more stage-managerial (opening the curtain). Absorbs `#P1`'s trailing `lāʃa` so `L` does not double `lāʃa`. |
+| 2 | `refuse/reject` (`#P3`) | **Fork** (zero-root option) | `¬nēʔu` *(vs. `kūʃa` vs. new root)* | negated reception *(vs. `remove/evict`)* | `¬nēʔu` mirrors `#P1`'s `nēʔu-lāʃa` with zero new roots. `kūʃa` (quarantined `draft_v2`, `remove/evict`) is more forceful/violent than ideological refusal. Keep distinct-root minting open until twin-syrinx gesture profiling says whether refusal earns its own root. |
+| 3 | `mean/hold` (`#P4`) | **A2** (hybrid compound) | `rēna-hāra` *(alt: `kēn-hāra`)* | `endure/persist-path` *(alt: `friction-path`)* | `rēna-hāra` avoids echoing `kēn` in both `L` and `H` on `#P4` (`rēna-hāra \|\| kēn`), and absorbs `#P4`'s trailing `hāra` in Clause 1 while keeping Clause 2's bare `hāra \|\| ∅[nūl]` intact. |
+| 4 | `lower/quiet` (`#E1`) | **A1** (pure 14-root) | `tāl-mēla` | `still-spectacle` | Mirrors broadcast A2 `lūra-mēla` (`drop/wave into spectacle`) using only foundational roots (`tāl`, `mēla`). Carries zero contempt or anger toward `mēla`. |
+| 5 | `sing` (`#E1`) | **Open** (`[UNCOINED]`) | `[UNCOINED: sing]` | human/single-voice song in `rūn` | **Do not borrow `sūri`:** `sūri` names twin-syrinx Talseri speech/voice. Borrowing it for a human singing in a pub would flatten the biological Talseri/`tūru` split ruled by Meta. Needs its own root once the trochee canon question below is settled. |
+
+### Open Phonotactic Fork Before Coining `sing` (or Any New Root)
+
+Auditing all 26 current stems (14 foundational + 12 `draft_v2`) shows a strong distributional skew: **100%** fall into two long-initial trochaic templates (**17 `CV̄.CV` + 9 `CV̄C`**), with **0** short-only stems, **0** short `e` occurrences, and **0** initial `ʃ-` or `ʔ-` onsets (long vowels: `ē`:9, `ū`:8, `ā`:6, `ī`:3; short: `a`:8, `i`:5, `u`:4, `e`:0; codas: `l`:4, `n`:3, `ʔ`:1, `s`:1). Right now vowel length behaves as a prosodic trochee cue on root-initial syllables rather than a lexically contrastive feature. Before minting `[UNCOINED: sing]` (or any further root), decide whether:
+
+- **(a) Keep the `CV̄.CV` / `CV̄C` trochee template** as an explicit canon constraint (simpler prosody, uniform stem weight), or
+- **(b) Open short-initial (`CV.CV` / `CVC`) or initial `ʃ-`/`ʔ-` stems** so vowel length and those onsets carry genuine lexical contrast.
+
+### Assembled Draft HTR Surface Bundles (r1 `[I]` — 4/5 Slots Bridged, 1 Open)
+
+Schematics only (`L carrier \|\| H qualification`; word order inside `L`/`H` is not fixed). Boundary check across all four rows finds **0** internal or inter-word `C₁.C₁` contacts (`nēʔu-lāʃa tūru` `a.t`, `¬nēʔu tūru lāʃa` `u.t`/`u.l`, `¬sēri kēn sīra mēla` `i.k`/`n.s`/`a.m`, `rēna-hāra` `a.h`, `tāl-mēla` `l.m`).
+
+| ID | Target | Assembled HTR bundle `[I]` | `Δ` note |
+|---|---|---|---|
+| `#P1` | `rtd-imperial` | `[direct: steady high-Q L; open] nēʔu-lāʃa tūru \|\| sēri mēla; tūru \|\| ∅[nūl]` | `3:2` → `∅` (Clause 2 single-voice) |
+| `#P3` | `rtd-imperial` | `[direct: steady high-Q L; open] ¬nēʔu tūru lāʃa \|\| ¬sēri kēn sīra mēla` | Target `3:2` ↔ `~15:8` *(HTR drops alternation; `:8` currently flattens to `2:1`)* |
+| `#P4` | `rtd-imperial` | `[inferred: breathy shimmer L; open] rēna-hāra \|\| kēn; hāra \|\| ∅[nūl]` | Target `3:2` ↔ `~15:8` *(currently unset)* → `∅` (Clause 2) |
+| `#E1` | `rtd-imperial` baseline | `[direct: warm low-pressure L; narrow muted] tāl-mēla [UNCOINED: sing] \|\| ∅[rūn]` | `∅` (single low voice; zero contempt toward `mēla`) |
