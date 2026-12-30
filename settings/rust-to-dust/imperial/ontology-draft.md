@@ -1,30 +1,27 @@
-# Senhara sūri (`rtd-imperial`) Ontology Seed Draft (r0)
+# Senhara sūri (`rtd-imperial`) Ontology Seed Draft (r1)
 
 Status: **Draft for review (not yet admitted to `data/ontology/ontology.cc`).**
 Live `rtd-imperial` store admission and Rust work remain gated on
-`conlang-start-answer`; this document stages the first 10 target-projection
-entries against the live `data/interlingua/inventory.cc` feature table (rev 3)
-and the 2026-12-30 `#weksa` rulings (`$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`).
+`weksa-lowering:ruling:conlang-start-answer`. This document stages the first 10
+target-projection entries against `data/interlingua/inventory.cc` (`rev: 3`)
+and the two admitted 2026-12-30 Operator rulings:
 
-## Selector Boundary
+- `weksa-body:ruling:rtd-imperial-species-name-talseri`
+- `weksa-body:ruling:rtd-imperial-interval-stance-pathfit`
 
-Per [dao-ontology.md](dao-ontology.md) Section 4 (`ontology::select`,
-`crates/weksa/src/ontology.rs:173-179`):
+## Schema & Admission Contract
 
-- Every `when:` condition below uses **only** the four utterance-level
-  singleton slots (`Stance | Discourse | Scene | Speaker`) or `when: []`.
-- Every `feature:<n>` below is an existing ID from `data/interlingua/inventory.cc`
-  (no invented features, no node-level `Predication` or `Referent` selectors).
-- Node-level packet facts (`feature:5` `evidentiality`, `rtd.decoration_state`,
-  packet `extensions`) are read by the model directly from packet JSON and
-  referenced only inside rule prose.
-- Third-party actor path-fit (joining a predication, an actor referent, and that
-  actor's own `weksa.speaker` state) belongs to the GF planner, not flat
-  `ontology::select` rules.
-- Specific acoustic ratio and timbre values remain `[I]` until auditioned in
-  AquaSynth.
+Matches `crates/weksa/src/ontology.rs` and `store.rs`:
 
-## Live `inventory.cc` Feature IDs Used Below
+- **`language`:** `rtd-imperial` (passes `is_language_tag`)
+- **`inventory_rev`:** `3`
+- **`annotator`:** `Model { family: Google, generator: "weksa-face (draft r1, pending admission)" }`
+- **`layer`:** `Layer::{Lexicon, Grammar, Discourse, Phonology, Orthography}`
+- **`when`:** `Vec<Condition>` over the four singleton slots (`Stance | Discourse | Scene | Speaker`) using exact Rust `Test` variants: `AtLeast(Grade(n))`, `AtMost(Grade(n))`, `AtMostOrUnset(Grade(n))`, `Is(Flag(bool))`, `Is(Option(OptionLabel("...")))`.
+- **`choice`:** `<= 200` UTF-8 bytes. Runtime instruction only; zero Matrix IDs, zero quotes, zero provenance prose.
+- **`examples`:** `<= 3` strings, each `<= 120` UTF-8 bytes. *(Senhara sūri surface bundles in schematic `(L | H | Δ)` or HTR gloss form until native acoustic rendering exists.)*
+
+## Live `inventory.cc` (`rev: 3`) Feature IDs Used Below
 
 | ID | Slot | Name | Type |
 |---|---|---|---|
@@ -45,107 +42,84 @@ rule prose below, never in `when:`.)*
 
 ## Draft Seed Entries (10)
 
-### `onto:rtd-imperial:1` (`grammar`)
+### `onto:rtd-imperial:1` (`Layer::Grammar`, `inventory_rev: 3`)
 - **when:** `[]`
-- **Rule:** Preserve the ruled multichannel split (Meta `#weksa`
-  `$bTrt1sfVnBdFa0rlZLKA820pwzaYUWQdrbLZfLxFz_Q`): carry core predication and
-  concrete anchors on the **low voice (`L`)**, standing/field/path-fit
-  modifiers on the **high voice (`H`)**, stance and path-fit appraisal on the
-  **interval (`Δ = f_high / f_low`)**, and breath-unit framing on shared
-  aperture. Never omit `H` by silence; mark deliberate absence as explicit zero
-  (`∅`, `opening = 0`).
-- **Channel hint (`[I]`):** Unmarked baseline holds `(L, H, Δ=2:1, aperture=open)`.
+- **choice** (`169 B`): `Carry predication on L, modifiers and standing on H, stance and path-fit on Δ (f_high/f_low), and framing on shared aperture. Mark absent H as explicit ∅ (opening=0).`
+- **examples:**
+  - `"(L: act | H: ∅ | Δ: 2:1 | aperture: open)"` (`44 B`)
+- **Non-admitted notes:** Encodes `weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `high-imperial-voice-split`. Unmarked baseline sketch `[I]`: `(L, H, Δ=2:1, aperture=open)`.
 
-### `onto:rtd-imperial:2` (`discourse`)
+### `onto:rtd-imperial:2` (`Layer::Discourse`, `inventory_rev: 3`)
 - **when:** `[]`
-- **Rule:** Keep the speech act intact. Read node-level `evidentiality`
-  (`feature:5` in packet JSON, never in `when:`) onto `L` gate crispness and
-  resonance: `direct` takes crisp steady onset; `inferred` takes clean tone
-  paired with an explicit witness/inference qualifier (`lāʃa` / `kēn`) so
-  inferred sincerity is never presented as hard telemetry; `reported` and
-  `assumed` soften into breathy low-Q wash.
+- **choice** (`167 B`): `Keep the speech act intact. Map packet evidentiality onto L clarity: direct steady high-Q tone; inferred low-pressure breathy shimmer; reported or assumed softer wash.`
+- **examples:**
+  - `"(L: steady high-Q | H: lāʃa)"` (`30 B`)
+  - `"(L: breathy shimmer | H: hāra)"` (`31 B`)
+- **Non-admitted notes:** Reads node-level `feature:5` (`evidentiality`) from packet JSON, never in `when:`. Matches `language-design.md` §3 obligatory category 5 (`witnessed steady high-Q tone vs. inferred low-pressure breathy shimmer on performer sincerity`). `kēn` is real resistance / mastery from nothing, not an inference qualifier.
 
-### `onto:rtd-imperial:3` (`grammar`)
-- **when:** `[Stance feature:18 (restraint) >= 600]`
-- **Rule:** **Inverted restraint.** Under high restraint, actively compensate
-  tension so `Δ` stays locked pure (`2:1`, or steady high-Q `~15:8` when longing
-  is present). Do not flatten affect into English-style understatement; the
-  effort of holding pitch lock clean under strong drive *is* the display of
-  discipline.
+### `onto:rtd-imperial:3` (`Layer::Phonology`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
+- **choice** (`173 B`): `Inverted restraint: actively compensate tension to hold the target interval Δ clean against load_detune. Do not flatten affect into understatement; held lock is discipline.`
+- **examples:**
+  - `"(L: crisp gate | Δ: locked target | FM: none)"` (`46 B`)
+- **Non-admitted notes:** Broadened to preserve whichever target `Δ` another active rule selects (`2:1`, `3:2`/`4:3`, or `~15:8`) without fighting `:5`. Contrasts directly with `onto:en-US:4` (understatement).
 
-### `onto:rtd-imperial:4` (`lexicon`)
-- **when:** `[Stance feature:9 (anger) >= 600, Stance feature:18 (restraint) <= 300]`
-- **Rule:** **Uncompensated drive (`xūs`).** Anger with low restraint spills
-  raw pressure into FM `load_detune`, beat roughness, and soft-clipping smear.
-  Target register reads this as vulgarity or gauche collapse rather than
-  righteous bluntness; pair with `xūs` only when depicting loss of form or
-  overmatch.
+### `onto:rtd-imperial:4` (`Layer::Phonology`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Stance, feature: feature:9, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtMostOrUnset(Grade(300)) }]`
+- **choice** (`157 B`): `Uncompensated anger spills pressure into FM load_detune, beat roughness, and soft-clip smear. Read this as vulgar collapse (xūs), never righteous bluntness.`
+- **examples:**
+  - `"(L: clipped | H: xūs | Δ: FM detuned)"` (`39 B`)
+- **Non-admitted notes:** Uses `AtMostOrUnset(Grade(300))` so unset `restraint` falls into the uncompensated branch rather than silently failing `AtMost`.
 
-### `onto:rtd-imperial:5` (`lexicon`)
-- **when:** `[Stance feature:16 (affection) >= 600, Stance feature:18 (restraint) >= 500]`
-- **Rule:** **Earnest friction & respect.** Warm appraisal leans `Δ` down onto
-  grounded consonance (`3:2` fifth or `4:3` fourth), pairing sincere grit
-  (`sīra` / `kēn`) with a steady `L` anchor rather than soft hedging or pet
-  names.
+### `onto:rtd-imperial:5` (`Layer::Phonology`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Stance, feature: feature:16, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(500)) }, Condition { slot: Stance, feature: feature:15, test: AtMostOrUnset(Grade(599)) }]`
+- **choice** (`152 B`): `Restrained warmth leans Δ onto grounded consonance (3:2 or 4:3) with steady L anchor and earnest grit (sīra or kēn). Avoid soft hedging or pet names.`
+- **examples:**
+  - `"(L: steady | H: sīra + kēn | Δ: 3:2)"` (`39 B`)
+- **Non-admitted notes:** Excludes `contempt >= 600` (`AtMostOrUnset(599)`) so it never collides with `:7`. For the mixed `affection >= 600 && contempt >= 600 && restraint >= 600` panel-host pairing (`rtd-imperial-inverted-restraint`), see Deliberately Omitted & Open Gaps below (`dao-ontology.md` §5 leaves `contempt + affection` unsettled). Ratio values `[I]`.
 
-### `onto:rtd-imperial:6` (`lexicon`)
-- **when:** `[Stance feature:11 (sadness) >= 600, Stance feature:18 (restraint) >= 600]`
-- **Rule:** **The comfort ache (`tāl`).** Restrained sorrow or longing settles
-  both voices motionless at high Q with zero aperture sweep, `Δ` sitting a
-  razor-thin slow beat off `2:1` (`~15:8` or `17:8`) without FM roughness.
-  Expresses stillness hollowing out the Way rather than noisy grief.
+### `onto:rtd-imperial:6` (`Layer::Phonology`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Stance, feature: feature:11, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }]`
+- **choice** (`159 B`): `Restrained sorrow holds both voices motionless at high Q with zero aperture sweep and Δ a slow beat off 2:1 (~15:8 or 17:8), no FM roughness: the ache (tāl).`
+- **examples:**
+  - `"(L: steady high-Q | H: tāl | Δ: ~15:8)"` (`40 B`)
+- **Non-admitted notes:** Approximates the broadcast-slice `longing_ache[I]` placeholder using `sadness + restraint`. Ratio values `[I]`.
 
-### `onto:rtd-imperial:7` (`lexicon`)
-- **when:** `[Stance feature:15 (contempt) >= 600, Stance feature:18 (restraint) >= 600]`
-- **Rule:** **Cool boundary correction.** Deliberately hold zero heat: dry
-  `2:1` octave lock paired with a crisp `kāl` cutoff on `L`. Frame the breach as
-  absent finish (`sēn`) or crossed constraint (`kāl`) rather than personal
-  insult.
+### `onto:rtd-imperial:7` (`Layer::Phonology`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Stance, feature: feature:15, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:18, test: AtLeast(Grade(600)) }, Condition { slot: Stance, feature: feature:16, test: AtMostOrUnset(Grade(599)) }]`
+- **choice** (`147 B`): `Restrained contempt holds zero heat: dry 2:1 lock and crisp kāl cutoff on L. Frame the breach as absent finish (sēn) or limit (kāl), not insult.`
+- **examples:**
+  - `"(L: kāl cut | H: sēn absent | Δ: 2:1)"` (`40 B`)
+- **Non-admitted notes:** Excludes `affection >= 600` (`AtMostOrUnset(599)`) so it never collides with `:5`.
 
-### `onto:rtd-imperial:8` (`discourse`)
-- **when:** `[Discourse feature:7 (certainty) >= 800]`
-- **Rule:** **Witnessed verdict (`lāʃa`).** Hold simultaneous dual-voice chime
-  pure on `2:1` long enough to measure (or lift to `9:4`–`5:2` when packet
-  facts warrant awe through clean constraint), with wide smooth shared aperture
-  framing the utterance as a formal gallery verdict.
+### `onto:rtd-imperial:8` (`Layer::Discourse`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Discourse, feature: feature:7, test: AtLeast(Grade(800)) }, Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }]`
+- **choice** (`142 B`): `High-certainty public verdict (lāʃa): hold pure 2:1 chime long enough to measure (or 9:4-5:2 lift for awe) with wide smooth shared aperture.`
+- **examples:**
+  - `"(L: verdict | H: lāʃa | Δ: 2:1 | aperture: wide)"` (`51 B`)
+- **Non-admitted notes:** Scoped to `in_group == false` so it never collides with `:9` (narrow muted aperture for intimate in-group speech). Note: if `in_group` is unset on a neutral scene, `:8` will not fire — consider an explicit `public_witness` `Scene` feature once inventory expands.
 
-### `onto:rtd-imperial:9` (`discourse`)
-- **when:** `[Scene feature:21 (in_group) == true, Scene feature:20 (intimacy) >= 650]`
-- **Rule:** **Unperformed living practice (`rūn`).** Narrow muted shared
-  aperture, warm low-pressure `L`, and optional explicit `high = ∅`. Keeps
-  ordinary in-group speech structurally distinct from wide-aperture public
-  spectacle (`mēla`).
+### `onto:rtd-imperial:9` (`Layer::Discourse`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(true)) }, Condition { slot: Scene, feature: feature:20, test: AtLeast(Grade(650)) }, Condition { slot: Discourse, feature: feature:7, test: AtMostOrUnset(Grade(799)) }]`
+- **choice** (`153 B`): `Intimate in-group speech (rūn): narrow muted shared aperture, warm low-pressure L, optional explicit high=∅. Keep distinct from wide public spectacle.`
+- **examples:**
+  - `"(L: warm low-P | H: ∅ | aperture: narrow)"` (`43 B`)
+- **Non-admitted notes:** Carries `certainty AtMostOrUnset(Grade(799))` (matching the `en-US` / `ja-JP` exclusion convention in `ontology.cc`) so `:8` and `:9` never fight over shared aperture.
 
-### `onto:rtd-imperial:10` (`discourse`)
-- **when:** `[Scene feature:21 (in_group) == false, Scene feature:19 (relative_status) == "above"]`
-- **Rule:** **Client-species / single-tract adapter register (`tūru`).** When
-  addressing out-group speakers of lower standing across the cosmopolitan
-  empire (cf. Meta `#weksa` 2026-12-30T02:00:56Z
-  `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`: *"Worth noting that the Empire
-  is ridiculously cosmopolitan, I don't think the Talseri would even be a
-  majority, though the species that can and want to integrate are far fewer than
-  the total number of client species."*), keep modifiers explicit and linearized
-  for single-tract realization (`Senhara sūri` HTR or split-modality adapters)
-  rather than relying solely on simultaneous `Δ` lock. Pair `tūru` with `kēn` /
-  `sīra` when respecting sincere effort, or `mēla` when patronizing spectacle.
+### `onto:rtd-imperial:10` (`Layer::Discourse`, `inventory_rev: 3`)
+- **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }, Condition { slot: Scene, feature: feature:19, test: Is(Option(OptionLabel("above"))) }]`
+- **choice** (`156 B`): `Out-group downward status: keep qualifiers explicit and standing clearly marked without assuming addressee vocal morphology or linearizing a native speaker.`
+- **examples:**
+  - `"(L: plain clause | H: explicit standing | Δ: 2:1)"` (`50 B`)
+- **Non-admitted notes:** Narrowed from r0 so a Talseri master addressing a lower-standing Talseri tourist is not forced into `tūru` linear unfolding, and equal/higher client-species masters are not missed. Context: **unruled `#weksa` remark** (2026-12-30T02:00:56Z, `@meta:gamecult.org`, `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`): *"Worth noting that the Empire is ridiculously cosmopolitan, I don't think the Talseri would even be a majority, though the species that can and want to integrate are far fewer than the total number of client species."*
 
 ---
 
 ## Deliberately Omitted & Open Gaps
 
-- **`shame` (`feature:17`):** Omitted from this draft because
-  [dao-ontology.md](dao-ontology.md) Sections 1 and 5 leave open whether
-  imperial `shame` denotes *waste of a gift / breach of the Way* or felt
-  inner-state guilt. Do not mint a `shame` ontology rule until Meta rules on
-  that boundary.
-- **Unmodeled imperial affects (`longing_ache[I]`, `awe[I]`):** Used as
-  placeholders in [broadcast-corpus-slice-draft.md](broadcast-corpus-slice-draft.md)
-  but absent from `inventory.cc` rev 3; `onto:rtd-imperial:6` and `:8`
-  approximate them with `sadness + restraint` and `certainty >= 800` until
-  inventory expansion is ruled.
-- **Public witness vs. private scene:** Currently approximated by `in_group` +
-  `intimacy` (`onto:rtd-imperial:9`); a dedicated `Scene` axis (`staged_for_audience`
-  or `broadcast_frame`) would separate formal gallery commentary from ordinary
-  out-group conversation.
-- **Third-party actor path-fit & `rtd.decoration_state`:** Cannot be expressed
-  in flat `ontology::select` conditions; handled downstream by the GF planner.
+- **Mixed `affection + contempt` at high restraint (`rtd-imperial-inverted-restraint` panel-host test case):** `:5` and `:7` are mutually exclusive so they do not contradict on co-selection; the dedicated mixed pairing (`3:2` proximity alternating with pure high-Q `~15:8` ache-rub) waits on `dao-ontology.md` §5 settling `contempt + affection` semantics before adding a joint rule.
+- **`shame` (`feature:17`):** Omitted because `dao-ontology.md` §§1 and 5 leave open whether imperial `shame` denotes *waste of a gift / breach of the Way* or felt inner-state guilt.
+- **Addressee vocal morphology (`tūru` vs. twin-syrinx):** Not present in `Scene` (`inventory.cc` rev 3). A dedicated addressee-morphology or adapter feature is needed before conditioning linear unfolding vs. simultaneous `Δ` lock.
+- **Unmodeled imperial affects (`longing_ache[I]`, `awe[I]`):** Absent from `inventory.cc` rev 3; `:6` and `:8` approximate them until inventory expansion is ruled.
+- **Public witness vs. private scene:** Currently approximated via `in_group` + `intimacy`; a dedicated `Scene` axis (`staged_for_audience`) would separate formal gallery commentary from ordinary out-group speech.
+- **Third-party actor path-fit & `rtd.decoration_state`:** Handled downstream by the GF planner, not flat `ontology::select`.
