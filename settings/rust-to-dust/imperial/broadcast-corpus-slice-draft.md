@@ -162,6 +162,22 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
   - `H`: `kāl` (enforced constraint) + `sēn` (imperial standing) vs. `tūru` (human contender)
   - `L:H`: locked `2:1` pure octave on the edict, stepping to `9:4` awe lift only if the duel holds form
 
+### 14. `SeasonScarredFloor` & `SeasonRebuildFacade` (`[I]` setting motif, `ArenaScarLedger`)
+*(Derived from `settings/rust-to-dust/battle-royale.md:24-32`, not `Broadcast.cs` or `rtd-nibu-vs-weksa-1`; kept outside the 13-utterance baseline audit below and adding zero new roots or uncoined slots.)*
+- **Setting anchor (`battle-royale.md:24-32`)**: Within a broadcast season, craters, blast scorches, and collapsed rubble stay stamped in Sion's valley floor from one broadcast to the next (`ArenaScarLedger`), so contenders fight across the wreckage of prior drops; between seasons, imperial restoration crews patch and rebuild Sion back to historical references like a maintained heritage set.
+- **Packet (neutral facts)**:
+  - **14a (`SeasonScarredFloor`)**: `{ event: season_scar_persistence, location: sion_alpine_ring, state: craters_rubble_retained, source: prior_drops }`
+  - **14b (`SeasonRebuildFacade`)**: `{ event: season_arena_reset, location: sion_alpine_ring, action: patch_and_rebuild_to_reference, prior_scars_cleared: true }`
+- **Packet (stance)**:
+  - **14a**: `{ affect: { affection: low, sadness: low }, restraint: high }`
+  - **14b**: `{ affect: { sadness: low, longing_ache[I]: moderate }, restraint: maximum }`
+- **Downstream ontology projection**:
+  - **14a** contrasts enduring wear (`rēna`) against smooth comfort (`tāl`): the valley floor holds the wreckage (`ʒēru`, `ʒūmi`) of prior drops (`lūra-mēla`) as an unvarnished `sīra` + `kēn` record under the gallery's gaze (`lāʃa`).
+  - **14b** reads inter-season repair (`rūn-kīʔ`, `sēn-kāl`) as re-applying a heritage facade (`sēn sēri`) while erasing prior `kēn` (`¬kēn`).
+- **Expected surface**:
+  - **14a**: `L`: `{Sion}` + `zāla` + `rēna` + `ʒēru` + `ʒūmi` + `lūra-mēla` + `lāʃa`; `H`: `sīra; kēn`; `L:H`: `3:2` steady fifth.
+  - **14b**: `L`: `{Sion}` + `zāla` + `rūn-kīʔ` + `sēn-kāl` + `lāʃa`; `H`: `sēn sēri; ¬kēn`; `L:H`: `2:1 → ~15:8` (pure ceremonial restoration drifting into end-of-history ache).
+
 ---
 
 ## Remaining Truly Uncoined Lexical Slots
@@ -250,15 +266,17 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
 | 12 | `PatronSponsorship` | `[direct: steady L]` | `tāl-lāʃa lūra {items} {who} lāʃa \|\| sēri; kēn; tāl` | `~15:8 (+FM)` | stillness-watcher drop {items} {who} witness \|\| filigree; mastery; stillness |
 | 13a | `ImperialSanction` | `[direct: steady high-Q L]` | `lāʃa-kāl {actor} kāl-kēn {target} lāʃa \|\| kāl sēn vs. tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} witness \|\| constraint finish vs. single-tract |
 | 13b | `ContestedDrop` | `[direct: steady high-Q L]` | `lāʃa-kāl lūra-mēla {target} lāʃa \|\| rūn; mēla` | `2:1` | decreed-limit drop-wave {target} witness \|\| living-practice; spectacle |
+| 14a | `SeasonScarredFloor` (`[I]` motif) | `[direct: steady L]` | `{Sion} zāla rēna ʒēru ʒūmi lūra-mēla lāʃa \|\| sīra; kēn` | `3:2` | {Sion} ring endure ruin dust drop-wave witness \|\| crude-alive; mastery |
+| 14b | `SeasonRebuildFacade` (`[I]` motif) | `[direct: steady high-Q L]` | `{Sion} zāla rūn-kīʔ sēn-kāl lāʃa \|\| sēn sēri; ¬kēn` | `2:1 → ~15:8` | {Sion} ring field-mend keep-limit witness \|\| finish filigree; absent-mastery |
 
-**Surface-audit notes (verified by script over the 15 rows above):**
+**Surface-audit notes (verified by script over the 15 baseline rows; `14a`/`14b` are `[I]` `ArenaScarLedger` motif rows):**
 - **Lexical coverage:** `13/14` foundational roots used (only `sūri` is unattested inside the broadcast lines, as it names the language itself); `12/12` `draft_v2` stems used with zero orphans.
 - **Compound distribution & `Coda.Onset` junctions:** All 13 `A1`/`A2` compounds appear in the assembled lines:
   - **Held geminate (`C₁.C₁ → [C₁ː]`):** `tāl-lāʃa` (`l.l` ×2, utterances #4 and #12; `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`).
   - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
   - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
   - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
-  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`) and `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`) are contiguous within a single fluent span; `xūs; sīra` (`s.s`, `#5`) is separated by a `;` clause boundary and would only contact if realized unpaused. Note that linear word order is schematic only; any adjacent `C₁.C₁` pair in fluent HTR follows the same held-continuant edge behavior.
+  - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`), `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`), and `sēn-kāl lāʃa` (`l.l`, `#14b`) are contiguous within a single fluent span; `xūs; sīra` (`s.s`, `#5`) is separated by a `;` clause boundary and would only contact if realized unpaused. Note that linear word order is schematic only; any adjacent `C₁.C₁` pair in fluent HTR follows the same held-continuant edge behavior.
 - **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
 - **Live-match specimen (#9):** From `rtd-nibu-vs-weksa-1` (`state_0010.json`), *"Weksa performs a decisive eviction on Thermal Otto. The gallery notes the sincerity."* renders schematically as `{Weksa} kūʃa {Thermal Otto} lāʃa || kēn hāra` (`[inferred: breathy L]`, `Δ = 3:2` steady fifth).
 
