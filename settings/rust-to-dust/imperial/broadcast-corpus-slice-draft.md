@@ -7,7 +7,7 @@ Reconciled against `GameCult/Weksa:settings/rust-to-dust/imperial/language-desig
 - **Imperial ontology readings (register, appraisal, scale/finish/vulgarity/Dao-fit) belong strictly downstream in target projection, never in the packet.**
 - **Layer split:** `Senhara` (`sēn` "painted scale/finish" + `hāra` "Dao, trodden way") and `Senhara sūri` (`sēn` + `hāra` + `sūri` "voices/speech") keep morpheme glosses strictly separate from approximate English cultural-translation handles (`"The Harmonious"` / `"Harmonious Speech"`).
 
-> Status: Draft archived in repo (kept separate from `language-design.md` pending AquaSynth audition of the 12 `draft_v2` placeholder stems). Both 2026-12-30 `#weksa` rulings are admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); the 10-entry ontology seed draft is staged in [`ontology-draft.md`](ontology-draft.md). r4 appends assembled `[I]` HTR surface bundles (13/13 utterances) at the bottom while preserving the strict 14-root-boundary audit in utterances #1–#13 above. See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
+> Status: Draft archived in repo (kept separate from `language-design.md` pending AquaSynth audition of the 12 `draft_v2` placeholder stems). Both 2026-12-30 `#weksa` rulings are admitted (`weksa-body:ruling:rtd-imperial-interval-stance-pathfit` and `weksa-body:ruling:rtd-imperial-species-name-talseri`); the 10-entry ontology seed draft is staged in [`ontology-draft.md`](ontology-draft.md). r4 appends assembled `[I]` HTR surface bundles (13 baseline utterances / 15 rows + 2 post-Section-B `ArenaScarLedger` motif rows `14a`/`14b` = 17 rows total) while preserving the strict 14-root-boundary audit in utterances `#1`–`#13` above Section B. See also [`live-match-broadcast-corpus.md`](live-match-broadcast-corpus.md) for live-match template observations from `rtd-nibu-vs-weksa-1`.
 
 ## Two-Channel + Interval Reference (ruled 2026-12-30; specific ratios `[I]`)
 
@@ -28,7 +28,7 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
 
 ---
 
-## 13 Broadcast-Commentary Utterances (10 `Broadcast.cs` + 3 Live-Match)
+## 13 Baseline Broadcast-Commentary Utterances (10 `Broadcast.cs` + 3 Live-Match; 15 Surface Rows)
 
 *(Note on `Packet (stance)`: uses `docs/interlingua-standard.md` seed felt-affect names — `anger`, `fear`, `sadness`, `joy`, `disgust`, `surprise`, `contempt`, `affection`, `shame` — plus `restraint`. Any non-seed imperial affect placeholder is tagged `[I]` per `dao-ontology.md` §5. Register and aesthetic appraisal stay exclusively in `Downstream ontology projection`.)*
 
@@ -162,22 +162,6 @@ Any lexical slot outside these 14 roots is marked `[UNCOINED: <gloss>]` rather t
   - `H`: `kāl` (enforced constraint) + `sēn` (imperial standing) vs. `tūru` (human contender)
   - `L:H`: locked `2:1` pure octave on the edict, stepping to `9:4` awe lift only if the duel holds form
 
-### 14. `SeasonScarredFloor` & `SeasonRebuildFacade` (`[I]` setting motif, `ArenaScarLedger`)
-*(Derived from `settings/rust-to-dust/battle-royale.md:24-32`, not `Broadcast.cs` or `rtd-nibu-vs-weksa-1`; kept outside the 13-utterance baseline audit below and adding zero new roots or uncoined slots.)*
-- **Setting anchor (`battle-royale.md:24-32`)**: Within a broadcast season, craters, blast scorches, and collapsed rubble stay stamped in Sion's valley floor from one broadcast to the next (`ArenaScarLedger`), so contenders fight across the wreckage of prior drops; between seasons, imperial restoration crews patch and rebuild Sion back to historical references like a maintained heritage set.
-- **Packet (neutral facts)**:
-  - **14a (`SeasonScarredFloor`)**: `{ event: season_scar_persistence, location: sion_alpine_ring, state: craters_rubble_retained, source: prior_drops }`
-  - **14b (`SeasonRebuildFacade`)**: `{ event: season_arena_reset, location: sion_alpine_ring, action: patch_and_rebuild_to_reference, prior_scars_cleared: true }`
-- **Packet (stance)**:
-  - **14a**: `{ affect: { affection: low, sadness: low }, restraint: high }`
-  - **14b**: `{ affect: { sadness: low, longing_ache[I]: moderate }, restraint: maximum }`
-- **Downstream ontology projection**:
-  - **14a** contrasts enduring wear (`rēna`) against smooth comfort (`tāl`): the valley floor holds the wreckage (`ʒēru`, `ʒūmi`) of prior drops (`lūra-mēla`) as an unvarnished `sīra` + `kēn` record under the gallery's gaze (`lāʃa`).
-  - **14b** reads inter-season repair (`rūn-kīʔ`, `sēn-kāl`) as re-applying a heritage facade (`sēn sēri`) while erasing prior `kēn` (`¬kēn`).
-- **Expected surface**:
-  - **14a**: `L`: `{Sion}` + `zāla` + `rēna` + `ʒēru` + `ʒūmi` + `lūra-mēla` + `lāʃa`; `H`: `sīra; kēn`; `L:H`: `3:2` steady fifth.
-  - **14b**: `L`: `{Sion}` + `zāla` + `rūn-kīʔ` + `sēn-kāl` + `lāʃa`; `H`: `sēn sēri; ¬kēn`; `L:H`: `2:1 → ~15:8` (pure ceremonial restoration drifting into end-of-history ache).
-
 ---
 
 ## Remaining Truly Uncoined Lexical Slots
@@ -245,9 +229,29 @@ De-crowded from r3's initial `CV̄.Ca` set (which had 6 edit-distance-1 collisio
 
 ---
 
-## Assembled Draft HTR Surface Bundles (r4 `[I]` — 13/13 Utterances, Zero Uncoined Slots)
+### Setting-Derived Motif Extension: `14a`/`14b` `[I]` (`ArenaScarLedger`)
 
-Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadcast lines above so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order). Clause boundaries use `;`, explicit `high=∅` (`opening=0`) uses `∅[nūl]`, absence/withholding uses `¬`, two-party opposition uses `vs.`, and `L` clarity/evidentiality is carried explicitly on the surface (`[direct: steady L]` default vs. `[inferred: breathy L]`).
+Derived from `settings/rust-to-dust/battle-royale.md:24-32` (not `Broadcast.cs` or `rtd-nibu-vs-weksa-1`), placed **after Section B** so everything above Section B preserves the strict 14-root boundary. Uses only existing foundational roots, `A1`/`A2` compounds, and quarantined `draft_v2` stems (zero new roots or uncoined slots):
+
+- **Setting anchor (`battle-royale.md:24-32`)**: Within a broadcast season, craters, blast scorches, and collapsed rubble stay stamped in Sion's valley floor from one broadcast to the next (`ArenaScarLedger`), so contenders fight across the wreckage of prior drops; between seasons, imperial restoration crews patch and rebuild Sion back to historical references like a maintained heritage set.
+- **Packet (neutral facts)**:
+  - **14a (`SeasonScarredFloor`)**: `{ event: season_scar_persistence, location: sion_alpine_ring, state: craters_rubble_retained, source: prior_drops }`
+  - **14b (`SeasonRebuildFacade`)**: `{ event: season_arena_reset, location: sion_alpine_ring, action: patch_and_rebuild_to_reference, prior_scars_cleared: true }`
+- **Packet (stance)**:
+  - **14a**: `{ affect: { affection: low, sadness: low }, restraint: high }`
+  - **14b**: `{ affect: { sadness: low, longing_ache[I]: moderate }, restraint: maximum }`
+- **Downstream ontology projection**:
+  - **14a** contrasts enduring wear (`rēna`) against smooth comfort (`tāl`): the valley floor holds the wreckage (`ʒēru`, `ʒūmi`) of prior drops (`lūra-mēla`) as an unvarnished `sīra` + `kēn` record under the gallery's gaze (`lāʃa`).
+  - **14b** reads inter-season general restoration (`rūn`, `sēn-kāl` — not the patch-specific `rūn-kīʔ` in A2) as re-applying a heritage facade (`sēn sēri`) while erasing prior `kēn` (`¬kēn`).
+- **Expected surface**:
+  - **14a**: `L`: `{Sion}` + `zāla` + `rēna` + `ʒēru` + `ʒūmi` + `lūra-mēla` + `lāʃa`; `H`: `sīra; kēn`; `L:H`: `3:2` steady fifth.
+  - **14b**: `L`: `{Sion}` + `zāla` + `rūn` + `sēn-kāl` + `lāʃa`; `H`: `sēn sēri; ¬kēn`; `L:H`: `2:1 → ~15:8` (pure ceremonial restoration drifting into end-of-history ache).
+
+---
+
+## Assembled Draft HTR Surface Bundles (r4 `[I]` — 13 Baseline Utterances / 15 Rows + 2 Motif Rows = 17 Rows)
+
+Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 baseline broadcast lines (15 rows) plus the 2 `[I]` `ArenaScarLedger` motif rows (`14a`/`14b`, 17 rows total) so each utterance can be read aloud as a single linear HTR bundle (`L carrier || H qualification`, per `language-design.md` §2). Proper nouns, callsigns, and item names stay in `{...}` loan frames. Word order inside `L` and `H` is schematic only (`language-design.md` fixes no linear clause order). Clause boundaries use `;`, explicit `high=∅` (`opening=0`) uses `∅[nūl]`, absence/withholding uses `¬`, two-party opposition uses `vs.`, and `L` clarity/evidentiality is carried explicitly on the surface (`[direct: steady L]` default vs. `[inferred: breathy L]`).
 
 | # | Utterance | `L` clarity / aperture `[I]` | Draft HTR surface (`L carrier \|\| H qualification`) `[I]` | `Δ` target `[I]` | Morpheme gloss |
 |---|---|---|---|---|---|
@@ -267,14 +271,14 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
 | 13a | `ImperialSanction` | `[direct: steady high-Q L]` | `lāʃa-kāl {actor} kāl-kēn {target} lāʃa \|\| kāl sēn vs. tūru` | `2:1 (→ 9:4)` | decreed-limit {actor} constrained-duel {target} witness \|\| constraint finish vs. single-tract |
 | 13b | `ContestedDrop` | `[direct: steady high-Q L]` | `lāʃa-kāl lūra-mēla {target} lāʃa \|\| rūn; mēla` | `2:1` | decreed-limit drop-wave {target} witness \|\| living-practice; spectacle |
 | 14a | `SeasonScarredFloor` (`[I]` motif) | `[direct: steady L]` | `{Sion} zāla rēna ʒēru ʒūmi lūra-mēla lāʃa \|\| sīra; kēn` | `3:2` | {Sion} ring endure ruin dust drop-wave witness \|\| crude-alive; mastery |
-| 14b | `SeasonRebuildFacade` (`[I]` motif) | `[direct: steady high-Q L]` | `{Sion} zāla rūn-kīʔ sēn-kāl lāʃa \|\| sēn sēri; ¬kēn` | `2:1 → ~15:8` | {Sion} ring field-mend keep-limit witness \|\| finish filigree; absent-mastery |
+| 14b | `SeasonRebuildFacade` (`[I]` motif) | `[direct: steady high-Q L]` | `{Sion} zāla rūn sēn-kāl lāʃa \|\| sēn sēri; ¬kēn` | `2:1 → ~15:8` | {Sion} ring restore keep-limit witness \|\| finish filigree; absent-mastery |
 
-**Surface-audit notes (verified by script over the 15 baseline rows; `14a`/`14b` are `[I]` `ArenaScarLedger` motif rows):**
+**Surface-audit notes (verified by script over all 17 rows: 15 baseline + 2 `[I]` `ArenaScarLedger` motif rows):**
 - **Lexical coverage:** `13/14` foundational roots used (only `sūri` is unattested inside the broadcast lines, as it names the language itself); `12/12` `draft_v2` stems used with zero orphans.
-- **Compound distribution & `Coda.Onset` junctions:** All 13 `A1`/`A2` compounds appear in the assembled lines:
-  - **Held geminate (`C₁.C₁ → [C₁ː]`):** `tāl-lāʃa` (`l.l` ×2, utterances #4 and #12; `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`).
-  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
-  - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla`, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
+- **Compound distribution & `Coda.Onset` junctions (all 17 rows):** All 13 `A1`/`A2` compounds appear in the assembled lines:
+  - **Held geminate (`C₁.C₁ → [C₁ː]`):** `tāl-lāʃa` (`l.l` ×2, utterances `#4` and `#12`; `/taːlːaːʃa/`, citation `/taːl.laː.ʃa/`).
+  - **Heterorganic transparent (`C₁.C₂`):** `l.h` (`kāl-hēsu`, `tāl-hēsu`), `l.k` (`kāl-kēn`), `l.m` (`kāl-mēla` ×2), `n.s` (`kēn-sēn`), `n.k` (`rūn-kīʔ`, `sēn-kāl` ×2 — casual human place drift `[ŋ.k]` noted in `language-design.md` §2).
+  - **Open (`V.C`):** `lāʃa-kāl` ×2, `lūra-mēla` ×2, `nēʔu-kāl`, `nēʔu-sēn`, `sēri-lāʃa`.
   - **Glottal coda inside compounds:** `0` (`kīʔ` occurs compound-finally in `rūn-kīʔ`).
   - **Inter-word `C₁.C₁` schematic-order contacts:** `kēn-sēn nēʔu` (`n.n`, `#3`), `lāʃa-kāl lūra-mēla` (`l.l`, `#13b`), and `sēn-kāl lāʃa` (`l.l`, `#14b`) are contiguous within a single fluent span; `xūs; sīra` (`s.s`, `#5`) is separated by a `;` clause boundary and would only contact if realized unpaused. Note that linear word order is schematic only; any adjacent `C₁.C₁` pair in fluent HTR follows the same held-continuant edge behavior.
 - **Productivity finding:** `kāl` ("chosen constraint / voluntary limit") appears in **6 of the 13** broadcast compounds (`kāl-mēla`, `kāl-hēsu`, `kāl-kēn`, `sēn-kāl`, `lāʃa-kāl`, `nēʔu-kāl`), making constraint the slice's dominant derivational hub.
@@ -286,7 +290,7 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 broadca
 
 `docs/interlingua-standard.md` defines `Grade` as integer permille `0..=1000` with no named qualitative labels. In the existing `en-US` and `ja-JP` threshold tests (`crates/weksa/tests/original_corpus.rs`, shared grid at `L1192`: `[None, 0, 300, 500, 599, 600, 700, 799, 800, 1000]`; `ja_seed_pairs_never_co_select` at `L1218-1252`; `en_us_seed_pairs_never_co_select` at `L1264-1295`; `scene_entries_never_co_select_in_a_layer` at `L1304-1367`), `600`/`599` is the tested threshold for `en-US:3,:5,:8` and `ja-JP:5,:7,:8`, whereas `ja-JP:3` (anger) fires at `700`/`699` (`L1225`, `L1241`) and `ja-JP:12` (intimacy) requires `700` (`L1355`). Those tests check rule thresholds rather than qualitative labels, and neither `750` nor `900` appears in `original_corpus.rs`.
 
-Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r4, `:1–:10`):
+Simulating the 13 baseline broadcast packet stances above against `ontology-draft.md` (r4, `:1–:10`; `14a`/`14b` sit outside this `#1–#13` matrix and fire `:1`, `:2`, `:3` only under `moderate=600`):
 
 - **`low=300, moderate=500, high=700, maximum=900` (`[I]`):** `:1` and `:2` fire on `13/13`; `:3` fires on `9/13`; `:4`, `:5`, `:6`, and `:7` fire on **`0/13`**; `:8`, `:9`, and `:10` fire on `0/13` (Scene-gated).
 - **`low=300, moderate=600, high=750, maximum=900` (draft `[I]` calibration chosen to cross the `600` floor):**
@@ -300,7 +304,7 @@ Simulating the 13 broadcast packet stances above against `ontology-draft.md` (r4
   - `:9`, `:10` (Scene-gated): `0/13` (no `Scene` document in qualitative packet sketches)
 - **Live `Δ` contradictions under `moderate=600` vs. Expected surface / r4 table (3 clash classes, 5 clashes across 4 lines; #2 carries 2, split by owner):**
   1. **Quoted/mimetic `FM` on `H` (not speaker loss of control):** `#2 TouristPull` (brief `FM` flick) and `#5 ChassisSwap` (`:3` clean `Δ` lock vs. `FM → 4:3`). In both lines the broadcaster's *own* `L` stays `[direct: steady L]`; the brief `FM` flick quotes the *referent's* `xūs` vulgarity rather than violating `:3` speaker restraint. Flat utterance-level `Stance` rules cannot separate quoted referent texture from speaker loss of control (`:4`).
-  2. **Settled-interval clash on `#2 TouristPull` (independent of quoted `FM`):** Under `moderate=600`, `#2` fires `:7` (dry `2:1` lock), whereas `#2`'s expected surface (L53, L239) snaps back to dry `3:2` after the brief `FM` flick.
+  2. **Settled-interval clash on `#2 TouristPull` (independent of quoted `FM`):** Under `moderate=600`, `#2` fires `:7` (dry `2:1` lock), whereas `#2`'s expected surface (`#2` Expected surface / assembled row) snaps back to dry `3:2` after the brief `FM` flick.
   3. **Unmodeled imperial affects (`awe[I]`, `longing_ache[I]`):** `#3 ExemplarWakeup` (`:5` `3:2`/`4:3` vs. `9:4–5:2 → ~15:8`) and `#12 PatronSponsorship` (`:5` `3:2`/`4:3` vs. `~15:8 (+FM)`). Neither `awe` nor `longing_ache` exists in `inventory.cc` rev 3.
 - **Runtime contract gap for `:8` (public verdict `lāʃa`), split by owner:** `Packet` JSON (`docs/interlingua-standard.md:119-131`, V8 `L154`) has **no `Scene` slot** — placing `Scene.in_group` (`feature:21`) inside `Packet` JSON fails V8. `Scene` features live strictly in `SpeakerStateStore` (`crates/weksa/src/speaker.rs:4`) and enter `LoweringInput` via `LoweringInput::with_scene` (`crates/weksa/src/validate.rs:750-799`), which returns `SceneRead::NoAddressee` (`validate.rs:773-776`) unless `discourse.addressee` matches a relation in the `Scene` document. When promoting these 13 sketches to typed artifacts:
   - **(a) `Packet` JSON:** add `Discourse.certainty >= 800` (`feature:7`) and an explicit `discourse.addressee` referent (e.g. `ring_gallery`).

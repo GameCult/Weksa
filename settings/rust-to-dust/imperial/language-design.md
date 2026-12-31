@@ -754,7 +754,7 @@ Packet needs (reconciled against `docs/interlingua-standard.md` and
   `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`.
 
 ### Queued next steps (both 2026-12-30 forks ruled above)
-1. **13-utterance broadcast-booth corpus slice (`r4`, 15 surface rows):** Grounded in
+1. **13-utterance broadcast-booth corpus slice (`r4`, 17 surface rows: 15 baseline + 2 `ArenaScarLedger` motif rows):** Grounded in
    `GameCult/RustToDust:src/RustToDust.Core/Broadcast.cs` (`@bb80dc1`, 10 lines)
    plus 3 live-match lines from `rtd-nibu-vs-weksa-1`, staged and reconciled
    against DRAFT r2 in [`broadcast-corpus-slice-draft.md`](broadcast-corpus-slice-draft.md)
