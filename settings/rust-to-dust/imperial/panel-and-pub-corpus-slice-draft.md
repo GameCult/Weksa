@@ -152,7 +152,14 @@ Five verb/predicate slots appeared across `#P1`–`#E1`. Checking them against t
 
 ### Open Phonotactic Fork Before Coining `sing` (or Any New Root)
 
-Auditing all 26 current stems (14 foundational + 12 `draft_v2`) shows a strong distributional skew: **100%** fall into two long-initial trochaic templates (**17 `CV̄.CV` + 9 `CV̄C`**), with **0** short-only stems, **0** short `e` occurrences, and **0** initial `ʃ-` or `ʔ-` onsets (long vowels: `ē`:9, `ū`:8, `ā`:6, `ī`:3; short: `a`:8, `i`:5, `u`:4, `e`:0; codas: `l`:4, `n`:3, `ʔ`:1, `s`:1). Right now vowel length behaves as a prosodic trochee cue on root-initial syllables rather than a lexically contrastive feature. Before minting `[UNCOINED: sing]` (or any further root), decide whether:
+Auditing all 26 current stems (14 foundational + 12 `draft_v2`) shows a strong distributional skew: **100%** fall into two long-initial trochaic templates (**17 `CV̄.CV` + 9 `CV̄C`**), with **0** short-only stems, **0** short `e` occurrences, and **0** initial `ʃ-` or `ʔ-` onsets (long vowels: `ē`:9, `ū`:8, `ā`:6, `ī`:3; short: `a`:8, `i`:5, `u`:4, `e`:0; codas: `l`:4, `n`:3, `ʔ`:1, `s`:1). Right now vowel length behaves as a prosodic trochee cue on root-initial syllables rather than a lexically contrastive feature.
+
+Measured against those emerging constraints (`C₁ ∈ {h,k,l,m,n,r,s,t,x,z,ʒ}`, medial `C₂ ∈ {r,ʃ,l,ʔ,m,n,s}`, coda `∈ {l,n,s,ʔ}`, `V₁ ∈ {ā,ē,ī,ū}`, `V₂ ∈ {a,i,u}`, `C₁ ≠ C₂`/coda, length-stripped Levenshtein distance against the 26 stems plus `Senhara` and `Talseri`, i.e. 28 unique forms after `sūri` deduplication), staying on option **(a)** leaves very asymmetric headroom:
+
+- **`CV̄C` (`164` shapes):** **`102` (`62.2%`)** blocked at `d ≤ 1`; only **`62` (`37.8%`)** open at `d ≥ 2` (**`16`** with sonorant `l`/`n` coda), and **`0`** at `d ≥ 3`.
+- **`CV̄.CV` (`864` shapes):** **`327` (`37.8%`)** blocked at `d ≤ 1`; **`537` (`62.2%`)** open at `d ≥ 2` (**`284`** with medial sonorant `r,l,m,n`), and **`23`** at `d ≥ 3` (**`18/23`** with `V₁ = ī`, **`5/23`** with `V₁ = ā`, **`0`** with `ē`/`ū`).
+
+Before minting `[UNCOINED: sing]` (or any further root), decide whether:
 
 - **(a) Keep the `CV̄.CV` / `CV̄C` trochee template** as an explicit canon constraint (simpler prosody, uniform stem weight), or
 - **(b) Open short-initial (`CV.CV` / `CVC`) or initial `ʃ-`/`ʔ-` stems** so vowel length and those onsets carry genuine lexical contrast.
