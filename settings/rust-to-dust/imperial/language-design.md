@@ -408,6 +408,29 @@ introduce genuine short-initial contrast.
     [`#13a`/`#13b` clause-initial `sanction/claim`]).
   Even nominal head direction is currently split `5:4`; rule both splits
   consciously before freezing GF compound linearization.
+  - **Canon head-order anchor (`GameCult/rtd-site:content/Lore/the-empire.md:28`):**
+    Both approved compounds and the language name are right-headed
+    modifier–head — **Talseri** (`tāl-sēri`, "stillness + fine craft"),
+    **Senhara** (`sēn-hāra`, "painted scale + trodden way"), and the two-word NP
+    **Senhara sūri** ("Harmonious Speech").
+- **Syllable contact across seams (`19` compounds + `39` across-word
+  boundaries in `21` assembled rows):** On the sonority scale
+  `r,l (4) > m,n (3) > s,z,ʃ,ʒ,x,h (2) > k,t,ʔ (1)`:
+  - **Compound-internal (`2` canon + `17` draft = `19`):** `7` open `V.C`,
+    `10` falling (`tāl-sēri` `l.s`, `sēn-hāra` `n.h`, plus `8` draft),
+    `1` level geminate (`tāl-lāʃa` `l.l`), and only `1` rising
+    (**`xūs-lāʃa` `s.l`, `2→4`**).
+  - **Across-word (`17` broadcast + `4` panel = `21` rows, `L` & `H` spans):**
+    `23` open `V.C`, `12` falling (`n.s` ×4, `l.k` ×3, `l.t`, `n.h`, `n.t`,
+    `l.s`, panel `#P3` `kēn sīra` `n.s`), `3` level geminates (broadcast `#3`
+    `kēn-sēn nēʔu` `n.n`, `#13b` `lāʃa-kāl lūra-mēla` `l.l`, `#14b` `sēn-kāl
+    lāʃa` `l.l`), and only `1` rising (broadcast `#11a` **`rūn-kīʔ lāʃa`
+    `ʔ.l`, `1→4`**).
+  Because `l`/`n` codas cannot rise before any obstruent, all `58` boundaries
+  show rising contact exclusively at the two obstruent codas (`s`, `ʔ`), while
+  both canon compounds obey falling Syllable Contact. Decide consciously
+  whether to treat `s.l`/`ʔ.l` as legal dissimilated breaks or mark them for
+  epenthesis/adapter smoothing.
 
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
