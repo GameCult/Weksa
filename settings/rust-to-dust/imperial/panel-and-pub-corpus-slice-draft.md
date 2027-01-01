@@ -130,12 +130,12 @@ Dry broadcast commentary tests formal public witness (`lāʃa`), constraint (`k�
 
 ---
 
-## Summary of Falsification Findings Against `ontology-draft.md` (r1 → r2 `e2c3bf86` → r3 PR #120 → r4 PR #125)
+## Summary of Falsification Findings Against `ontology-draft.md` (r1 → r2 `e2c3bf86` → r3 PR #120 → r4 PR #125 → r5 PR #136)
 
 | # | Utterance | What broke or went missing | Status / owner |
 |---|---|---|---|
 | 1 | `#P2` | Target language is `en-US` (not `rtd-imperial`). Live `data/ontology/ontology.cc` selects `onto:en-US:1, :2, :3, :10`, colliding polite deference (`:10`) with an unrestrained anti-imperial rant. If lowered into `rtd-imperial`, flat `:4` (`anger >= 600 && restraint <= 300 → xūs`) also cannot separate path-true anger from tourist collapse (unset `restraint` stays silent after `9f1921b`). | **Open:** `en-US:10` needs a low-restraint/contempt override (or explicit frame refusal); `rtd-imperial` speaker path belongs in `Speaker` / GF planner (`dao-ontology.md` §4). |
-| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. Removing `:8`'s `2:1 default` (r3, PR #120) now leaves `Δ` cleanly unset on both `#P3` and `#P4` instead of flattening `#P3` to `2:1`. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
+| 2 | `#P3`, `#P4` | Neither `:5`, `:6`, nor `:7` fires when `affection >= 600 && contempt >= 600 && restraint >= 600`. Removing `:8`'s `2:1 default` (r3, PR #120) and `:10`'s leftover `Δ: 2:1` runtime example (r5, PR #136) now leaves `Δ` cleanly unset on both `#P3` and `#P4` instead of flattening `#P3` to `2:1`. | **Open:** `dao-ontology.md` §5 must settle `contempt + affection` semantics before adding the mixed rule (`rtd-imperial-inverted-restraint`). |
 | 3 | `#E1`, `#P1` | Under r1, `:1`, `:3`, `:5`, `:6`, `:7`, and `:8` assumed live `Δ` even though `:1` and `:9` allow `H = ∅` (`rūn` / `nūl`), where `Δ = f_high / f_low` is undefined; `:5` also required `sīra`/`kēn` grit and steady `L`, clashing with `#P1` (`sēri`) and `#E1` (`rūn`). | **Resolved in `ontology-draft.md` r2 (`e2c3bf86`, PR #108):** `:1`, `:3`, `:5`, `:6`, `:7`, `:8` now carry explicit `H = ∅` fallbacks and optional `:5` grit. |
 
 ## Uncoined Slots Surfaced (Compound-First Audit r1, Zero New Roots Minted)

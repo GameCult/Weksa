@@ -286,11 +286,11 @@ Substitutes the `A1`, `A2`, and quarantined `draft_v2` stems into the 13 baselin
 
 ---
 
-## Numeric Grade Calibration Against `ontology-draft.md` (r4)
+## Numeric Grade Calibration Against `ontology-draft.md` (r5)
 
 `docs/interlingua-standard.md` defines `Grade` as integer permille `0..=1000` with no named qualitative labels. In the existing `en-US` and `ja-JP` threshold tests (`crates/weksa/tests/original_corpus.rs`, shared grid at `L1192`: `[None, 0, 300, 500, 599, 600, 700, 799, 800, 1000]`; `ja_seed_pairs_never_co_select` at `L1218-1252`; `en_us_seed_pairs_never_co_select` at `L1264-1295`; `scene_entries_never_co_select_in_a_layer` at `L1304-1367`), `600`/`599` is the tested threshold for `en-US:3,:5,:8` and `ja-JP:5,:7,:8`, whereas `ja-JP:3` (anger) fires at `700`/`699` (`L1225`, `L1241`) and `ja-JP:12` (intimacy) requires `700` (`L1355`). Those tests check rule thresholds rather than qualitative labels, and neither `750` nor `900` appears in `original_corpus.rs`.
 
-Simulating the 13 baseline broadcast packet stances above against `ontology-draft.md` (r4, `:1–:10`; `14a`/`14b` sit outside this `#1–#13` matrix and fire `:1`, `:2`, `:3` only under `moderate=600`):
+Simulating the 13 baseline broadcast packet stances above against `ontology-draft.md` (r5, `:1–:10`; `14a`/`14b` sit outside this `#1–#13` matrix and fire `:1`, `:2`, `:3` only under `moderate=600`):
 
 - **`low=300, moderate=500, high=700, maximum=900` (`[I]`):** `:1` and `:2` fire on `13/13`; `:3` fires on `9/13`; `:4`, `:5`, `:6`, and `:7` fire on **`0/13`**; `:8`, `:9`, and `:10` fire on `0/13` (Scene-gated).
 - **`low=300, moderate=600, high=750, maximum=900` (draft `[I]` calibration chosen to cross the `600` floor):**
