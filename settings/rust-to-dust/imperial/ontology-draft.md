@@ -111,8 +111,8 @@ rule prose below, never in `when:`.)*
 - **when:** `[Condition { slot: Scene, feature: feature:21, test: Is(Flag(false)) }, Condition { slot: Scene, feature: feature:19, test: Is(Option(OptionLabel("above"))) }]`
 - **choice** (`156 B`): `Out-group downward status: keep qualifiers explicit and standing clearly marked without assuming addressee vocal morphology or linearizing a native speaker.`
 - **examples:**
-  - `"(L: plain clause | H: explicit standing | Δ: 2:1)"` (`50 B`)
-- **Non-admitted notes:** Narrowed from r0 so a Talseri master addressing a lower-standing Talseri tourist is not forced into `tūru` linear unfolding, and equal/higher client-species masters are not missed. Context: **unruled `#weksa` remark** (2026-12-30T02:00:56Z, `@meta:gamecult.org`, `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`): *"Worth noting that the Empire is ridiculously cosmopolitan, I don't think the Talseri would even be a majority, though the species that can and want to integrate are far fewer than the total number of client species."*
+  - `"(L: plain clause | H: explicit standing)"` (`40 B`)
+- **Non-admitted notes:** Narrowed from r0 so a Talseri master addressing a lower-standing Talseri tourist is not forced into `tūru` linear unfolding, and equal/higher client-species masters are not missed. Runtime example drops the leftover `Δ: 2:1` so `Layer::Discourse` leaves `Δ` selection to stance rules (`:5`, `:6`, `:7`), matching `:8` (r3, PR #120) so `#P3` and `#P4` stay cleanly unset. Context: **unruled `#weksa` remark** (2026-12-30T02:00:56Z, `@meta:gamecult.org`, `$q5nYbVM5YfLtTQrr4HMzs5mh7-5XnKZbIa42YX3fRIg`): *"Worth noting that the Empire is ridiculously cosmopolitan, I don't think the Talseri would even be a majority, though the species that can and want to integrate are far fewer than the total number of client species."*
 
 ---
 

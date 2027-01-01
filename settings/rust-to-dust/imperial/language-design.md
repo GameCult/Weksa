@@ -504,6 +504,13 @@ decodability when client species unfold the chord into a single-tract
 realization. Specific ratio values in the table above remain `[I]` until
 auditioned in AquaSynth.
 
+**Observed `L` vs. `H` division of labor across assembled draft slices (`21` rows: `17` broadcast + `4` panel; `63` `L` tokens, `46` non-`∅` `H` tokens, `4` `H = ∅` clauses) `[I]`:**
+
+- **Morphological & lexical split:** All **`21`** compounds sit on **`L`** (`H = 0`), and all **`12`** `draft_v2` verb/spatial stems appear bare exclusively on **`L`** (`20` tokens on `L`, **`0`** on `H`). Bare **`H`** draws strictly from the `14` foundational seeds (`11` bare on `H`; remaining three are `sūri`, `lāʃa`, and `nūl` as `∅[nūl]`).
+- **Bare stem polarization:** Seven foundational stems appear bare **`0×` on `L`** and **`35×` on `H`** (`kēn`:8, `sēri`:7, `sīra`:6, `sēn`:5, `tāl`:4, `kāl`:3, `xūs`:2; appearing on `L` only inside compounds). Only four bridge both channels bare: `hāra` (`L:1, H:2`), `mēla` (`L:3, H:3`), `rūn` (`L:2, H:4`), `tūru` (`L:3, H:2`).
+- **Operator asymmetry:** Negation (`¬`) leans to **`H`** (`4×`: `¬sēn`, `¬rūn`, `¬kēn`, `¬sēri`) vs. **`1×` on `L`** (`#P3` `¬nēʔu`). Explicit zero (`∅`) appears exclusively on **`H`** (`4×`: `∅[nūl]` ×3, `∅[rūn]` ×1).
+- **Open `lāʃa` placement tension:** In the assembled corpus slices, `lāʃa` appears bare **`13×` on `L`** and **`0×` on `H`** (plus inside `L` compounds), whereas `ontology-draft.md` `:2` and `:8` illustrative examples place it on `H` (`H: lāʃa`). Settle whether public witness belongs as an `L` predicate or an `H` framing tag before Rust admission.
+
 ### Why restraint is inverted [M: rtd-imperial-inverted-restraint; DSP mapping I]
 
 Packet `stance` carries felt affect and `restraint` (`0..1000`,
