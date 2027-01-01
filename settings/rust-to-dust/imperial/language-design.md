@@ -380,6 +380,28 @@ introduce genuine short-initial contrast.
   lenition/debuccalization (oral stops `k, t` `8× C1`, `0×` medial/coda; `ʔ, ʃ`
   strictly non-initial); decide consciously whether to preserve it as a
   phonotactic rule before coining new disyllabic stems.
+- **Tier template drift (`14` foundational vs. `12` `draft_v2`):** The
+  foundational `14` split evenly between **`7 CV̄C`** (`ā:2` `kāl, tāl`,
+  `ē:2` `kēn, sēn`, `ū:3` `nūl, rūn, xūs`, **`ī:0`**) and **`7 CV̄.CV`**.
+  By contrast, `draft_v2` (`12` stems) drifted to **`2 CV̄C` (`16.7%`)**
+  and **`10 CV̄.CV` (`83.3%`)**, with both new `CV̄C` stems filling the empty
+  `ī` slot (`kīʔ`, `xīl`). Check whether that complementarity is intentional
+  before adding further `CV̄C` roots (where headroom is already tightest).
+- **Compound anchoring & unruled head direction (`17` unique compounds):**
+  Across the `13` broadcast compounds, `xūs-lāʃa`, and `3` panel/pub
+  compounds (`nēʔu-lāʃa`, `rēna-hāra`, `tāl-mēla`), every compound anchors
+  to at least one foundational root (`F-F:9`, `D-F:5`, `F-D:3`, **`D-D:0`**).
+  Slot distribution splits sharply: `7` stems appear only on the left
+  (`lūra`, `nēʔu`, `rēna`, `rūn`, `sēri`, `tāl`, `xūs`), `4` only on the
+  right (`hāra`, `hēsu`, `kīʔ`, `mēla`), and `4` on both (`kāl`, `kēn`,
+  `lāʃa`, `sēn`). Head directionality is not yet ruled and currently
+  splits by category: nominal/agentive compounds lean **right-headed**
+  (`modifier–head`: `sēri-lāʃa`, `xūs-lāʃa`, `tāl-lāʃa`, `kēn-sēn`,
+  `lāʃa-kāl`, `kāl-kēn`, `tāl-mēla`, `rēna-hāra`), verbal compounds lean
+  **head-initial** (`verb–object`: `nēʔu-kāl`, `nēʔu-sēn`, `nēʔu-lāʃa`,
+  `sēn-kāl`), and `kāl-mēla` / `kāl-hēsu` remain ambiguous in gloss (`limit`
+  vs. `spectacle`/`heat` as head). Rule the split consciously before
+  freezing GF compound linearization.
 
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
