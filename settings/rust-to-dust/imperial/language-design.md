@@ -408,11 +408,16 @@ introduce genuine short-initial contrast.
     [`#13a`/`#13b` clause-initial `sanction/claim`]).
   Even nominal head direction is currently split `5:4`; rule both splits
   consciously before freezing GF compound linearization.
-  - **Canon head-order anchor (`GameCult/rtd-site:content/Lore/the-empire.md:28`):**
-    Both approved compounds and the language name are right-headed
-    modifier–head — **Talseri** (`tāl-sēri`, "stillness + fine craft"),
-    **Senhara** (`sēn-hāra`, "painted scale + trodden way"), and the two-word NP
-    **Senhara sūri** ("Harmonious Speech").
+  - **Canon head-order note (`GameCult/rtd-site:content/Lore/the-empire.md:28`
+    & Section 5):** Only the two-word NP **Senhara sūri** (`Senhara` + `sūri`
+    "speech" = "Harmonious Speech") is unambiguously right-headed
+    modifier–head. `the-empire.md:28` states neutral composition for the two
+    approved compounds without ruling compound head direction (`joins tāl and
+    sēri`, `combining sēn and hāra`), and they mirror the `5:4` nominal split:
+    **Senhara** (`sēn-hāra`, "form in accord with one's path") leans
+    right-headed/bahuvrīhi, whereas **Talseri** (`tāl-sēri`, *"the finished
+    stillness"* in Section 5, anchored on `tāl` draped in `sēri`) reads
+    left-headed — leaving compound head direction unruled.
 - **Syllable contact across seams (`19` compounds + `39` across-word
   boundaries in `21` assembled rows):** On the sonority scale
   `r,l (4) > m,n (3) > s,z,ʃ,ʒ,x,h (2) > k,t,ʔ (1)`:
@@ -421,8 +426,8 @@ introduce genuine short-initial contrast.
     `1` level geminate (`tāl-lāʃa` `l.l`), and only `1` rising
     (**`xūs-lāʃa` `s.l`, `2→4`**).
   - **Across-word (`17` broadcast + `4` panel = `21` rows, `L` & `H` spans):**
-    `23` open `V.C`, `12` falling (`n.s` ×4, `l.k` ×3, `l.t`, `n.h`, `n.t`,
-    `l.s`, panel `#P3` `kēn sīra` `n.s`), `3` level geminates (broadcast `#3`
+    `23` open `V.C`, `12` falling (`n.s` ×5 incl. panel `#P3` `kēn sīra`,
+    `l.k` ×3, `l.t`, `n.h`, `n.t`, `l.s`), `3` level geminates (broadcast `#3`
     `kēn-sēn nēʔu` `n.n`, `#13b` `lāʃa-kāl lūra-mēla` `l.l`, `#14b` `sēn-kāl
     lāʃa` `l.l`), and only `1` rising (broadcast `#11a` **`rūn-kīʔ lāʃa`
     `ʔ.l`, `1→4`**).
