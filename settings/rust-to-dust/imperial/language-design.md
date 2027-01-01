@@ -394,14 +394,20 @@ introduce genuine short-initial contrast.
   Slot distribution splits sharply: `7` stems appear only on the left
   (`lūra`, `nēʔu`, `rēna`, `rūn`, `sēri`, `tāl`, `xūs`), `4` only on the
   right (`hāra`, `hēsu`, `kīʔ`, `mēla`), and `4` on both (`kāl`, `kēn`,
-  `lāʃa`, `sēn`). Head directionality is not yet ruled and currently
-  splits by category: nominal/agentive compounds lean **right-headed**
-  (`modifier–head`: `sēri-lāʃa`, `xūs-lāʃa`, `tāl-lāʃa`, `kēn-sēn`,
-  `lāʃa-kāl`, `kāl-kēn`, `tāl-mēla`, `rēna-hāra`), verbal compounds lean
-  **head-initial** (`verb–object`: `nēʔu-kāl`, `nēʔu-sēn`, `nēʔu-lāʃa`,
-  `sēn-kāl`), and `kāl-mēla` / `kāl-hēsu` remain ambiguous in gloss (`limit`
-  vs. `spectacle`/`heat` as head). Rule the split consciously before
-  freezing GF compound linearization.
+  `lāʃa`, `sēn`). Head directionality is not yet ruled and splits inside
+  both categories (`17/17` accounted for):
+  - **`9` nominals (`5` right-headed vs. `4` left-headed):** right-headed
+    modifier–head (`sēri-lāʃa`, `xūs-lāʃa`, `tāl-lāʃa`, `kēn-sēn`,
+    `kāl-kēn`) vs. left-headed head–complement/possessor (`kāl-mēla`,
+    `kāl-hēsu`, `tāl-hēsu`, `lūra-mēla`).
+  - **`8` verbal/predicate compounds (`5` head-initial V–O vs. `3`
+    coordinate/mixed):** head-initial verb–object (`nēʔu-kāl`, `nēʔu-sēn`,
+    `nēʔu-lāʃa`, `rēna-hāra` [`#P4` `mean/hold`, absorbing `hāra`],
+    `tāl-mēla` [`#E1` `lower/quiet`, absorbing `mēla`]) plus `3`
+    coordinate/mixed verbal predicates (`sēn-kāl`, `rūn-kīʔ`, `lāʃa-kāl`
+    [`#13a`/`#13b` clause-initial `sanction/claim`]).
+  Even nominal head direction is currently split `5:4`; rule both splits
+  consciously before freezing GF compound linearization.
 
 **Formalized cross-modal adapters [E: unruled #general sketch, 2026-12-28]:**
 Speech-only unfolded HTR is only the simplest human adapter. In `#general`
